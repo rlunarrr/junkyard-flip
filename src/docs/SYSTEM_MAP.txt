@@ -12,19 +12,12 @@ Rojo mapping
 
 PROJECT SETUP  (doc: section 2)
   What:        Bootstraps, config modules, remotes, tooling
-  Server:      src/server/init.server.luau   (builds graybox world, Init+Start services in order)
+  Server:      src/server/init.server.luau   (builds the map + drag strip, Init+Start services in order)
   Client:      src/client/init.client.luau   (Init+Start controllers in order)
   Config:      src/shared/Config/Game.luau    (GAME_VERSION, SAVING_ENABLED, RUN_TESTS_IN_STUDIO)
   Remotes:     src/shared/Remotes.luau        (every remote, created by the server at start)
   Tooling:     rokit.toml, wally.toml, selene.toml, stylua.toml, .luaurc (strict)
   Studio:      ReplicatedStorage/Remotes (runtime)
-
-GRAYBOX WORLD  (doc: Investment, Prototype stage A; section 9 method step 1)
-  What:        Grey-box scrapyard (300 x 300), 6 piles, 2 hatchback wrecks, 8 plots, spawn
-  Server:      src/server/Graybox/GrayboxWorld.luau  (skips itself if Workspace/Zones/Scrapyard exists)
-  Studio:      Workspace/Zones/Scrapyard/{Ground_Scrapyard, ScrapPiles, Wrecks}
-               Workspace/Zones/Garages/GaragePlot_01..08 (tag: GaragePlot)
-               Workspace/Zones/SpawnLocation_Main
 
 DATA  (doc: section 3, Saving)
   What:        Player profiles with ProfileStore: session lock, auto-save, template, migrations
@@ -207,7 +200,7 @@ DRIVING AND VEHICLE STATS  (doc: sections 4.4 step 4, 4.5; Investment, Prototype
   Studio:      Workspace/Vehicles/Car_<UserId> (tag: DrivableVehicle; attributes TopSpeed, PeakAccel,
                BrakeDecel, SteerAngle, Gears, Mass, Class...). Parts: Body, Cabin, DriveSeat, Nose,
                Strut_/Knuckle_/Wheel_<FL|FR|RL|RR>; constraints Suspension_, Spring_, Steer_, Axle_
-               Workspace/Zones/DriveArea/{Road_Service, DriveSpawns} (pads tagged DriveSpawn, PlotName)
+               Workspace/Zones/Garages/DriveSpawns (pads tagged DriveSpawn, PlotName; built by World/ZoneBuilder)
   UI:          PlayerGui/DriveHUD/{VehicleCards, Speedo}
 
 DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
@@ -216,13 +209,59 @@ DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
                DragSim time, or with a too-high top speed, are not counted. Session bests per player
                per vehicle model; top 5 on the leaderboard post.
   Server:      src/server/Services/DragStripService.luau, src/server/Drive/DragRun.luau (state machine)
-               src/server/Graybox/DragStripWorld.luau (builds road, pads, strip if missing)
+               src/server/Graybox/DragStripWorld.luau (builds the strip parts if missing, at Config/Map DRAG_START)
   Client:      src/client/Controllers/DriveController.luau (DragPanel)
   Config:      Config/Driving (DRAG_*)
   Remotes:     Drive_DragUpdate (server -> racer)
   Studio:      Workspace/Zones/DragStrip/{StartFrame, Strip, StagingBox_N, StartLine, FinishLine,
                LightTree/Light_<lane>_<Amber1-3|Green|Red>, Leaderboard}
   UI:          PlayerGui/DriveHUD/DragPanel
+
+OPEN WORLD MAP  (doc: sections 5.5, 5.1, 9.1, 9.4, 9.5, 14)
+  What:        Version 1 map, 4,096 x 4,096 studs, all built from code so Rojo syncs it:
+               terrain (gentle road level + hills + edge mountains, flat pads), graded roads and
+               dirt trails, highway ring (40 wide), 3 x 3 town grid with 8 garage plots (240 x 240,
+               driveway on each plot's local -Z edge) + spawn square, scrapyard (zone 1), drag strip
+               pad, Barn Country (zone 2) fenced off behind a closed gate with a price sign,
+               2 petrol stations, road lines and signs, invisible edge walls.
+               Terrain: generated at server start (near-spawn chunks first, rest in background) or
+               baked once in Studio: command bar, edit mode:
+                 require(game.ServerScriptService.Server.World.MapBuilder).BakeTerrain()
+               Baked terrain has attribute MapVersion; bump Config/Map.VERSION to force a regenerate.
+  Config:      src/shared/Config/Map.luau  (EVERY map number and position: roads, pads, zones,
+               plots, spawn, scrapyard, petrol stations, drag strip start, streaming radii)
+  Shared:      src/shared/Map/MapNoise.luau     (seeded Perlin noise, same everywhere)
+               src/shared/Map/RoadNetwork.luau  (smoothed road polylines, segments, Nearest road)
+               src/shared/Map/MapHeight.luau    (ground height + material at any x, z; Ground() to
+                                                 place things on the land)
+               src/shared/Map/MapLayout.luau    (plot rotations, drive spawns, scrap pile spots,
+                                                 drag start, ZoneAt)
+  Server:      src/server/World/MapBuilder.luau     (entry: Build, BakeTerrain; removes Baseplate)
+               src/server/World/TerrainBuilder.luau (WriteVoxels in 128-stud chunks)
+               src/server/World/ZoneBuilder.luau    (plots, spawn square, scrapyard, locked zones,
+                                                     petrol stations, map boundary)
+               src/server/World/RoadDressing.luau   (painted lines, road signs)
+               src/server/World/WorldParts.luau     (part/fence/sign helpers)
+  Client:      src/client/Controllers/MapController.luau (minimap bottom right; M or tap = full
+               map with plots, zones, stations, players; Studio: x/y/z + zone readout)
+  Tests:       src/server/Tests/MapTests.luau; offline: lune run tools/run-map-tests
+               (-- --png writes map-overview.ppm top view; -- --terrain / --timing check the generator)
+  Studio:      Workspace/Zones/Garages/{GaragePlot_01..08 (tag GaragePlot, attr MaxSize),
+                 Driveway_GaragePlot_NN, DriveSpawns/DriveSpawn_GaragePlot_NN}
+               Workspace/Zones/Town/{Plaza, SpawnLocation_Main, SpawnArrow, SellLot, ShopStand}
+               Workspace/Zones/Scrapyard/{Fence, Gate_Main, ScrapPiles, Wrecks,
+                 HeavyHaulSpawnPoints (tag HeavyHaulSpawn), Landmark_Crane, Landmark_CarStack,
+                 Landmark_TyreTower, Office}
+               Workspace/Zones/BarnCountry/{Fence, Gate (attrs ZoneId, Status, UnlockCost,
+                 RequiresTowTruckTier), TeaserBarn}
+               Workspace/Zones/PetrolStations/PetrolStation_<Name> (tag PetrolStation; VehicleSpawn)
+               Workspace/Zones/Roads/{Lines/<RoadName>, Signs}, Workspace/Zones/MapBoundary
+               Workspace.Terrain (attribute MapVersion)
+  Streaming:   default.project.json: StreamingEnabled, StreamingMinRadius 128, TargetRadius 1024.
+               Landmarks, stations, signs are Atomic models.
+  Zone unlocks: Config/Map.Zones (Status "Open" | "ComingSoon", UnlockCost, RequiresTowTruckTier).
+               v1: Scrapyard open; Barn Country ComingSoon (gate closed for everyone). Buying a
+               zone (ZonesUnlocked) comes with the barn-find update.
 
 CREW BOOST  (doc: section 6.1)
   What:        +10% sale price per Roblox friend in the server, max x1.4 ("Crew x1.2" badge).
@@ -308,9 +347,10 @@ TESTS  (doc: section 15.2)
   Server:      src/server/Tests/LootAndPriceTests.luau, src/server/Tests/ProgressionTests.luau,
                src/server/Tests/DrivingTests.luau (stats, gearbox, drag times, drag run state machine),
                src/server/Tests/CrewTests.luau (Crew Boost, invite rules, Heavy Haul rules and loot)
+               src/server/Tests/MapTests.luau (roads connected, grades, plots, drag strip flat, spawn)
                (all run on Play in Studio)
 
 NOT BUILT YET (version 1, after the prototype passes)
   Repair mini-game and long repairs (4.3), Build mode (5.3),
-  drivable tow trucks (5.4), Map (5.5),
+  drivable tow trucks (5.4), Map art pass and minimap fast travel (5.5, 9),
   Crew Garage (6.4, month 2), Shop (12)

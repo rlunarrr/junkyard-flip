@@ -6,7 +6,7 @@
             detailed meshes. Anything not loaded falls back to the part-built model.
   Doc:      Development guideline, section 1 (Modelling rules), section 14 (reuse meshes)
   Uses:     Models/MeshCache, Config/Game (USE_MESHES)
-  Used by:  GarageService and GrayboxWorld dressing (rebuild views when meshes arrive)
+  Used by:  GarageService and WorldDressing (rebuild views when meshes arrive)
   Studio:   ReplicatedStorage/MeshCache/<assetName> (runtime)
   Notes:    InsertService:LoadAsset only loads assets owned by the experience's owner (or Roblox),
             so publish the place under the same account that uploaded the meshes

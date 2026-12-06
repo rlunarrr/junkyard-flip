@@ -18,6 +18,7 @@ local ORDER = {
 	"CrewController",
 	"HeavyHaulController", -- after CrewController: it adds its card to CrewHUD
 	"BuildController",
+	"MapController",
 }
 
 local loaded = {}
