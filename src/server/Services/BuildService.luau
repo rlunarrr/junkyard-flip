@@ -25,6 +25,7 @@ local Players = game:GetService("Players")
 local Shared = ReplicatedStorage.Shared
 local Build = require(Shared.Config.Build)
 local BuildRules = require(Shared.BuildRules)
+local ShopRules = require(Shared.ShopRules)
 local PieceModels = require(Shared.Build.PieceModels)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -77,7 +78,7 @@ local function context(player: Player, data: Types.PlayerData): BuildRules.Conte
 	return {
 		Half = BuildRules.PlotHalf(data.GarageLevel, plot.Size.X, plot.Size.Z),
 		GarageLevel = data.GarageLevel,
-		LiftCap = BuildRules.LiftCap(data.GarageLevel),
+		LiftCap = BuildRules.LiftCap(data.GarageLevel, ShopRules.ExtraLifts(data.Passes)), -- Bigger Garage pass
 	}
 end
 

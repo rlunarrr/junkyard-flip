@@ -5,7 +5,7 @@
             The server checks distance, cooldown and storage before every roll (section 13).
   Doc:      Development guideline, section 4.1 (Scavenging)
   Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Progression, Config/Economy
-  Used by:  nothing (driven by ProximityPrompt.Triggered on the server)
+  Used by:  ShopService (Auto-Search Drone: DroneSearch); prompts via ProximityPrompt.Triggered
   Remotes:  Scavenge_PartRevealed (server -> client), Scavenge_ArmGoldenPile (Golden Pile ticket, 6.3)
   Studio:   Any BasePart tagged ScavengeSource with attribute SourceType = "Pile" | "Wreck"
             (wrecks also need VehicleId). Graybox ones live in Workspace/Zones/Scrapyard.
@@ -193,6 +193,34 @@ local function onSearch(player: Player, source: BasePart)
 
 	perSource[player] = now
 		+ if isWreck then Economy.WRECK_RESPAWN else rng:NextNumber(Economy.PILE_RESPAWN_MIN, Economy.PILE_RESPAWN_MAX)
+end
+
+-- Auto-Search Drone pass (ShopService): one normal pile roll, no ticket, no distance check.
+-- Returns false when storage is full or the profile isn't loaded.
+function ScavengeService.DroneSearch(player: Player): boolean
+	local data = DataService.Get(player)
+	if not data or InventoryService.FreeSpace(player) <= 0 then
+		return false
+	end
+	local part = rollPart(player, data, nil)
+	local uid = InventoryService.AddPart(player, part)
+	if not uid then
+		return false
+	end
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local at = if root then root.Position + Vector3.new(0, 6, 0) else Vector3.zero
+	Remotes.GetEvent(Remotes.Events.Scavenge_PartRevealed):FireClient(player, {
+		Uid = uid,
+		ItemId = part.ItemId,
+		Rarity = part.Rarity,
+		Condition = part.Condition,
+		HiddenFault = false,
+	}, at)
+	if part.Rarity == Rarities.List[#Rarities.List].Id then
+		Remotes.GetEvent(Remotes.Events.Scavenge_LegendaryAnnounced):FireAllClients(player.DisplayName, part.ItemId)
+	end
+	return true
 end
 
 local function setupSource(instance: Instance)

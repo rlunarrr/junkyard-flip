@@ -23,6 +23,7 @@ local PriceFormula = require(Shared.PriceFormula)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local BuildRules = require(Shared.BuildRules)
+local ShopRules = require(Shared.ShopRules)
 
 local Lib = script.Parent.Parent.Lib
 local LootRoll = require(Lib.LootRoll)
@@ -39,6 +40,19 @@ local rng = Random.new()
 local VehicleService = {}
 
 export type MissingSocket = { Lift: string, VehicleId: string, Socket: string }
+-- What a sold car looked like (ShopService shows VIP sales on the VIP Lot)
+export type SoldVehicle = {
+	VehicleId: string,
+	Paint: string?,
+	Fitted: { [string]: { ItemId: string, Rarity: number } },
+}
+
+local soldCallbacks: { (Player, SoldVehicle, Types.PriceBreakdown) -> () } = {}
+
+-- Called after every sale (the cash is already added).
+function VehicleService.OnSold(callback: (Player, SoldVehicle, Types.PriceBreakdown) -> ())
+	table.insert(soldCallbacks, callback)
+end
 
 local function isNewPlayer(data: Types.PlayerData): boolean
 	return data.LifetimeEarned == 0 and next(data.Projects) == nil and next(data.Inventory) == nil
@@ -46,7 +60,7 @@ end
 
 -- Slots with a placed lift, within the garage level's lift cap, sorted "1", "2", ...
 function VehicleService.ActiveLifts(data: Types.PlayerData): { string }
-	local cap = BuildRules.LiftCap(data.GarageLevel)
+	local cap = BuildRules.LiftCap(data.GarageLevel, ShopRules.ExtraLifts(data.Passes)) -- Bigger Garage pass
 	local active = {}
 	for slot in BuildRules.LiftSlots(BuildRules.GetLayout(data.Plot)) do
 		local number = tonumber(slot)
@@ -178,7 +192,7 @@ function VehicleService.GetPrice(player: Player, lift: string): Types.PriceBreak
 	local inventory = data.Inventory
 	return PriceFormula.Calculate(project, function(uid)
 		return inventory[uid]
-	end, EconomyService.GetCrewBoost(player))
+	end, EconomyService.GetCrewBoost(player), nil, ShopRules.PaidSellMultiplier(data.Passes, ShopRules.CashRushActiveNow()))
 end
 
 function VehicleService.FitPart(player: Player, lift: string, socket: string, uid: string): (boolean, string?)
@@ -231,12 +245,20 @@ function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 		return false, "Fill every socket before selling"
 	end
 
-	for _, uid in project.Sockets do
+	local sold: SoldVehicle = { VehicleId = project.VehicleId, Paint = project.Paint, Fitted = {} }
+	for socket, uid in project.Sockets do
+		local part = data.Inventory[uid]
+		if part then
+			sold.Fitted[socket] = { ItemId = part.ItemId, Rarity = part.Rarity }
+		end
 		data.Inventory[uid] = nil
 	end
 	data.Collection[project.VehicleId] = true
 	data.Projects[lift] = nil
 	EconomyService.AddCash(player, price.Total, `VehicleSale_{project.VehicleId}`)
+	for _, callback in soldCallbacks do
+		task.spawn(callback, player, sold, price)
+	end
 	VehicleService.EnsureProjects(player)
 	AnalyticsService.VehicleSold(player, project.VehicleId, price.Total)
 	return true, `Sold for ${price.Total}`

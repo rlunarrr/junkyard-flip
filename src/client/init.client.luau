@@ -20,6 +20,7 @@ local ORDER = {
 	"HeavyHaulController", -- after CrewController: it adds its card to CrewHUD
 	"BuildController",
 	"MapController",
+	"ShopController", -- after UIController: adds its Shop button to the HUD rail
 }
 
 local loaded = {}

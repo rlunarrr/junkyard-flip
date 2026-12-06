@@ -85,6 +85,7 @@ export type PriceBreakdown = {
 	SetBonus: number,
 	Demand: number,
 	CrewBoost: number,
+	Paid: number, -- Robux sell bonus: Cash Rush x VIP Lot, 1 - 2 (ShopRules.PaidSellMultiplier)
 	Total: number,
 	Complete: boolean,
 	MissingSockets: { string },
@@ -134,6 +135,16 @@ export type ClientState = {
 	GoldenPileTickets: number,
 	GoldenPileArmed: boolean, -- the next pile search uses a ticket
 	FlatbedVoucher: boolean, -- invitee reward still unused
+	Shop: ClientShop,
+}
+
+-- Shop screen state (section 12). Cash Rush is server-wide: Workspace attributes, not here.
+export type ClientShop = {
+	Passes: { [string]: boolean }, -- every pass the player has, bundle contents included
+	OwnedPaints: { [string]: boolean }, -- premium paints (Config/Shop.PremiumPaints)
+	StarterPackVisible: boolean, -- not bought and inside the first 24 hours
+	FirstSaleDone: boolean, -- the Starter Pack card never pops up before the first sale
+	DataSafe: boolean, -- false: profile is in read-only fallback, purchases are blocked
 }
 
 -- Crew Boost for the HUD badge and crew panel (section 6.1, 10.3)

@@ -2,10 +2,11 @@
 --[[
   PriceFormula
   Purpose:  The sale price formula, in one place.
-            Price = VehicleBase x avg(PartScore) x SetBonus x Demand x CrewBoost
+            Price = VehicleBase x avg(PartScore) x SetBonus x Demand x CrewBoost x Paid
+            Paid = Robux sell bonus (Cash Rush, VIP Lot), capped at 2x by ShopRules.
             PartScore = rarity multiplier x condition, averaged over ALL sockets (empty = 0).
   Doc:      Development guideline, section 3 (Sale price formula)
-  Uses:     Config/Vehicles, Config/Items, Config/Rarities, Config/Economy, Types
+  Uses:     Config/Vehicles, Config/Items, Config/Rarities, Config/Economy, Config/Shop, Types
   Used by:  VehicleService (authoritative sale price), UIController (preview only), Tests
   Notes:    Shared so the client can PREVIEW prices. The server always recomputes on sale.
 ]]
@@ -15,6 +16,7 @@ local Vehicles = require(Config.Vehicles)
 local Items = require(Config.Items)
 local Rarities = require(Config.Rarities)
 local Economy = require(Config.Economy)
+local Shop = require(Config.Shop)
 local Types = require(script.Parent.Types)
 
 local PriceFormula = {}
@@ -31,7 +33,8 @@ function PriceFormula.Calculate(
 	project: Types.Project,
 	getPart: (string) -> Types.PartInstance?,
 	crewBoost: number?,
-	demand: number?
+	demand: number?,
+	paid: number?
 ): Types.PriceBreakdown
 	local vehicle = Vehicles.ById[project.VehicleId]
 	assert(vehicle, `Unknown vehicle {project.VehicleId}`)
@@ -68,7 +71,8 @@ function PriceFormula.Calculate(
 
 	local finalDemand = demand or Economy.DEMAND_DEFAULT
 	local finalCrew = math.clamp(crewBoost or 1, 1, Economy.CREW_BOOST_MAX)
-	local raw = vehicle.BaseValue * partScore * setBonus * finalDemand * finalCrew
+	local finalPaid = math.clamp(paid or 1, 1, Shop.PAID_SELL_MULTIPLIER_CAP)
+	local raw = vehicle.BaseValue * partScore * setBonus * finalDemand * finalCrew * finalPaid
 
 	return {
 		Base = vehicle.BaseValue,
@@ -76,6 +80,7 @@ function PriceFormula.Calculate(
 		SetBonus = setBonus,
 		Demand = finalDemand,
 		CrewBoost = finalCrew,
+		Paid = finalPaid,
 		Total = math.floor(raw + 0.5),
 		Complete = #missing == 0,
 		MissingSockets = missing,
