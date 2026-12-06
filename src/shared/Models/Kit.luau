@@ -380,6 +380,13 @@ function Kit.paint(model: Instance, color: Color3)
 	Kit.forEachPart(model, function(part)
 		if part:GetAttribute("Role") == "Paint" then
 			part.Color = color
+			-- textured Blender meshes: tint the SurfaceAppearance instead (its ColorMap is near-neutral)
+			local surface = part:FindFirstChildWhichIsA("SurfaceAppearance")
+			if surface then
+				pcall(function()
+					(surface :: any).Color = color
+				end)
+			end
 		end
 	end)
 end
