@@ -1200,6 +1200,48 @@
     },
     "uploadedAt": "2026-12-06T15:55:32+00:00"
   },
+  "plant": {
+    "assetId": "105567054812191",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_plant",
+    "fbx": "assets/meshes/plant.fbx",
+    "meshes": [
+      "Leaves",
+      "Leaves_Light",
+      "Pot",
+      "Soil"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "81992278651390",
+      "MetalnessMap": "102612715389400",
+      "NormalMap": "93477663731066",
+      "RoughnessMap": "86206102071183"
+    },
+    "uploadedAt": "2026-12-06T16:04:53+00:00"
+  },
+  "poster": {
+    "assetId": "130382356047337",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_poster",
+    "fbx": "assets/meshes/poster.fbx",
+    "meshes": [
+      "Frame",
+      "SignFace",
+      "Stripe_Red",
+      "Stripe_Yellow"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "85192838715048",
+      "MetalnessMap": "140630685302715",
+      "NormalMap": "93654398922217",
+      "RoughnessMap": "86409793380722"
+    },
+    "uploadedAt": "2026-12-06T16:04:31+00:00"
+  },
   "rack": {
     "assetId": "125492207882130",
     "assetType": "Model",
@@ -1224,6 +1266,27 @@
       "RoughnessMap": "90386559209239"
     },
     "uploadedAt": "2026-12-06T16:00:00+00:00"
+  },
+  "radio": {
+    "assetId": "113229150744394",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_radio",
+    "fbx": "assets/meshes/radio.fbx",
+    "meshes": [
+      "Body",
+      "Dial",
+      "Handle",
+      "Speakers"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "119594535178521",
+      "MetalnessMap": "83551529383368",
+      "NormalMap": "136040844660689",
+      "RoughnessMap": "111429401058475"
+    },
+    "uploadedAt": "2026-12-06T16:05:40+00:00"
   },
   "rope_barrier": {
     "assetId": "121168592631008",
@@ -1292,6 +1355,29 @@
     },
     "uploadedAt": "2026-12-06T16:03:23+00:00"
   },
+  "sofa": {
+    "assetId": "107324509828062",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_sofa",
+    "fbx": "assets/meshes/sofa.fbx",
+    "meshes": [
+      "Arms",
+      "Back",
+      "Base",
+      "Base_Front",
+      "Cushions",
+      "Feet"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "139540767105461",
+      "MetalnessMap": "77086501926177",
+      "NormalMap": "138851183926818",
+      "RoughnessMap": "75782347454602"
+    },
+    "uploadedAt": "2026-12-06T16:06:21+00:00"
+  },
   "spotlight": {
     "assetId": "132946912456013",
     "assetType": "Model",
@@ -1311,6 +1397,29 @@
       "RoughnessMap": "128264880450255"
     },
     "uploadedAt": "2026-12-06T16:01:54+00:00"
+  },
+  "tool_chest": {
+    "assetId": "113514032164585",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tool_chest",
+    "fbx": "assets/meshes/tool_chest.fbx",
+    "meshes": [
+      "Body",
+      "Casters",
+      "Drawer_Handles",
+      "Drawer_Seams",
+      "Lid",
+      "PushBar"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "76308901973581",
+      "MetalnessMap": "130038068764948",
+      "NormalMap": "106966258874261",
+      "RoughnessMap": "113602183689251"
+    },
+    "uploadedAt": "2026-12-06T16:05:16+00:00"
   },
   "tow_flatbed": {
     "assetId": "78396304109558",
@@ -1543,6 +1652,33 @@
       "RoughnessMap": "120766080192843"
     },
     "uploadedAt": "2026-12-06T15:59:09+00:00"
+  },
+  "vending": {
+    "assetId": "102404796088169",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_vending",
+    "fbx": "assets/meshes/vending.fbx",
+    "meshes": [
+      "Cabinet",
+      "Cans_Brown",
+      "Cans_Red",
+      "Cans_Teal",
+      "Cans_White",
+      "Cans_Yellow",
+      "CoinPanel",
+      "SignFace",
+      "Slot",
+      "Window"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "132273070123069",
+      "MetalnessMap": "127143636269767",
+      "NormalMap": "106217298189991",
+      "RoughnessMap": "133514909197361"
+    },
+    "uploadedAt": "2026-12-06T16:06:37+00:00"
   },
   "wall_16": {
     "assetId": "127382618809803",

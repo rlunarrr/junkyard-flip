@@ -9006,7 +9006,7 @@
     }
   },
   "plant": {
-    "assetId": "",
+    "assetId": "105567054812191",
     "meshes": {
       "Leaves": {
         "center": [
@@ -9094,10 +9094,15 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 2x4x2 centred at (0, 2.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "81992278651390",
+      "MetalnessMap": "102612715389400",
+      "NormalMap": "93477663731066",
+      "RoughnessMap": "86206102071183"
+    }
   },
   "poster": {
-    "assetId": "",
+    "assetId": "130382356047337",
     "meshes": {
       "Frame": {
         "center": [
@@ -9185,7 +9190,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 4x5x0.5 centred at (0, 2.5, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "85192838715048",
+      "MetalnessMap": "140630685302715",
+      "NormalMap": "93654398922217",
+      "RoughnessMap": "86409793380722"
+    }
   },
   "rack": {
     "assetId": "125492207882130",
@@ -9368,7 +9378,7 @@
     }
   },
   "radio": {
-    "assetId": "",
+    "assetId": "113229150744394",
     "meshes": {
       "Body": {
         "center": [
@@ -9456,7 +9466,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 2x2x1 centred at (0, 1.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "119594535178521",
+      "MetalnessMap": "83551529383368",
+      "NormalMap": "136040844660689",
+      "RoughnessMap": "111429401058475"
+    }
   },
   "rope_barrier": {
     "assetId": "121168592631008",
@@ -9831,7 +9846,7 @@
     }
   },
   "sofa": {
-    "assetId": "",
+    "assetId": "107324509828062",
     "meshes": {
       "Arms": {
         "center": [
@@ -9961,7 +9976,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 8x3x3 centred at (0, 1.5, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "139540767105461",
+      "MetalnessMap": "77086501926177",
+      "NormalMap": "138851183926818",
+      "RoughnessMap": "75782347454602"
+    }
   },
   "spotlight": {
     "assetId": "132946912456013",
@@ -10039,7 +10059,7 @@
     }
   },
   "tool_chest": {
-    "assetId": "",
+    "assetId": "113514032164585",
     "meshes": {
       "Body": {
         "center": [
@@ -10169,7 +10189,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 4x4x2 centred at (0, 2.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "76308901973581",
+      "MetalnessMap": "130038068764948",
+      "NormalMap": "106966258874261",
+      "RoughnessMap": "113602183689251"
+    }
   },
   "tow_flatbed": {
     "assetId": "78396304109558",
@@ -13319,7 +13344,7 @@
     }
   },
   "vending": {
-    "assetId": "",
+    "assetId": "102404796088169",
     "meshes": {
       "Cabinet": {
         "center": [
@@ -13533,7 +13558,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 4x7x3 centred at (0, 3.5, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "132273070123069",
+      "MetalnessMap": "127143636269767",
+      "NormalMap": "106217298189991",
+      "RoughnessMap": "133514909197361"
+    }
   },
   "wall_16": {
     "assetId": "127382618809803",
