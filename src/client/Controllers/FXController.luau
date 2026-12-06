@@ -166,7 +166,8 @@ local function onHaulStatus(status: Types.HaulStatus?)
 		return
 	end
 	local hooked = false
-	for _, name in status.Hooked or {} do
+	local names: { string } = status.Hooked or {}
+	for _, name in names do
 		if name == Players.LocalPlayer.DisplayName or name == Players.LocalPlayer.Name then
 			hooked = true
 		end

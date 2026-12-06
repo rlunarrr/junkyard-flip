@@ -72,14 +72,16 @@ local function template(name: string): (Sound?, Audio.Slot?)
 	if not slot then
 		return nil, nil
 	end
-	local sound = templates[name]
-	if not sound then
-		sound = makeSound(name, slot, SoundService)
-		if not sound then
-			return nil, slot
-		end
-		templates[name] = sound
+	local existing = templates[name]
+	if existing then
+		return existing, slot
 	end
+	local made = makeSound(name, slot, SoundService)
+	if not made then
+		return nil, slot
+	end
+	templates[name] = made
+	local sound: Sound = made
 	return sound, slot
 end
 
@@ -99,7 +101,7 @@ function SoundController.Play(name: string, options: PlayOptions?)
 	if not sound or not slot then
 		return
 	end
-	local opts = options or {}
+	local opts: PlayOptions = options or {} :: PlayOptions
 	local copy = sound:Clone()
 	copy.Looped = false
 	copy.PlaybackSpeed = jittered(slot, opts.Pitch)
@@ -400,7 +402,8 @@ local function preload()
 end
 
 function SoundController.Init()
-	for group, volume in Audio.GroupVolume do
+	local defaults: { [string]: number } = Audio.GroupVolume :: any
+	for group, volume in defaults do
 		local soundGroup = Instance.new("SoundGroup")
 		soundGroup.Name = `JF_{group}`
 		soundGroup.Volume = volume

@@ -109,7 +109,7 @@ local function hasChild(object: Instance, className: string): boolean
 	return object:FindFirstChildOfClass(className) ~= nil
 end
 
-local function fixFont(object: TextLabel | TextButton | TextBox)
+local function fixFont(object: any) -- TextLabel or TextBox
 	-- Old code sets Font = FredokaOne everywhere; body-size text reads better in Builder Sans
 	if object.Font == Enum.Font.FredokaOne or object.Font == Enum.Font.GothamBold then
 		if object.TextSize < 16 and not object:IsA("TextButton") then
