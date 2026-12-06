@@ -8,7 +8,7 @@
             Keeps each player's best per vehicle model and a server top-5 board for this session.
   Doc:      Development guideline, section 4.5, 5.5, 13 (Security)
   Uses:     DriveService, DragRun, DragSim, DragStripWorld (LaneOffset),
-            Config/Driving, Config/Vehicles
+            Config/Driving, Config/Vehicles, Config/Economy
   Used by:  nothing
   Remotes:  Drive_DragUpdate (server -> racer)
   Studio:   Workspace/Zones/DragStrip (StartFrame, LightTree, Leaderboard)
@@ -24,6 +24,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local Driving = require(Shared.Config.Driving)
 local Vehicles = require(Shared.Config.Vehicles)
+local Economy = require(Shared.Config.Economy)
 local DragSim = require(Shared.DragSim)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -122,6 +123,20 @@ local function recordBoard(player: Player, vehicleName: string, class: string, t
 	renderBoard()
 end
 
+-- Project vehicles by their catalogue name, tow trucks by theirs
+local function displayNameOf(classId: string): string
+	local vehicle = Vehicles.ById[classId]
+	if vehicle then
+		return vehicle.DisplayName
+	end
+	for _, truck in Economy.TowTrucks do
+		if truck.Id == classId then
+			return truck.Name
+		end
+	end
+	return classId
+end
+
 local function send(player: Player, update: Types.DragUpdate)
 	Remotes.GetEvent(Remotes.Events.Drive_DragUpdate):FireClient(player, update)
 end
@@ -174,7 +189,7 @@ local function finishRun(player: Player, lane: Lane, car: DriveService.Car, run:
 				playerBests[vehicleId] = time
 			end
 			update.Best = playerBests[vehicleId]
-			recordBoard(player, Vehicles.ById[vehicleId].DisplayName, car.Stats.Class, time)
+			recordBoard(player, displayNameOf(vehicleId), car.Stats.Class, time)
 		else
 			warn(
 				string.format(

@@ -4,7 +4,8 @@
   Purpose:  Builds the open map and the drag strip if needed, then initialises and starts every
             service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Services/*,
+  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Graybox/TowWorld,
+            Services/*,
             Tests/LootAndPriceTests, Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests,
             Tests/CrewTests, Tests/MapTests
   Studio:   ServerScriptService/Server
@@ -23,6 +24,7 @@ require(script.World.MapBuilder).Build() -- zones, plots, roads; terrain near sp
 local WorldDressing = require(script.Graybox.WorldDressing)
 WorldDressing.Dress() -- after the map: swaps scrap pile/wreck boxes for models
 require(script.Graybox.DragStripWorld).Build()
+require(script.Graybox.TowWorld).Build() -- towable wreck spawn markers in the scrapyard
 
 local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
@@ -42,6 +44,7 @@ local ORDER = {
 	"ScavengeService",
 	"DriveService",
 	"DragStripService",
+	"TowService",
 	"ReferralService",
 	"HeavyHaulService",
 }
