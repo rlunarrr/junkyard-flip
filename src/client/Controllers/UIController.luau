@@ -200,7 +200,10 @@ local function showToast(message: string, isError: boolean?)
 		return a.LayoutOrder < b.LayoutOrder
 	end)
 	while #toasts >= MAX_TOASTS do
-		table.remove(toasts, 1):Destroy()
+		local oldest = table.remove(toasts, 1)
+		if oldest then
+			oldest:Destroy()
+		end
 	end
 	local toast = Kit.Label(message, 18, nil, {
 		Heading = true,
@@ -541,7 +544,7 @@ local function renderGoal(state: Types.ClientState)
 			break
 		end
 		local fittable = 0
-		for _, socket in vehicle and vehicle.Sockets or {} do
+		for _, socket in (if vehicle then vehicle.Sockets else {}) :: { string } do
 			if not project.Sockets[socket] and readyCount(state, project, socket) > 0 then
 				fittable += 1
 			end
@@ -862,7 +865,7 @@ local function renderBuildPanel(state: Types.ClientState)
 			priceChip.Position = UDim2.new(1, 0, 0.5, 0)
 			priceChip.Size = UDim2.fromOffset(0, 26)
 
-			local sockets = vehicle and vehicle.Sockets or {}
+			local sockets: { string } = if vehicle then vehicle.Sockets else {}
 			local filled = 0
 			for _, socket in sockets do
 				if project.Sockets[socket] then
@@ -1908,7 +1911,7 @@ function UIController.GetTarget(kind: string): GuiObject?
 	elseif kind == "Socket" and state then
 		for _, project in state.Projects do
 			local vehicle = Vehicles.ById[project.VehicleId]
-			for _, socket in vehicle and vehicle.Sockets or {} do
+			for _, socket in (if vehicle then vehicle.Sockets else {}) :: { string } do
 				if not project.Sockets[socket] and readyCount(state, project, socket) > 0 then
 					return buildPanel:FindFirstChild(`Socket_{project.Lift}_{socket}`) :: GuiObject?
 				end

@@ -104,26 +104,26 @@ function Juice.CountUp(
 	format: (number) -> string,
 	info: TweenInfo?
 ): NumberValue
+	local target = label :: any -- TextLabel or TextButton: both have Text and TextColor3
 	local value = label:FindFirstChild("CountValue") :: NumberValue?
 	if not value then
 		local made = Instance.new("NumberValue")
 		made.Name = "CountValue"
 		made.Value = from
 		made.Parent = label
-		made.Changed:Connect(function(current)
-			label.Text = format(current)
+		made.Changed:Connect(function()
+			target.Text = format(made.Value)
 		end)
 		value = made
 	end
 	local counter = value :: NumberValue
 	TweenService:Create(counter, info or Theme.Motion.CountUp, { Value = to }):Play()
 	if to > from then
-		local base = label.TextColor3
 		if label:GetAttribute("FlashBase") == nil then
-			label:SetAttribute("FlashBase", base)
+			label:SetAttribute("FlashBase", target.TextColor3)
 		end
 		local original = label:GetAttribute("FlashBase") :: Color3
-		label.TextColor3 = Theme.Color.Cash
+		target.TextColor3 = Theme.Color.Cash
 		TweenService:Create(label, TweenInfo.new(0.8, Enum.EasingStyle.Quad), { TextColor3 = original }):Play()
 	end
 	return counter
