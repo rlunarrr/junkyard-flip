@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Economy = require(Shared.Config.Economy)
+local Items = require(Shared.Config.Items)
 local GameConfig = require(Shared.Config.Game)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -40,6 +41,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 			Condition = part.Condition,
 			HiddenFault = false, -- never reveal hidden faults to the client
 			FittedTo = fitted[uid],
+			ScrapValue = InventoryService.GetScrapValue(part),
 		})
 	end
 
@@ -59,6 +61,25 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		return (tonumber(a.Lift) or 0) < (tonumber(b.Lift) or 0)
 	end)
 
+	-- First-60-seconds guide (section 4.1 step 6): Search -> Fit -> Sell, until the first sale
+	local onboarding: string? = nil
+	local first = projects[1]
+	if data.LifetimeEarned == 0 and first then
+		if first.Price.Complete then
+			onboarding = "Sell"
+		else
+			onboarding = "Search"
+			for _, socket in first.Price.MissingSockets do
+				for _, part in parts do
+					local item = Items.ById[part.ItemId]
+					if not part.FittedTo and item and item.VehicleId == first.VehicleId and item.Socket == socket then
+						onboarding = "Fit"
+					end
+				end
+			end
+		end
+	end
+
 	local nextLevel = Economy.GarageLevels[data.GarageLevel + 1]
 	local canUpgrade = nextLevel and nextLevel.Level <= Economy.GRAYBOX_MAX_GARAGE_LEVEL
 
@@ -70,6 +91,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		StorageCap = InventoryService.GetCapacity(player),
 		Parts = parts,
 		Projects = projects,
+		Onboarding = onboarding,
 		GameVersion = GameConfig.GAME_VERSION,
 	}
 end

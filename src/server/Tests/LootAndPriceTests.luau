@@ -44,7 +44,11 @@ end
 
 local SOCKETS = { "Engine", "Gearbox", "Wheels", "Suspension", "Exhaust", "Radiator" }
 
-local function makeProject(rarity: number, condition: number, filled: number): (Types.Project, (string) -> Types.PartInstance?)
+local function makeProject(
+	rarity: number,
+	condition: number,
+	filled: number
+): (Types.Project, (string) -> Types.PartInstance?)
 	local parts: { [string]: Types.PartInstance } = {}
 	local project: Types.Project = { VehicleId = "car_hatch", Sockets = {} }
 	for index = 1, filled do
@@ -71,7 +75,9 @@ local function testPriceFormula(): boolean
 		local project, getPart = makeProject(case[1] :: number, case[2] :: number, case[3] :: number)
 		local result = PriceFormula.Calculate(project, getPart, case[4] :: number)
 		if result.Total ~= case[5] or result.Complete ~= case[6] then
-			warn(`[Tests] FAIL price case {index}: expected {case[5]} complete={case[6]}, got {result.Total} complete={result.Complete}`)
+			warn(
+				`[Tests] FAIL price case {index}: expected {case[5]} complete={case[6]}, got {result.Total} complete={result.Complete}`
+			)
 			ok = false
 		end
 	end

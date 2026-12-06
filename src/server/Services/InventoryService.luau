@@ -4,16 +4,21 @@
   Purpose:  Parts the player owns. Each part is a unique instance with its own uid.
             Fitted parts stay in Inventory (Projects point at them by uid) but do not use storage.
   Doc:      Development guideline, section 3 (data shape), section 4.1 step 5 (storage capacity)
-  Uses:     DataService, Config/Economy, Config/Items
+  Uses:     DataService, EconomyService, RateLimiter, PriceFormula, Config/Economy, Config/Items
   Used by:  ScavengeService, VehicleService, ClientStateService
+  Remotes:  Inventory_ScrapPart
 ]]
 
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local DataService = require(script.Parent.DataService)
+local EconomyService = require(script.Parent.EconomyService)
+local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 local Items = require(ReplicatedStorage.Shared.Config.Items)
+local PriceFormula = require(ReplicatedStorage.Shared.PriceFormula)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Types = require(ReplicatedStorage.Shared.Types)
 
 local InventoryService = {}
@@ -89,6 +94,44 @@ function InventoryService.RemovePart(player: Player, uid: string): boolean
 	data.Inventory[uid] = nil
 	DataService.MarkChanged(player)
 	return true
+end
+
+function InventoryService.GetScrapValue(part: Types.PartInstance): number
+	local item = Items.ById[part.ItemId]
+	if not item then
+		return 0
+	end
+	return math.max(1, math.floor(item.BaseValue * PriceFormula.PartScore(part) * Economy.SCRAP_PART_FRACTION))
+end
+
+-- Scraps a loose (unfitted) part for cash. No yields between the checks and the change.
+function InventoryService.ScrapPart(player: Player, uid: string): (boolean, string?)
+	local data = DataService.Get(player)
+	local part = data and data.Inventory[uid]
+	if not data or not part then
+		return false, "You don't have that part"
+	end
+	if InventoryService.GetFittedMap(data)[uid] then
+		return false, "Remove it from the car first"
+	end
+	local value = InventoryService.GetScrapValue(part)
+	data.Inventory[uid] = nil
+	EconomyService.AddCash(player, value, "PartScrap")
+	return true, `Scrapped for ${value}`
+end
+
+function InventoryService.Init() end
+
+function InventoryService.Start()
+	Remotes.GetFunction(Remotes.Functions.Inventory_ScrapPart).OnServerInvoke = function(player, uid)
+		if not RateLimiter.Allow(player, "Inventory_ScrapPart") then
+			return false, "Slow down"
+		end
+		if typeof(uid) ~= "string" then
+			return false, "Bad request"
+		end
+		return InventoryService.ScrapPart(player, uid)
+	end
 end
 
 return InventoryService

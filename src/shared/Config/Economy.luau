@@ -50,6 +50,8 @@ local Economy = {
 	CREW_BOOST_PER_FRIEND = 0.1, -- Crew Boost ships in version 1, not graybox
 	CREW_BOOST_MAX = 1.4,
 	SCRAP_INCOMPLETE_FRACTION = 0.2, -- incomplete vehicle scraps for 20% of base
+	-- Scrapping a loose part pays item BaseValue x PartScore x this (starting value, not from the plan)
+	SCRAP_PART_FRACTION = 0.25,
 
 	-- First 60 seconds (section 4.1, step 6)
 	STARTER_FITTED_SOCKETS = { "Engine", "Gearbox", "Wheels", "Suspension" },

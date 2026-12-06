@@ -27,6 +27,7 @@ local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 local VehicleService = require(script.Parent.VehicleService)
 local ClientStateService = require(script.Parent.ClientStateService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local TAG = "ScavengeSource"
 local DISTANCE_TOLERANCE = 4 -- studs of slack for movement/latency on top of the config distance
@@ -87,7 +88,11 @@ local function onSearch(player: Player, source: BasePart)
 
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not root or (root.Position - source.Position).Magnitude > Economy.MAX_SCAVENGE_DISTANCE + DISTANCE_TOLERANCE + source.Size.Magnitude / 2 then
+	if
+		not root
+		or (root.Position - source.Position).Magnitude
+			> Economy.MAX_SCAVENGE_DISTANCE + DISTANCE_TOLERANCE + source.Size.Magnitude / 2
+	then
 		return
 	end
 
@@ -115,24 +120,32 @@ local function onSearch(player: Player, source: BasePart)
 	count = math.min(count, free)
 
 	local revealed = Remotes.GetEvent(Remotes.Events.Scavenge_PartRevealed)
-	for _ = 1, count do
+	local announced = Remotes.GetEvent(Remotes.Events.Scavenge_LegendaryAnnounced)
+	local legendaryId = Rarities.List[#Rarities.List].Id
+	for index = 1, count do
 		local part = rollPart(player, data, wreckVehicleId)
 		local uid = InventoryService.AddPart(player, part)
 		if uid then
-			revealed:FireClient(player, {
-				Uid = uid,
-				ItemId = part.ItemId,
-				Rarity = part.Rarity,
-				Condition = part.Condition,
-				HiddenFault = false,
-			})
+			-- Stagger multi-part wreck reveals so each card is readable
+			task.delay((index - 1) * 0.6, function()
+				revealed:FireClient(player, {
+					Uid = uid,
+					ItemId = part.ItemId,
+					Rarity = part.Rarity,
+					Condition = part.Condition,
+					HiddenFault = false,
+				}, source.Position)
+			end)
+			if part.Rarity == legendaryId then
+				-- Fixed template, no player-written text (section 6.5)
+				announced:FireAllClients(player.DisplayName, part.ItemId)
+			end
 		end
 	end
+	AnalyticsService.Onboarding(player, "FirstPileSearched")
 
 	perSource[player] = now
-		+ if isWreck
-			then Economy.WRECK_RESPAWN
-			else rng:NextNumber(Economy.PILE_RESPAWN_MIN, Economy.PILE_RESPAWN_MAX)
+		+ if isWreck then Economy.WRECK_RESPAWN else rng:NextNumber(Economy.PILE_RESPAWN_MIN, Economy.PILE_RESPAWN_MAX)
 end
 
 local function setupSource(instance: Instance)

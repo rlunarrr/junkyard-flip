@@ -56,7 +56,7 @@ export type PriceBreakdown = {
 }
 
 -- What the server sends to ONE client about that client only (section 13: no private data of others)
-export type ClientPart = PartInstance & { Uid: string, FittedTo: string? }
+export type ClientPart = PartInstance & { Uid: string, FittedTo: string?, ScrapValue: number? }
 
 export type ClientProject = {
 	Lift: string,
@@ -73,6 +73,7 @@ export type ClientState = {
 	StorageCap: number,
 	Parts: { ClientPart },
 	Projects: { ClientProject },
+	Onboarding: string?, -- "Search" | "Fit" | "Sell" until the first sale, then nil
 	GameVersion: string,
 }
 

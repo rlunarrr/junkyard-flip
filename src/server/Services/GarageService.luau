@@ -25,6 +25,7 @@ local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local DataService = require(script.Parent.DataService)
 local EconomyService = require(script.Parent.EconomyService)
 local VehicleService = require(script.Parent.VehicleService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local PLOT_TAG = "GaragePlot"
 local GRAYBOX_LIFTS = 2
@@ -83,7 +84,13 @@ local function buildGarage(player: Player, plot: BasePart): Model
 	model.Name = `Garage_{player.UserId}`
 	local top = plot.CFrame * CFrame.new(0, plot.Size.Y / 2, 0)
 
-	local sign = block("Sign_Owner", Vector3.new(10, 0.5, 2), top * CFrame.new(0, 0.25, -plot.Size.Z / 2 + 3), Color3.fromRGB(40, 40, 60), model)
+	local sign = block(
+		"Sign_Owner",
+		Vector3.new(10, 0.5, 2),
+		top * CFrame.new(0, 0.25, -plot.Size.Z / 2 + 3),
+		Color3.fromRGB(40, 40, 60),
+		model
+	)
 	label(sign, "OwnerLabel", `{player.DisplayName}'s Garage`)
 
 	for lift = 1, GRAYBOX_LIFTS do
@@ -93,7 +100,8 @@ local function buildGarage(player: Player, plot: BasePart): Model
 
 		local car = Instance.new("Model")
 		car.Name = `ProjectCar_Lift_{lift}`
-		local body = block("Body", Vector3.new(7, 3, 15), liftCFrame * CFrame.new(0, 1.8, 0), Color3.fromRGB(200, 200, 200), car)
+		local body =
+			block("Body", Vector3.new(7, 3, 15), liftCFrame * CFrame.new(0, 1.8, 0), Color3.fromRGB(200, 200, 200), car)
 		car.PrimaryPart = body
 		local sockets = Vehicles.ById[Vehicles.STARTER_VEHICLE_ID].Sockets
 		for index, socket in sockets do
@@ -197,7 +205,8 @@ function GarageService.Upgrade(player: Player): (boolean, string?)
 	data.GarageLevel = nextLevel.Level
 	VehicleService.EnsureProjects(player)
 	DataService.MarkChanged(player)
-	return true, `Garage Lv {nextLevel.Level}!`
+	AnalyticsService.Onboarding(player, "FirstUpgrade")
+	return true, `Garage Lv {nextLevel.Level}! Lift 2 is open and storage doubled`
 end
 
 function GarageService.Init() end

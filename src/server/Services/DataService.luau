@@ -18,7 +18,9 @@ local ServerStorage = game:GetService("ServerStorage")
 local packages = ServerStorage:FindFirstChild("ServerPackages")
 local profileStoreModule = packages and packages:FindFirstChild("ProfileStore")
 if not profileStoreModule then
-	error("[DataService] ProfileStore is missing. Run `wally install` in the project folder, then restart `rojo serve`.")
+	error(
+		"[DataService] ProfileStore is missing. Run `wally install` in the project folder, then restart `rojo serve`."
+	)
 end
 local ProfileStore = require(profileStoreModule :: ModuleScript) :: any
 local GameConfig = require(ReplicatedStorage.Shared.Config.Game)

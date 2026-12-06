@@ -22,6 +22,7 @@ local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
 local ORDER = {
 	"DataService",
+	"AnalyticsService",
 	"EconomyService",
 	"InventoryService",
 	"VehicleService",

@@ -17,7 +17,9 @@ local FOLDER_NAME = "Remotes"
 -- Server -> client
 local EVENTS = {
 	Data_StateChanged = "Data_StateChanged", -- (state: ClientState)
-	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart)
+	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart, sourcePosition: Vector3)
+	Scavenge_LegendaryAnnounced = "Scavenge_LegendaryAnnounced", -- (finderName: string, itemId: string) to ALL
+	Economy_CashEarned = "Economy_CashEarned", -- (amount: number, reason: string)
 	UI_Toast = "UI_Toast", -- (message: string)
 }
 
@@ -28,6 +30,7 @@ local FUNCTIONS = {
 	Vehicle_RemovePart = "Vehicle_RemovePart", -- (lift: string, socket: string) -> (ok, message?)
 	Vehicle_Sell = "Vehicle_Sell", -- (lift: string) -> (ok, message?)
 	Garage_Upgrade = "Garage_Upgrade", -- () -> (ok, message?)
+	Inventory_ScrapPart = "Inventory_ScrapPart", -- (uid: string) -> (ok, message?)
 }
 
 local Remotes = {

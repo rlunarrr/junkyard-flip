@@ -28,6 +28,7 @@ local RateLimiter = require(Lib.RateLimiter)
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 local EconomyService = require(script.Parent.EconomyService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local rng = Random.new()
 
@@ -148,6 +149,7 @@ function VehicleService.FitPart(player: Player, lift: string, socket: string, ui
 	-- Swapping returns the old part to storage; net storage use is unchanged.
 	project.Sockets[socket] = uid
 	DataService.MarkChanged(player)
+	AnalyticsService.Onboarding(player, "FirstPartFitted")
 	return true
 end
 
@@ -184,6 +186,7 @@ function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 	data.Projects[lift] = nil
 	EconomyService.AddCash(player, price.Total, `VehicleSale_{project.VehicleId}`)
 	VehicleService.EnsureProjects(player)
+	AnalyticsService.Onboarding(player, "FirstVehicleSold")
 	return true, `Sold for ${price.Total}`
 end
 

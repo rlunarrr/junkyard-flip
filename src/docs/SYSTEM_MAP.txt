@@ -45,10 +45,15 @@ PRICE FORMULA  (doc: section 3, Sale price formula)
   Shared:      src/shared/PriceFormula.luau  (server = authoritative, client = preview only)
   Config:      Config/Economy (SET_BONUS_*, DEMAND_DEFAULT, CREW_BOOST_*), Config/Rarities
 
-INVENTORY  (doc: section 3 data shape, 4.1 step 5 storage)
-  What:        Part instances by uid; fitted parts stay in Inventory but don't use storage
+INVENTORY  (doc: section 3 data shape, 4.1 step 5 storage, 10.3 Inventory)
+  What:        Part instances by uid; fitted parts stay in Inventory but don't use storage;
+               loose parts can be scrapped for cash
   Server:      src/server/Services/InventoryService.luau
-  Config:      Config/Economy.GarageLevels[n].StorageCap, Config/Items
+  Client:      src/client/Controllers/UIController.luau (StoragePanel)
+  Config:      Config/Economy (GarageLevels[n].StorageCap, SCRAP_PART_FRACTION), Config/Items
+  Remotes:     Inventory_ScrapPart
+  UI:          PlayerGui/HUD/StorageButton, PlayerGui/HUD/StoragePanel
+  Analytics:   Source: PartScrap
 
 SCAVENGING  (doc: section 4.1)
   What:        Hold-to-search piles (1.5 s) and wrecks (3 s); per-player cooldowns; loot rolls;
@@ -57,8 +62,9 @@ SCAVENGING  (doc: section 4.1)
   Client:      src/client/Controllers/UIController.luau (reveal card)
   Config:      Config/Economy (PILE_*, WRECK_*, USEFUL_DROP_CHANCE, GUARANTEED_FIRST_SEARCHES),
                Config/Rarities (weights), Config/Items
-  Remotes:     Scavenge_PartRevealed (server -> client). Searching itself is a server-side
-               ProximityPrompt.Triggered, so no client remote can trigger a roll.
+  Remotes:     Scavenge_PartRevealed (server -> client), Scavenge_LegendaryAnnounced (server -> all).
+               Searching itself is a server-side ProximityPrompt.Triggered, so no client
+               remote can trigger a roll.
   Studio:      Any BasePart tagged ScavengeSource, attribute SourceType = "Pile" | "Wreck",
                wrecks also VehicleId (e.g. "car_hatch")
   UI:          PlayerGui/HUD/RevealCard
@@ -87,6 +93,34 @@ CLIENT STATE  (doc: section 2 rules, section 13)
   Client:      src/client/Controllers/StateController.luau
   Remotes:     Data_StateChanged, Data_RequestState, UI_Toast
   UI:          PlayerGui/HUD/Toast
+
+ONBOARDING  (doc: section 4.1 step 6, 10.3 Onboarding)
+  What:        Search -> Fit -> Sell hints until the first sale; yellow guide line and
+               "SEARCH HERE" marker on the nearest pile not searched in the last 90 s
+  Server:      src/server/Services/ClientStateService.luau (computes ClientState.Onboarding)
+  Client:      src/client/Controllers/OnboardingController.luau
+  UI:          PlayerGui/OnboardingHint/HintLabel, PlayerGui/OnboardingMarker
+
+REVEAL EFFECTS  (doc: section 11.1, 6.5 Legendary find)
+  What:        Rarity-coloured burst at the source (size and length by rarity), sparkles from
+               Mint, gold light beam for Legendary, Legendary chat announcement (fixed template)
+  Client:      src/client/Controllers/FXController.luau
+  Config:      Config/Rarities (Color, RevealSeconds)
+  Remotes:     Scavenge_PartRevealed, Scavenge_LegendaryAnnounced
+  Studio:      Workspace/ClientEffects (client-only parts)
+
+ANALYTICS / PLAYTEST TIMER  (doc: section 15.1; Investment, Prototype go criteria)
+  What:        Wrapper for all analytics. Economy events; Onboarding funnel steps 1-6
+               (Joined, FirstPileSearched, FirstPartFitted, FirstVehicleSold, FirstUpgrade,
+               Played10Min). Each step also prints "[Playtest] <name>: <step> at <n> s" to Output.
+  Server:      src/server/Services/AnalyticsService.luau
+  Used by:     EconomyService, ScavengeService, VehicleService, GarageService
+
+CASH FEEDBACK  (doc: section 10.1 Motion, 4.4 step 2)
+  What:        Cash counts up instead of jumping; "+$N" floats up on every cash gain
+  Client:      src/client/Controllers/UIController.luau
+  Remotes:     Economy_CashEarned (server -> client)
+  UI:          PlayerGui/HUD/CashPanel/CashLabel, PlayerGui/HUD/CashEarnedFloat
 
 SECURITY  (doc: section 13)
   What:        Rate limit on every client request (10/s); argument type checks in every handler
