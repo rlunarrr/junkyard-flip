@@ -7,8 +7,8 @@
             4.3 (Repair), 5.2 (repair bench Lv 2, paint booth Lv 4), 5.3 (Work pieces)
   Uses:     nothing
   Used by:  Progression, UpgradeService, RepairService, GarageService, UIController
-  Notes:    In version 1 these are build pieces the player places; the graybox has no build mode,
-            so buying one adds it to PlayerData.BuildInventory and that alone switches it on.
+  Notes:    These are build pieces too (Config/Build, same id, price and level; BuildTests checks).
+            Buying one here adds it to PlayerData.BuildInventory; it works once placed in build mode.
             Numbers marked GUESS are not in the plan or the sim. Tune them in playtests.
 ]]
 
