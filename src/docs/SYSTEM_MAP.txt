@@ -291,22 +291,26 @@ CREW BOOST  (doc: section 6.1)
 
 HEAVY HAULS  (doc: section 6.2)
   What:        2-player towing of a heavy wreck every 10 minutes (bus in v1, any 2 tow trucks).
-               Hook tow truck (E) -> both hold Secure chains (F) together within 20 studs ->
-               bus goes to the first hooker's garage -> each player gets 5-8 parts, one rarity up
+               Back your tow truck's hitch to the bus's front TowPoint, Hook tow truck (E) -> both
+               hold Secure chains (F) together within 20 studs -> both trucks hitched (TowService)
+               -> pull it to the first hooker's garage -> each player gets 5-8 parts, one rarity up
   Server:      src/server/Services/HeavyHaulService.luau,
-               src/server/Lib/HeavyHaulRules.luau (pure: hooks, securing, escort, loot),
+               src/server/Lib/HeavyHaulRules.luau (pure: hooks, securing, both-hitched check, loot),
                src/server/Graybox/HeavyHaulWorld.luau (fallback spawn points)
+  Uses:        TowService (Register, HitchDistance, Hitch, Unhitch, OnUnhitched, Unregister)
   Client:      src/client/Controllers/HeavyHaulController.luau (chat announcement, HUD card)
-  Config:      src/shared/Config/HeavyHauls.luau   (spawn interval, securing, towing, loot odds)
+  Config:      src/shared/Config/HeavyHauls.luau   (spawn interval, securing, loot odds),
+               Config/Towing (Kinds.bus Mass, HITCH_DISTANCE)
   Remotes:     HeavyHaul_Status, HeavyHaul_Announced (server -> all), HeavyHaul_RequestStatus.
                Hooking/securing are server-side ProximityPrompt events (no client remote),
                instead of the plan's HeavyHaul_SecureChains / HeavyHaul_Deliver remotes.
   Studio:      Workspace/Zones/*/HeavyHaulSpawnPoints  (tag: HeavyHaulSpawn; bus sits on top,
                facing LookVector). Live haul: Workspace/HeavyHauls/HeavyHaul_Bus
+               (Body/TowPoint attachment holds HookPrompt and SecurePrompt; tag Towable)
   UI:          Workspace/HeavyHauls/HeavyHaul_Bus/Body/HeavyHaulMarker (world marker),
                PlayerGui/CrewHUD/HeavyHaulCard
   Analytics:   CrewHaul funnel, HeavyHaulDelivered; cash source HeavyHaulScrap (storage full)
-  Subsystems:  Spawning, Chain securing, Towing (STAND-IN escort until drivable tow trucks),
+  Subsystems:  Spawning, Chain securing, Towing (two real tow trucks via TowService),
                Loot roll, World marker
 
 INVITE REWARDS  (doc: section 6.3)
