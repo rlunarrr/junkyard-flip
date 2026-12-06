@@ -10,6 +10,10 @@ python3 tools/offline/bundle.py . ServerScriptService.Server.Tests.BuildTests /t
 # BuildService with fake DataService/EconomyService/GarageService (place, move, paint, delete,
 # refunds, fill, undo/redo, lift slots, wall dependants)
 python3 tools/offline/bundle.py . ServerScriptService.Server.Tests.BuildTests /tmp/run.luau --extra tools/offline/BuildServiceOffline.luau && luau /tmp/run.luau
+
+# DataService with a fake ProfileStore (load, migration, repair, newer-data refusal, load failure,
+# exactly-once receipts)
+python3 tools/offline/bundle.py . ServerScriptService.Server.Tests.DataTests /tmp/run.luau --extra tools/offline/DataServiceOffline.luau && luau /tmp/run.luau
 ```
 
 `bundle.py` turns every module under `src/shared` and `src/server` into one file with tiny

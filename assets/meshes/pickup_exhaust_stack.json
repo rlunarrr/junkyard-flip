@@ -1,0 +1,106 @@
+{
+  "asset": "pickup_exhaust_stack",
+  "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+  "triangles": 364,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_exhaust_stack_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_exhaust_stack_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_exhaust_stack_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_exhaust_stack_MetalnessMap.png"
+  },
+  "meshes": {
+    "Pipes": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.266,
+        0.15,
+        -7.387
+      ],
+      "size": [
+        4.068,
+        0.65,
+        8.574
+      ],
+      "surfaceAppearance": true,
+      "triangles": 244
+    },
+    "Muffler_Label": {
+      "role": "Brand",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.15,
+        0.15,
+        -4.0
+      ],
+      "size": [
+        0.05,
+        0.35,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Tips": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        2.4,
+        0.2,
+        -6.0
+      ],
+      "size": [
+        0.7,
+        0.42,
+        0.899
+      ],
+      "surfaceAppearance": true,
+      "triangles": 72
+    },
+    "TipTrim": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        2.0,
+        0.2,
+        -6.0
+      ],
+      "size": [
+        0.08,
+        0.5,
+        0.476
+      ],
+      "surfaceAppearance": false,
+      "triangles": 36
+    }
+  },
+  "extra": {
+    "socket": "Exhaust",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_exhaust_stack.fbx"
+}

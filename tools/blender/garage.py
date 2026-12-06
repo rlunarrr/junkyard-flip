@@ -12,6 +12,8 @@ def _asset(name):
     W, H, D = SIZES[name]
     A = Asset(name, f"bottom centre on the floor; Root box {W}x{H}x{D} centred at (0, {H / 2}, 0), front -Z")
     A.extra["root"] = {"size": [W, H, D], "center": [0, H / 2, 0]}
+    A.segments = 2  # props: lighter rounds keep them within 1,500 triangles
+    A.small_segments = 1
     return A, W, H, D
 
 
@@ -30,7 +32,7 @@ def lift_2post():
             p0 = V(x0 - s * 0.3, 0.9, dz * 0.4)
             p1 = V(s * 2.6, 0.9, dz * 3.6)
             A.beam("Arms", O, p0, p1, 0.35, "SteelDark", "Metal", "Metal")
-            A.cylinder("ArmPads", 0.25, 0.8, CF(p1.x, 1.18, p1.z) @ AXIS_Y, "Rubber", None, "Rubber", segs=10)
+            A.cylinder("ArmPads", 0.25, 0.8, CF(p1.x, 1.18, p1.z) @ AXIS_Y, "Rubber", None, "Rubber", segs=10, bevel=0.035)
         A.span("SafetyStripes", O, s * (W / 2 - 0.05), s * (W / 2 - 0.25), 0.15, H - 0.7, -0.52, 0.52, "Safety", None, None, bevel=0)
     # overhead beam, hydraulic lines, control box
     A.span("OverheadBeam", O, -W / 2 + 0.15, W / 2 - 0.15, H - 0.7, H, -0.4, 0.4, "SteelDark", "Metal", "Metal")
@@ -85,7 +87,7 @@ def work_paint_booth():
     for x0, x1 in ((-W / 2, -W / 2 + t), (W / 2 - t, W / 2)):
         for z in (-D / 2, 0, D / 2):
             z0, z1 = max(z - t / 2, -D / 2), min(z + t / 2, D / 2)
-            A.span("Frame", O, x0, x1, 0, H, z0, z1, "SteelDark", "Metal", "Metal")
+            A.span("Frame", O, x0, x1, 0, H, z0, z1, "SteelDark", "Metal", "Metal", bevel=0.035)
     # side walls and back wall (open front, -Z)
     for s in (-1, 1):
         x0, x1 = (W / 2 - 0.2, W / 2 - 0.05) if s > 0 else (-W / 2 + 0.05, -W / 2 + 0.2)

@@ -75,6 +75,7 @@ Theme.Legacy = {
 	["28783c"] = Theme.Color.PositiveDeep, -- FIT_READY 40,120,60
 	["373c50"] = Theme.Color.Track, -- BAR_BACK 55,60,80
 	["e6be28"] = Theme.Color.Accent, -- BAR_FILL 230,190,40
+	["282e46"] = Theme.Color.Header, -- shop CARD 40,46,70
 }
 
 Theme.Font = {

@@ -23,12 +23,14 @@ export type MeshInfo = {
 	color: { number }?,
 	material: string?,
 	transparency: number?,
+	surfaceAppearance: boolean?,
 	center: { number },
 	size: { number },
 }
 export type AssetInfo = {
 	assetId: string?,
 	pivot: string?,
+	textures: { [string]: string }?, -- ColorMap/NormalMap/RoughnessMap/MetalnessMap image ids
 	meshes: { [string]: MeshInfo },
 }
 
@@ -49,6 +51,7 @@ end
 
 MeshCache.Manifest = manifest
 MeshCache.CACHE_FOLDER = "MeshCache"
+MeshCache.TEXTURE_TEMPLATE = "TextureTemplate"
 
 local function cacheFolder(): Instance?
 	return ReplicatedStorage:FindFirstChild(MeshCache.CACHE_FOLDER)
@@ -152,6 +155,17 @@ function MeshCache.build(name: string, rootName: string?, scale: (number | Vecto
 				if not child:IsA("SurfaceAppearance") then
 					child:Destroy()
 				end
+			end
+			if mesh.surfaceAppearance and not part:FindFirstChildWhichIsA("SurfaceAppearance") then
+				-- textures embedded in the upload didn't come through: use the one MeshLibraryService
+				-- built from the asset's image ids (AssetService:CreateSurfaceAppearanceAsync)
+				local template = source:FindFirstChild(MeshCache.TEXTURE_TEMPLATE)
+				if template then
+					template:Clone().Parent = part
+				end
+			end
+			if mesh.color then
+				Kit.setColor(part, part.Color) -- tint the SurfaceAppearance with the mesh colour
 			end
 			part.Parent = model
 			placed += 1

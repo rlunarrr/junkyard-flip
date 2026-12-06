@@ -194,8 +194,12 @@ function Progression.CheckPaint(data: Types.PlayerData, project: Types.Project?,
 	if not project then
 		return "No vehicle on that lift"
 	end
-	if not Tools.PaintById[colourId] then
+	local colour = Tools.PaintById[colourId]
+	if not colour then
 		return "Unknown colour"
+	end
+	if colour.Premium then
+		return "Premium paints are applied from the Shop"
 	end
 	if project.Paint == colourId then
 		return "It's already that colour"

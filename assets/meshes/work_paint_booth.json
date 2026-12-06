@@ -1,0 +1,314 @@
+{
+  "asset": "work_paint_booth",
+  "pivot": "bottom centre on the floor; Root box 14x10x22 centred at (0, 5.0, 0), front -Z",
+  "triangles": 972,
+  "textures": {
+    "ColorMap": "assets/textures/work_paint_booth_ColorMap.png",
+    "NormalMap": "assets/textures/work_paint_booth_NormalMap.png",
+    "RoughnessMap": "assets/textures/work_paint_booth_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/work_paint_booth_MetalnessMap.png"
+  },
+  "meshes": {
+    "Frame": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        14.0,
+        10.0,
+        22.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 264
+    },
+    "Walls": {
+      "role": "Plain",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.7,
+        0.025
+      ],
+      "size": [
+        13.9,
+        9.4,
+        21.85
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "Windows": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.6,
+        0.0
+      ],
+      "size": [
+        14.04,
+        2.8,
+        16.0
+      ],
+      "surfaceAppearance": false,
+      "triangles": 48
+    },
+    "Stripes": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "size": [
+        14.06,
+        0.5,
+        21.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "Filters": {
+      "role": "Plain",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.0,
+        10.76
+      ],
+      "size": [
+        12.2,
+        2.8,
+        0.12
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "Roof": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.6,
+        0.0
+      ],
+      "size": [
+        14.0,
+        0.4,
+        22.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Roof_Plenum": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.9,
+        0.0
+      ],
+      "size": [
+        10.0,
+        0.2,
+        16.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "CeilingLights": {
+      "role": "Light",
+      "color": [
+        255,
+        244,
+        220
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.325,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.15,
+        19.0
+      ],
+      "surfaceAppearance": false,
+      "triangles": 88
+    },
+    "Header": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.0,
+        -10.85
+      ],
+      "size": [
+        14.0,
+        0.8,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Header_Sign": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.0,
+        -11.025
+      ],
+      "size": [
+        6.0,
+        0.5,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "FloorGrate": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.05,
+        0.0
+      ],
+      "size": [
+        13.4,
+        0.1,
+        21.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "HoseReel": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        5.8,
+        4.5,
+        10.5
+      ],
+      "size": [
+        1.365,
+        1.4,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Hose": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        5.15,
+        2.4,
+        9.85
+      ],
+      "size": [
+        1.409,
+        2.866,
+        1.409
+      ],
+      "surfaceAppearance": true,
+      "triangles": 20
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        14,
+        10,
+        22
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/work_paint_booth.fbx"
+}

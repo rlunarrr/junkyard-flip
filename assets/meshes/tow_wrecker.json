@@ -1,0 +1,1090 @@
+{
+  "asset": "tow_wrecker",
+  "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
+  "triangles": 8460,
+  "textures": {
+    "ColorMap": "assets/textures/tow_wrecker_ColorMap.png",
+    "NormalMap": "assets/textures/tow_wrecker_NormalMap.png",
+    "RoughnessMap": "assets/textures/tow_wrecker_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/tow_wrecker_MetalnessMap.png"
+  },
+  "meshes": {
+    "Underbody": {
+      "role": "Metal",
+      "color": [
+        52,
+        54,
+        60
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        -5.0
+      ],
+      "size": [
+        4.9,
+        3.8,
+        10.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 60
+    },
+    "Body": {
+      "role": "Paint",
+      "color": [
+        242,
+        140,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.25,
+        -0.45
+      ],
+      "size": [
+        8.32,
+        7.3,
+        21.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 2850
+    },
+    "Frame": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.05,
+        5.45
+      ],
+      "size": [
+        4.0,
+        0.9,
+        10.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 60
+    },
+    "Mudguards": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.2,
+        6.0
+      ],
+      "size": [
+        9.0,
+        0.2,
+        4.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "MudFlaps": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.7,
+        8.15
+      ],
+      "size": [
+        9.0,
+        2.8,
+        0.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "Frame_RearBar": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        10.3
+      ],
+      "size": [
+        7.2,
+        0.8,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "TailLights": {
+      "role": "Light",
+      "color": [
+        226,
+        40,
+        40
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        10.53
+      ],
+      "size": [
+        7.0,
+        0.5,
+        0.06
+      ],
+      "surfaceAppearance": false,
+      "triangles": 24
+    },
+    "Door_L": {
+      "role": "Paint",
+      "color": [
+        242,
+        140,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -3.225,
+        1.54,
+        -2.0
+      ],
+      "size": [
+        1.55,
+        3.68,
+        3.52
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Door_L_Handle": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -4.05,
+        2.775,
+        -0.75
+      ],
+      "size": [
+        0.1,
+        0.15,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Door_L_Mirror": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -4.175,
+        3.8,
+        -3.375
+      ],
+      "size": [
+        0.55,
+        0.5,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "SideSkirts": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.25,
+        -1.7
+      ],
+      "size": [
+        8.16,
+        0.3,
+        4.2
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    },
+    "Door_R": {
+      "role": "Paint",
+      "color": [
+        242,
+        140,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        3.225,
+        1.54,
+        -2.0
+      ],
+      "size": [
+        1.55,
+        3.68,
+        3.52
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Door_R_Handle": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        4.05,
+        2.775,
+        -0.75
+      ],
+      "size": [
+        0.1,
+        0.15,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Door_R_Mirror": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        4.175,
+        3.8,
+        -3.375
+      ],
+      "size": [
+        0.55,
+        0.5,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Grille": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.5,
+        -11.03
+      ],
+      "size": [
+        4.2,
+        0.9,
+        0.06
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Grille_Slats": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.54,
+        -11.075
+      ],
+      "size": [
+        4.0,
+        0.68,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "HeadLight_Bezels": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.65,
+        -11.03
+      ],
+      "size": [
+        7.47,
+        1.2,
+        0.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "HeadLights": {
+      "role": "Light",
+      "color": [
+        255,
+        246,
+        214
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.65,
+        -11.08
+      ],
+      "size": [
+        7.25,
+        0.95,
+        0.12
+      ],
+      "surfaceAppearance": false,
+      "triangles": 184
+    },
+    "Indicators": {
+      "role": "Light",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.95,
+        -11.04
+      ],
+      "size": [
+        6.9,
+        0.2,
+        0.08
+      ],
+      "surfaceAppearance": false,
+      "triangles": 24
+    },
+    "Bumper_Front": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.05,
+        -10.9
+      ],
+      "size": [
+        8.1,
+        0.86,
+        1.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 348
+    },
+    "Bumper_Rear": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.05,
+        10.4
+      ],
+      "size": [
+        8.1,
+        0.86,
+        1.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 348
+    },
+    "NumberPlates": {
+      "role": "Plain",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.025,
+        -0.25
+      ],
+      "size": [
+        1.6,
+        0.45,
+        22.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "Hood": {
+      "role": "Paint",
+      "color": [
+        242,
+        140,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.585,
+        -8.075
+      ],
+      "size": [
+        7.4,
+        0.37,
+        5.75
+      ],
+      "surfaceAppearance": true,
+      "triangles": 398
+    },
+    "Glass_Windshield": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.9,
+        -4.2
+      ],
+      "size": [
+        6.5,
+        3.023,
+        1.672
+      ],
+      "surfaceAppearance": false,
+      "triangles": 44
+    },
+    "Glass_Side": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.9,
+        -1.625
+      ],
+      "size": [
+        6.74,
+        3.0,
+        3.55
+      ],
+      "surfaceAppearance": false,
+      "triangles": 24
+    },
+    "Glass_SideFront": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.892,
+        -4.196
+      ],
+      "size": [
+        6.74,
+        2.984,
+        1.592
+      ],
+      "surfaceAppearance": false,
+      "triangles": 64
+    },
+    "Glass_Back": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.9,
+        0.425
+      ],
+      "size": [
+        5.6,
+        2.3,
+        0.05
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "Dashboard": {
+      "role": "Plain",
+      "color": [
+        58,
+        56,
+        62
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.95,
+        -4.5
+      ],
+      "size": [
+        4.9,
+        0.9,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Seats": {
+      "role": "Plain",
+      "color": [
+        84,
+        70,
+        64
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.1,
+        -1.438
+      ],
+      "size": [
+        4.1,
+        2.85,
+        1.925
+      ],
+      "surfaceAppearance": true,
+      "triangles": 648
+    },
+    "SteeringWheel": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -1.25,
+        2.55,
+        -3.523
+      ],
+      "size": [
+        1.15,
+        1.081,
+        1.41
+      ],
+      "surfaceAppearance": true,
+      "triangles": 116
+    },
+    "SteeringWheel_Hub": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -1.25,
+        2.55,
+        -3.15
+      ],
+      "size": [
+        0.333,
+        0.379,
+        0.297
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "Locker_Doors": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.6,
+        2.1
+      ],
+      "size": [
+        8.1,
+        3.0,
+        2.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "Wrecker_Deck": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.15,
+        5.3
+      ],
+      "size": [
+        4.9,
+        0.3,
+        9.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Boom_Turret": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.9,
+        5.0
+      ],
+      "size": [
+        2.6,
+        1.2,
+        2.574
+      ],
+      "surfaceAppearance": true,
+      "triangles": 172
+    },
+    "Boom_Outer": {
+      "role": "Paint",
+      "color": [
+        242,
+        140,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.618,
+        7.307
+      ],
+      "size": [
+        0.9,
+        4.246,
+        4.909
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Boom_Inner": {
+      "role": "Metal",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        8.272,
+        10.503
+      ],
+      "size": [
+        0.6,
+        2.886,
+        3.348
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Boom_Rams": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.778,
+        7.097
+      ],
+      "size": [
+        1.4,
+        3.326,
+        2.441
+      ],
+      "surfaceAppearance": true,
+      "triangles": 56
+    },
+    "Boom_Sheave": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.6,
+        12.1
+      ],
+      "size": [
+        0.4,
+        0.9,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 140
+    },
+    "TowCable": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.35,
+        12.1
+      ],
+      "size": [
+        0.087,
+        8.5,
+        0.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 20
+    },
+    "TowHook_Block": {
+      "role": "Metal",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.0,
+        12.1
+      ],
+      "size": [
+        0.5,
+        0.6,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "TowHook": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.55,
+        12.1
+      ],
+      "size": [
+        0.666,
+        0.7,
+        0.18
+      ],
+      "surfaceAppearance": true,
+      "triangles": 80
+    },
+    "Underlift": {
+      "role": "Metal",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.05,
+        11.3
+      ],
+      "size": [
+        0.8,
+        0.5,
+        3.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Underlift_Bar": {
+      "role": "Metal",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.025,
+        13.65
+      ],
+      "size": [
+        4.8,
+        0.45,
+        1.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 324
+    },
+    "Chevrons_Yellow": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        10.13
+      ],
+      "size": [
+        7.57,
+        0.938,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "Chevrons_Black": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        10.13
+      ],
+      "size": [
+        6.936,
+        0.938,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "LightBar_Base": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        6.825,
+        -1.5
+      ],
+      "size": [
+        4.6,
+        0.15,
+        0.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "LightBar_Lamps": {
+      "role": "Light",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        -0.04,
+        7.075,
+        -1.5
+      ],
+      "size": [
+        4.32,
+        0.35,
+        0.56
+      ],
+      "surfaceAppearance": false,
+      "triangles": 540
+    },
+    "Stripes": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.6,
+        -5.15
+      ],
+      "size": [
+        8.1,
+        0.3,
+        11.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    }
+  },
+  "extra": {
+    "Hood_hinge": [
+      0,
+      3.4,
+      -5.2
+    ],
+    "layout": "tow_wrecker",
+    "Door_hinges": {
+      "Door_L": [
+        -4.0,
+        1.5,
+        -3.8
+      ],
+      "Door_R": [
+        4.0,
+        1.5,
+        -3.8
+      ]
+    }
+  },
+  "fbx": "assets/meshes/tow_wrecker.fbx"
+}

@@ -1827,7 +1827,18 @@ local function bindInputs()
 		end
 		local mapHud = gui.Parent and gui.Parent:FindFirstChild("MapHUD")
 		local fullMap = mapHud and mapHud:FindFirstChild("FullMap") :: GuiObject?
-		if fullMap and fullMap.Visible then
+		local shopGui = gui.Parent and gui.Parent:FindFirstChild("ShopGui")
+		local shopPanel = shopGui and shopGui:FindFirstChild("ShopPanel") :: GuiObject?
+		if shopPanel and shopPanel.Visible then
+			local ok, ShopController = pcall(function()
+				return require(script.Parent:FindFirstChild("ShopController") :: ModuleScript) :: any
+			end)
+			if ok and ShopController and ShopController.Close then
+				ShopController.Close()
+			else
+				shopPanel.Visible = false
+			end
+		elseif fullMap and fullMap.Visible then
 			fullMap.Visible = false
 		elseif GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(gui) then
 			GuiService.SelectedObject = nil

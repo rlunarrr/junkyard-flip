@@ -1,11 +1,230 @@
 {
+  "ScrapPile_Large": {
+    "assetId": "116390966375587",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_ScrapPile_Large",
+    "fbx": "assets/meshes/ScrapPile_Large.fbx",
+    "meshes": [
+      "Drums_FadedBlue",
+      "Drums_Rust",
+      "Drums_ToolRed",
+      "Mound",
+      "Panels_Rust",
+      "Panels_car_pickup",
+      "Pipes_Rust",
+      "Pipes_SteelDark",
+      "Tyres"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "99818651722306",
+      "MetalnessMap": "84125673953062",
+      "NormalMap": "138865717456187",
+      "RoughnessMap": "116398493352286"
+    },
+    "uploadedAt": "2026-12-06T15:35:46+00:00"
+  },
+  "ScrapPile_Medium": {
+    "assetId": "95768188306085",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_ScrapPile_Medium",
+    "fbx": "assets/meshes/ScrapPile_Medium.fbx",
+    "meshes": [
+      "Drums_FadedBlue",
+      "Drums_Rust",
+      "Drums_ToolRed",
+      "Mound",
+      "Panels_Rust",
+      "Panels_RustDark",
+      "Panels_car_pickup",
+      "Pipes_CopperPipe",
+      "Pipes_Rust",
+      "Pipes_SteelDark",
+      "Tyres"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "103179716521757",
+      "MetalnessMap": "120273606390280",
+      "NormalMap": "73937331509168",
+      "RoughnessMap": "76940216271440"
+    },
+    "uploadedAt": "2026-12-06T15:35:10+00:00"
+  },
+  "ScrapPile_Small": {
+    "assetId": "109083224870826",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_ScrapPile_Small",
+    "fbx": "assets/meshes/ScrapPile_Small.fbx",
+    "meshes": [
+      "Drums_Rust",
+      "Drums_ToolRed",
+      "Mound",
+      "Panels_RustDark",
+      "Pipes_CopperPipe",
+      "Pipes_Rust",
+      "Tyres"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "79192828338332",
+      "MetalnessMap": "71304577373472",
+      "NormalMap": "71607903732657",
+      "RoughnessMap": "127965945962674"
+    },
+    "uploadedAt": "2026-12-06T15:34:44+00:00"
+  },
+  "Wreck_bike": {
+    "assetId": "116268181935768",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_Wreck_bike",
+    "fbx": "assets/meshes/Wreck_bike.fbx",
+    "meshes": [
+      "Chainring",
+      "Cockpit",
+      "Cockpit_C786c60",
+      "Decal",
+      "Fork",
+      "Frame",
+      "Frame_Rust",
+      "Grips",
+      "TrimBand"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "130963271687748",
+      "MetalnessMap": "135083399247242",
+      "NormalMap": "128836039515933",
+      "RoughnessMap": "140650126049652"
+    },
+    "uploadedAt": "2026-12-06T15:37:50+00:00"
+  },
+  "Wreck_bus": {
+    "assetId": "115183167383828",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_Wreck_bus",
+    "fbx": "assets/meshes/Wreck_bus.fbx",
+    "meshes": [
+      "Body",
+      "Body_Ccc9c48",
+      "Body_Rust",
+      "BrakeDrums",
+      "Bumpers",
+      "Bumpers_RustDark",
+      "Glass",
+      "Lights",
+      "Lights_Rear",
+      "Rims",
+      "Rims_Rust",
+      "Sign",
+      "Stripes",
+      "Tyres",
+      "Underbody"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "83248699581396",
+      "MetalnessMap": "113248821580050",
+      "NormalMap": "121827404190832",
+      "RoughnessMap": "117989573183749"
+    },
+    "uploadedAt": "2026-12-06T15:37:21+00:00"
+  },
+  "Wreck_car_hatch": {
+    "assetId": "134668682460961",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_Wreck_car_hatch",
+    "fbx": "assets/meshes/Wreck_car_hatch.fbx",
+    "meshes": [
+      "Body",
+      "Body_C849090",
+      "Body_Rust",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Grille",
+      "Grille_Slats",
+      "Grille_Slats_Cccc0b4",
+      "HeadLight_Bezels",
+      "HeadLight_Bezels_RustDark",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "NumberPlates",
+      "SideSkirts",
+      "TailLights",
+      "Underbody",
+      "Underbody_Rust",
+      "Underbody_RustDark"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "118547553030146",
+      "MetalnessMap": "100815671949768",
+      "NormalMap": "76772463279920",
+      "RoughnessMap": "127804355523869"
+    },
+    "uploadedAt": "2026-12-06T15:36:21+00:00"
+  },
+  "Wreck_car_pickup": {
+    "assetId": "73109883530754",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_Wreck_car_pickup",
+    "fbx": "assets/meshes/Wreck_car_pickup.fbx",
+    "meshes": [
+      "BedFloor",
+      "Body",
+      "Body_Rust",
+      "Body_RustDark",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLight_Bezels_RustDark",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "NumberPlates",
+      "SideSkirts",
+      "TailLights",
+      "Tailgate",
+      "Tailgate_Handle",
+      "Underbody",
+      "Underbody_RustDark"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "140653556183072",
+      "MetalnessMap": "128858580055164",
+      "NormalMap": "133617400273178",
+      "RoughnessMap": "121968245634066"
+    },
+    "uploadedAt": "2026-12-06T15:36:44+00:00"
+  },
   "car_hatch": {
-    "assetId": "108254758332824",
+    "assetId": "89058490667517",
     "assetType": "Model",
     "displayName": "JunkyardFlip_car_hatch",
     "fbx": "assets/meshes/car_hatch.fbx",
     "meshes": [
-      "ArchTrims",
       "Body",
       "Bumper_Front",
       "Bumper_Rear",
@@ -37,10 +256,63 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:15+00:00"
+    "textures": {
+      "ColorMap": "113902718133864",
+      "MetalnessMap": "79442563962062",
+      "NormalMap": "91263598238476",
+      "RoughnessMap": "81976521861945"
+    },
+    "uploadedAt": "2026-12-06T15:19:56+00:00"
+  },
+  "car_pickup": {
+    "assetId": "104122644243721",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_car_pickup",
+    "fbx": "assets/meshes/car_pickup.fbx",
+    "meshes": [
+      "BedFloor",
+      "Body",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Dashboard",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Glass_Back",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "TailLights",
+      "Tailgate",
+      "Tailgate_Handle",
+      "Underbody"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "74621593443702",
+      "MetalnessMap": "106046302000816",
+      "NormalMap": "102831735920305",
+      "RoughnessMap": "101214977015239"
+    },
+    "uploadedAt": "2026-12-06T15:24:05+00:00"
   },
   "hatch_engine_i3": {
-    "assetId": "96632658825181",
+    "assetId": "105080257652935",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_engine_i3",
     "fbx": "assets/meshes/hatch_engine_i3.fbx",
@@ -61,10 +333,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:35+00:00"
+    "textures": {
+      "ColorMap": "98763934762748",
+      "MetalnessMap": "101980002853241",
+      "NormalMap": "90535853514503",
+      "RoughnessMap": "70754569804838"
+    },
+    "uploadedAt": "2026-12-06T15:20:36+00:00"
   },
   "hatch_engine_i4_turbo": {
-    "assetId": "84575641700641",
+    "assetId": "75617125049297",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_engine_i4_turbo",
     "fbx": "assets/meshes/hatch_engine_i4_turbo.fbx",
@@ -88,10 +366,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:45+00:00"
+    "textures": {
+      "ColorMap": "96164635741388",
+      "MetalnessMap": "97712359957950",
+      "NormalMap": "108950839086413",
+      "RoughnessMap": "107450829092797"
+    },
+    "uploadedAt": "2026-12-06T15:20:54+00:00"
   },
   "hatch_exhaust_single": {
-    "assetId": "139671657000422",
+    "assetId": "90087075343214",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_exhaust_single",
     "fbx": "assets/meshes/hatch_exhaust_single.fbx",
@@ -105,10 +389,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:35+00:00"
+    "textures": {
+      "ColorMap": "84522350580189",
+      "MetalnessMap": "124337122536410",
+      "NormalMap": "138449495289152",
+      "RoughnessMap": "88592036096054"
+    },
+    "uploadedAt": "2026-12-06T15:22:46+00:00"
   },
   "hatch_exhaust_twin": {
-    "assetId": "124412062906949",
+    "assetId": "83829546582903",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_exhaust_twin",
     "fbx": "assets/meshes/hatch_exhaust_twin.fbx",
@@ -120,10 +410,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:45+00:00"
+    "textures": {
+      "ColorMap": "74833488381177",
+      "MetalnessMap": "72994295067418",
+      "NormalMap": "73025701232455",
+      "RoughnessMap": "123579419650062"
+    },
+    "uploadedAt": "2026-12-06T15:23:09+00:00"
   },
   "hatch_gearbox_4spd": {
-    "assetId": "74418110209346",
+    "assetId": "84203674827130",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_gearbox_4spd",
     "fbx": "assets/meshes/hatch_gearbox_4spd.fbx",
@@ -138,10 +434,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:51+00:00"
+    "textures": {
+      "ColorMap": "125175067793178",
+      "MetalnessMap": "127819176199878",
+      "NormalMap": "111285900246212",
+      "RoughnessMap": "78617363772720"
+    },
+    "uploadedAt": "2026-12-06T15:21:21+00:00"
   },
   "hatch_gearbox_6spd": {
-    "assetId": "106926835342110",
+    "assetId": "122160015933779",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_gearbox_6spd",
     "fbx": "assets/meshes/hatch_gearbox_6spd.fbx",
@@ -157,10 +459,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:00+00:00"
+    "textures": {
+      "ColorMap": "100528667543774",
+      "MetalnessMap": "133416832694602",
+      "NormalMap": "129132339729391",
+      "RoughnessMap": "77976760621488"
+    },
+    "uploadedAt": "2026-12-06T15:21:41+00:00"
   },
   "hatch_radiator_dented": {
-    "assetId": "128538330588616",
+    "assetId": "121626963014201",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_radiator_dented",
     "fbx": "assets/meshes/hatch_radiator_dented.fbx",
@@ -174,10 +482,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:51+00:00"
+    "textures": {
+      "ColorMap": "107436249141162",
+      "MetalnessMap": "102656292158356",
+      "NormalMap": "94658933307136",
+      "RoughnessMap": "118744342193389"
+    },
+    "uploadedAt": "2026-12-06T15:23:23+00:00"
   },
   "hatch_radiator_race": {
-    "assetId": "130200429992587",
+    "assetId": "138919422259368",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_radiator_race",
     "fbx": "assets/meshes/hatch_radiator_race.fbx",
@@ -189,10 +503,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:54+00:00"
+    "textures": {
+      "ColorMap": "97146794234064",
+      "MetalnessMap": "77514894244283",
+      "NormalMap": "97958653282388",
+      "RoughnessMap": "98179991468153"
+    },
+    "uploadedAt": "2026-12-06T15:23:38+00:00"
   },
   "hatch_susp_coilovers": {
-    "assetId": "83136606474457",
+    "assetId": "115151013078482",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_susp_coilovers",
     "fbx": "assets/meshes/hatch_susp_coilovers.fbx",
@@ -206,10 +526,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:26+00:00"
+    "textures": {
+      "ColorMap": "127204574861099",
+      "MetalnessMap": "124509331221685",
+      "NormalMap": "83728865218122",
+      "RoughnessMap": "95072507849606"
+    },
+    "uploadedAt": "2026-12-06T15:22:32+00:00"
   },
   "hatch_susp_struts": {
-    "assetId": "132239537331244",
+    "assetId": "129261710344607",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_susp_struts",
     "fbx": "assets/meshes/hatch_susp_struts.fbx",
@@ -222,10 +548,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:20+00:00"
+    "textures": {
+      "ColorMap": "138404659424625",
+      "MetalnessMap": "139434697795341",
+      "NormalMap": "124322549966581",
+      "RoughnessMap": "126945244856717"
+    },
+    "uploadedAt": "2026-12-06T15:22:18+00:00"
   },
   "hatch_wheels_alloy": {
-    "assetId": "80980277608175",
+    "assetId": "93796029881150",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_wheels_alloy",
     "fbx": "assets/meshes/hatch_wheels_alloy.fbx",
@@ -241,10 +573,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:10+00:00"
+    "textures": {
+      "ColorMap": "111409110620440",
+      "MetalnessMap": "127936728283563",
+      "NormalMap": "72717550200286",
+      "RoughnessMap": "86791157070251"
+    },
+    "uploadedAt": "2026-12-06T15:22:00+00:00"
   },
   "hatch_wheels_steel": {
-    "assetId": "104449419141561",
+    "assetId": "97661781313360",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_wheels_steel",
     "fbx": "assets/meshes/hatch_wheels_steel.fbx",
@@ -258,6 +596,600 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:29+00:00"
+    "textures": {
+      "ColorMap": "100678450069905",
+      "MetalnessMap": "110742236617596",
+      "NormalMap": "96003287244136",
+      "RoughnessMap": "112192076753315"
+    },
+    "uploadedAt": "2026-12-06T15:20:18+00:00"
+  },
+  "lift_2post": {
+    "assetId": "86639389999384",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_lift_2post",
+    "fbx": "assets/meshes/lift_2post.fbx",
+    "meshes": [
+      "ArmPads",
+      "Arms",
+      "BasePlates",
+      "Carriages",
+      "ControlBox",
+      "ControlButtons",
+      "FloorHazard_Black",
+      "FloorHazard_Yellow",
+      "FloorLines",
+      "Hoses",
+      "OverheadBeam",
+      "Posts",
+      "SafetyStripes"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "133976506523906",
+      "MetalnessMap": "125227292967439",
+      "NormalMap": "81863334233766",
+      "RoughnessMap": "125886650247177"
+    },
+    "uploadedAt": "2026-12-06T15:38:31+00:00"
+  },
+  "pickup_engine_v6": {
+    "assetId": "136169648699778",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_engine_v6",
+    "fbx": "assets/meshes/pickup_engine_v6.fbx",
+    "meshes": [
+      "AirCleaner",
+      "AirCleaner_Nut",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "ExhaustHeaders",
+      "IntakeManifold",
+      "OilPan",
+      "PlugBoots",
+      "TrimBands",
+      "ValveCovers"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "129598030499283",
+      "MetalnessMap": "93424617582512",
+      "NormalMap": "93124506399037",
+      "RoughnessMap": "127574116071151"
+    },
+    "uploadedAt": "2026-12-06T15:24:25+00:00"
+  },
+  "pickup_engine_v8": {
+    "assetId": "82525503462777",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_engine_v8",
+    "fbx": "assets/meshes/pickup_engine_v8.fbx",
+    "meshes": [
+      "AirCleaner",
+      "AirCleaner_Nut",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "ExhaustHeaders",
+      "IntakeManifold",
+      "OilPan",
+      "PlugBoots",
+      "TrimBands",
+      "ValveCovers"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "74834731042788",
+      "MetalnessMap": "74852065828098",
+      "NormalMap": "121667390367290",
+      "RoughnessMap": "98030408675794"
+    },
+    "uploadedAt": "2026-12-06T15:24:44+00:00"
+  },
+  "pickup_exhaust_single": {
+    "assetId": "121025517023642",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_exhaust_single",
+    "fbx": "assets/meshes/pickup_exhaust_single.fbx",
+    "meshes": [
+      "Catalyst",
+      "Hanger",
+      "MufflerBand",
+      "Muffler_Label",
+      "Pipes",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "126986277125812",
+      "MetalnessMap": "134433549544357",
+      "NormalMap": "108981615592512",
+      "RoughnessMap": "127312368299601"
+    },
+    "uploadedAt": "2026-12-06T15:25:08+00:00"
+  },
+  "pickup_exhaust_stack": {
+    "assetId": "119387217594931",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_exhaust_stack",
+    "fbx": "assets/meshes/pickup_exhaust_stack.fbx",
+    "meshes": [
+      "Muffler_Label",
+      "Pipes",
+      "TipTrim",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "139359591140930",
+      "MetalnessMap": "75424706738338",
+      "NormalMap": "132461808107399",
+      "RoughnessMap": "92585279888636"
+    },
+    "uploadedAt": "2026-12-06T15:25:29+00:00"
+  },
+  "pickup_gearbox_5spd": {
+    "assetId": "119234891726271",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_gearbox_5spd",
+    "fbx": "assets/meshes/pickup_gearbox_5spd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "ShiftLever",
+      "ShifterBoot",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "81989680346646",
+      "MetalnessMap": "86221724382324",
+      "NormalMap": "104522499960838",
+      "RoughnessMap": "111967589294036"
+    },
+    "uploadedAt": "2026-12-06T15:25:46+00:00"
+  },
+  "pickup_gearbox_auto": {
+    "assetId": "132682425759879",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_gearbox_auto",
+    "fbx": "assets/meshes/pickup_gearbox_auto.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "CoolerLines",
+      "FluidPan",
+      "Solenoid",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "87262287162762",
+      "MetalnessMap": "75121470092071",
+      "NormalMap": "79186869627692",
+      "RoughnessMap": "136875387932322"
+    },
+    "uploadedAt": "2026-12-06T15:26:10+00:00"
+  },
+  "pickup_radiator_hd": {
+    "assetId": "87096454766946",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_radiator_hd",
+    "fbx": "assets/meshes/pickup_radiator_hd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Cap",
+      "Core",
+      "FanBlades",
+      "FanShroud",
+      "Hoses",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "123169745281528",
+      "MetalnessMap": "104671065661203",
+      "NormalMap": "135635119361137",
+      "RoughnessMap": "107421818062336"
+    },
+    "uploadedAt": "2026-12-06T15:26:29+00:00"
+  },
+  "pickup_radiator_stock": {
+    "assetId": "107997174925210",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_radiator_stock",
+    "fbx": "assets/meshes/pickup_radiator_stock.fbx",
+    "meshes": [
+      "Cap",
+      "Core",
+      "FanBlades",
+      "FanShroud",
+      "Hoses",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "138555496201532",
+      "MetalnessMap": "80572216022626",
+      "NormalMap": "112424004637501",
+      "RoughnessMap": "121837039993028"
+    },
+    "uploadedAt": "2026-12-06T15:26:54+00:00"
+  },
+  "pickup_susp_leaf": {
+    "assetId": "101844555580096",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_susp_leaf",
+    "fbx": "assets/meshes/pickup_susp_leaf.fbx",
+    "meshes": [
+      "ClampPlate",
+      "Leaves",
+      "Leaves_Top",
+      "Spacer",
+      "UBolts"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "120509220081007",
+      "MetalnessMap": "87476193764720",
+      "NormalMap": "96206413076046",
+      "RoughnessMap": "103997289081282"
+    },
+    "uploadedAt": "2026-12-06T15:27:12+00:00"
+  },
+  "pickup_susp_liftkit": {
+    "assetId": "102215217412076",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_susp_liftkit",
+    "fbx": "assets/meshes/pickup_susp_liftkit.fbx",
+    "meshes": [
+      "Damper_Body",
+      "Damper_Rod",
+      "LiftBlock",
+      "Mounts",
+      "Reservoir",
+      "ReservoirHose",
+      "Spring",
+      "SpringSeat"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "132314591981511",
+      "MetalnessMap": "130552247958092",
+      "NormalMap": "132795985385490",
+      "RoughnessMap": "85210564348255"
+    },
+    "uploadedAt": "2026-12-06T15:27:31+00:00"
+  },
+  "pickup_towhitch": {
+    "assetId": "123464636803061",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_towhitch",
+    "fbx": "assets/meshes/pickup_towhitch.fbx",
+    "meshes": [
+      "Cover",
+      "Drawbar",
+      "Receiver",
+      "TrimPin"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "115414420704248",
+      "MetalnessMap": "134697562352499",
+      "NormalMap": "136625802554738",
+      "RoughnessMap": "93241718161993"
+    },
+    "uploadedAt": "2026-12-06T15:27:44+00:00"
+  },
+  "pickup_wheels_offroad": {
+    "assetId": "89063676550224",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_wheels_offroad",
+    "fbx": "assets/meshes/pickup_wheels_offroad.fbx",
+    "meshes": [
+      "Hub",
+      "LugNuts",
+      "Rim",
+      "Rim_Holes",
+      "SidewallStripe",
+      "Tyre",
+      "Tyre_Tread"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "121341197648731",
+      "MetalnessMap": "103974530426297",
+      "NormalMap": "91690413654449",
+      "RoughnessMap": "124792164627657"
+    },
+    "uploadedAt": "2026-12-06T15:28:07+00:00"
+  },
+  "pickup_wheels_steel": {
+    "assetId": "116608072678884",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_wheels_steel",
+    "fbx": "assets/meshes/pickup_wheels_steel.fbx",
+    "meshes": [
+      "Hub",
+      "LugNuts",
+      "Rim",
+      "Rim_Holes",
+      "SidewallStripe",
+      "Tyre"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "92633367319628",
+      "MetalnessMap": "119054588567652",
+      "NormalMap": "115738394361825",
+      "RoughnessMap": "72151329171040"
+    },
+    "uploadedAt": "2026-12-06T15:28:24+00:00"
+  },
+  "tow_flatbed": {
+    "assetId": "78396304109558",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tow_flatbed",
+    "fbx": "assets/meshes/tow_flatbed.fbx",
+    "meshes": [
+      "Body",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Dashboard",
+      "Deck",
+      "Deck_RailStripes",
+      "Deck_Rails",
+      "Deck_RampLip",
+      "Deck_Supports",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Frame",
+      "Frame_RearBar",
+      "Glass_Back",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "HeadacheRack",
+      "Hood",
+      "Indicators",
+      "LightBar_Base",
+      "LightBar_Lamps",
+      "MudFlaps",
+      "Mudguards",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "Stripes",
+      "TailLights",
+      "TieDowns",
+      "Toolboxes",
+      "Underbody",
+      "Winch_Drum",
+      "Winch_Motor",
+      "WorkLights"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "77511283158837",
+      "MetalnessMap": "136697455114080",
+      "NormalMap": "91056526653014",
+      "RoughnessMap": "139804609150925"
+    },
+    "uploadedAt": "2026-12-06T15:40:07+00:00"
+  },
+  "tow_rusty": {
+    "assetId": "93904425262433",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tow_rusty",
+    "fbx": "assets/meshes/tow_rusty.fbx",
+    "meshes": [
+      "Beacon",
+      "Beacon_Base",
+      "BedFloor",
+      "Body",
+      "Body_Rust",
+      "Body_RustDark",
+      "Boom",
+      "Boom_Ce4b430",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Dashboard",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Glass_Back",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "Jerrycan",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SpareTyre",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "TailLights",
+      "Tailgate",
+      "Tailgate_Handle",
+      "TowCable",
+      "TowHook",
+      "TowHook_Block",
+      "Underbody",
+      "Underbody_RustDark",
+      "Winch_Drum"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "96620587378717",
+      "MetalnessMap": "82046116277281",
+      "NormalMap": "105708469873577",
+      "RoughnessMap": "114319328312766"
+    },
+    "uploadedAt": "2026-12-06T15:33:03+00:00"
+  },
+  "tow_wrecker": {
+    "assetId": "78057609990582",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tow_wrecker",
+    "fbx": "assets/meshes/tow_wrecker.fbx",
+    "meshes": [
+      "Body",
+      "Boom_Inner",
+      "Boom_Outer",
+      "Boom_Rams",
+      "Boom_Sheave",
+      "Boom_Turret",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Chevrons_Black",
+      "Chevrons_Yellow",
+      "Dashboard",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Frame",
+      "Frame_RearBar",
+      "Glass_Back",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "LightBar_Base",
+      "LightBar_Lamps",
+      "Locker_Doors",
+      "MudFlaps",
+      "Mudguards",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "Stripes",
+      "TailLights",
+      "TowCable",
+      "TowHook",
+      "TowHook_Block",
+      "Underbody",
+      "Underlift",
+      "Underlift_Bar",
+      "Wrecker_Deck"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "102021063633686",
+      "MetalnessMap": "86849966153652",
+      "NormalMap": "115007698060056",
+      "RoughnessMap": "118839883154337"
+    },
+    "uploadedAt": "2026-12-06T15:34:18+00:00"
+  },
+  "work_paint_booth": {
+    "assetId": "129589656296360",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_work_paint_booth",
+    "fbx": "assets/meshes/work_paint_booth.fbx",
+    "meshes": [
+      "CeilingLights",
+      "Filters",
+      "FloorGrate",
+      "Frame",
+      "Header",
+      "Header_Sign",
+      "Hose",
+      "HoseReel",
+      "Roof",
+      "Roof_Plenum",
+      "Stripes",
+      "Walls",
+      "Windows"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "79652876511210",
+      "MetalnessMap": "92275548160340",
+      "NormalMap": "129536636760341",
+      "RoughnessMap": "117400656041868"
+    },
+    "uploadedAt": "2026-12-06T15:39:22+00:00"
+  },
+  "work_repair_bench": {
+    "assetId": "93575539947804",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_work_repair_bench",
+    "fbx": "assets/meshes/work_repair_bench.fbx",
+    "meshes": [
+      "Drawer_Gaps",
+      "Drawer_Handles",
+      "Drawers",
+      "Frame",
+      "Shelf",
+      "Tools_Red",
+      "Tools_Steel",
+      "Top",
+      "Vice",
+      "Vice_Jaw",
+      "Vice_Screw"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "115589102732334",
+      "MetalnessMap": "85723103434819",
+      "NormalMap": "138097722141945",
+      "RoughnessMap": "82685106582321"
+    },
+    "uploadedAt": "2026-12-06T15:39:00+00:00"
   }
 }

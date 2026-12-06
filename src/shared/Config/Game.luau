@@ -10,11 +10,20 @@
 return {
 	GAME_VERSION = "0.1.0-graybox",
 
-	-- Prototype stage A has "no saving". DataService still runs, but on ProfileStore's
-	-- in-memory Mock store until this is true. Flip it when you start version 1 work,
-	-- and test saving in a PUBLISHED place with Studio API access on (section 3, rule 5).
-	SAVING_ENABLED = false,
+	-- Live saving (section 3). true = ProfileStore saves to the DataStore named below, with
+	-- session locking. false = ProfileStore's in-memory Mock store (nothing saved).
+	-- Test saving in a PUBLISHED place with Studio API access on (section 3, rule 5); see
+	-- docs/LIVE_SAVING_AND_ANALYTICS.md. Never rename PROFILE_STORE_NAME after launch: a new
+	-- name is a new, empty store and every player would start over.
+	SAVING_ENABLED = true,
 	PROFILE_STORE_NAME = "PlayerData_v1",
+	-- true = Studio play tests use the Mock store even with API access on, so test sessions never
+	-- touch real saves. Leave false while you test live saving itself.
+	USE_MOCK_STORE_IN_STUDIO = false,
+	-- Seconds to keep trying to load a profile (DataStores down, or another server still holds
+	-- the session lock) before showing "couldn't load" and kicking. Nothing is lost on a kick.
+	DATA_LOAD_TIMEOUT = 45,
+	DATA_FAIL_KICK_DELAY = 4,
 
 	-- Runs the loot-roll and price-formula checks (section 15.2) when you press Play in Studio.
 	RUN_TESTS_IN_STUDIO = true,

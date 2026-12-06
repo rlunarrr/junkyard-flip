@@ -346,6 +346,7 @@ function GarageService.Upgrade(player: Player): (boolean, string?)
 	VehicleService.EnsureProjects(player) -- a lift may have been waiting for the higher cap
 	DataService.MarkChanged(player)
 	AnalyticsService.Onboarding(player, "FirstUpgrade")
+	AnalyticsService.GarageLevel(player, nextLevel.Level)
 	AnalyticsService.Milestone(player, `Garage Lv {nextLevel.Level}`)
 	return true, `Garage Lv {nextLevel.Level}! {nextLevel.Unlocks}. Press Build to place the new lift.`
 end

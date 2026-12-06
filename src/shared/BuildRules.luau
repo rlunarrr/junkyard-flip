@@ -140,9 +140,10 @@ function BuildRules.PlotHalf(garageLevel: number, plotSizeX: number, plotSizeZ: 
 	return math.min(level.PlotSize, plotSizeX, plotSizeZ) / 2
 end
 
-function BuildRules.LiftCap(garageLevel: number): number
+-- extra: lifts above the level's cap (Bigger Garage pass, ShopRules.ExtraLifts)
+function BuildRules.LiftCap(garageLevel: number, extra: number?): number
 	local level = Economy.GarageLevels[garageLevel] or Economy.GarageLevels[1]
-	return level.Lifts
+	return level.Lifts + (extra or 0)
 end
 
 function BuildRules.Snap(value: number, step: number): number

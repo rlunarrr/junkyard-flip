@@ -14,6 +14,7 @@
             and everything stays part-built; the output window says so once.
 ]]
 
+local AssetService = game:GetService("AssetService")
 local InsertService = game:GetService("InsertService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -31,6 +32,33 @@ end
 
 function MeshLibraryService.LoadedCount(): number
 	return loadedCount
+end
+
+-- One SurfaceAppearance per asset from its uploaded texture images (scripts can't set texture ids,
+-- but CreateSurfaceAppearanceAsync can build one). MeshCache clones it onto textured meshes.
+local function buildTextureTemplate(container: Instance, textures: { [string]: string }?)
+	if not textures then
+		return
+	end
+	local maps = {}
+	for mapName, id in textures do
+		local number = tonumber(id)
+		if number and number > 0 then
+			maps[mapName] = Content.fromAssetId(number)
+		end
+	end
+	if next(maps) == nil then
+		return
+	end
+	local ok, result = pcall(function()
+		return (AssetService :: any):CreateSurfaceAppearanceAsync(maps)
+	end)
+	if ok and result then
+		result.Name = MeshCache.TEXTURE_TEMPLATE
+		result.Parent = container
+	else
+		warn(`[MeshLibrary] Could not build textures for {container.Name}: {result}`)
+	end
 end
 
 local function load(folder: Folder, assetName: string, assetId: number)
@@ -51,6 +79,7 @@ local function load(folder: Folder, assetName: string, assetId: number)
 			descendant.Anchored = true
 		end
 	end
+	buildTextureTemplate(container, MeshCache.Manifest[assetName] and MeshCache.Manifest[assetName].textures)
 	container.Parent = folder
 	loadedCount += 1
 	for _, callback in listeners do

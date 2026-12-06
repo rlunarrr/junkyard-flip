@@ -4,8 +4,11 @@
 
 Shape (sorted keys, 2-space indent), synced into the game as ReplicatedStorage.MeshManifest:
 { "<asset>": { "assetId": "<id or ''>", "pivot": "<text>",
+               "textures": { "ColorMap" | "NormalMap" | "RoughnessMap" | "MetalnessMap": "<image id>" },
                "meshes": { "<Mesh>": { "role", "color" [r,g,b], "material", "transparency",
-                                       "center" [x,y,z], "size" [x,y,z] } } } }
+                                       "center" [x,y,z], "size" [x,y,z], "surfaceAppearance" bool } } } }
+"surfaceAppearance": true means the MeshPart gets a SurfaceAppearance built from the asset's
+four texture ids, with SurfaceAppearance.Color = "color" (the maps are near-neutral).
 centre and size are studs in Roblox space relative to the asset pivot.
 """
 
@@ -17,7 +20,7 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MESH_DIR = os.path.join(REPO, "assets", "meshes")
 RECORD = os.path.join(REPO, "assets", "mesh_assets.json")
 OUT = os.path.join(REPO, "assets", "mesh_manifest.json")
-KEYS = ("role", "color", "material", "transparency", "center", "size")
+KEYS = ("role", "color", "material", "transparency", "center", "size", "surfaceAppearance")
 
 
 def write():
@@ -33,7 +36,8 @@ def write():
         manifest[name] = {
             "assetId": str(uploads.get(name, {}).get("assetId") or ""),
             "pivot": info["pivot"],
-            "meshes": {m: {k: d[k] for k in KEYS} for m, d in info["meshes"].items()},
+            "textures": {m: str(i) for m, i in (uploads.get(name, {}).get("textures") or {}).items()},
+            "meshes": {m: {k: d.get(k, False) for k in KEYS} for m, d in info["meshes"].items()},
         }
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, indent=2, sort_keys=True)

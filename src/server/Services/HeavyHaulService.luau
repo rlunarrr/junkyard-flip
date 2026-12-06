@@ -198,6 +198,7 @@ local function giveLoot(player: Player, current: Active)
 			end)
 			if part.Rarity == legendaryId then
 				announced:FireAllClients(player.DisplayName, part.ItemId)
+				AnalyticsService.LegendaryFound(player, part.ItemId, "HeavyHaul")
 			end
 		else
 			-- GUESS: storage full = the part is scrapped for cash, so a full garage loses nothing

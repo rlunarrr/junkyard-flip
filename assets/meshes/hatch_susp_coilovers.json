@@ -1,7 +1,13 @@
 {
   "asset": "hatch_susp_coilovers",
   "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-  "triangles": 792,
+  "triangles": 904,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_susp_coilovers_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_susp_coilovers_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_susp_coilovers_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_susp_coilovers_MetalnessMap.png"
+  },
   "meshes": {
     "Damper_Body": {
       "role": "Brand",
@@ -22,6 +28,7 @@
         0.962,
         0.361
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "Damper_Rod": {
@@ -43,6 +50,7 @@
         0.875,
         0.15
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "SpringSeat": {
@@ -64,7 +72,8 @@
         0.1,
         0.926
       ],
-      "triangles": 52
+      "surfaceAppearance": false,
+      "triangles": 108
     },
     "Mounts": {
       "role": "Metal",
@@ -85,7 +94,8 @@
         1.99,
         0.926
       ],
-      "triangles": 136
+      "surfaceAppearance": true,
+      "triangles": 192
     },
     "Spring": {
       "role": "Metal",
@@ -106,6 +116,7 @@
         1.085,
         0.85
       ],
+      "surfaceAppearance": true,
       "triangles": 388
     },
     "AdjustCollars": {
@@ -127,6 +138,7 @@
         0.225,
         0.571
       ],
+      "surfaceAppearance": true,
       "triangles": 152
     }
   },
