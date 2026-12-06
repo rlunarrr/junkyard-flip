@@ -1,0 +1,285 @@
+{
+  "asset": "hatch_engine_i3",
+  "pivot": "bottom centre (mounting point), front of the part faces -Z",
+  "triangles": 788,
+  "meshes": {
+    "OilPan": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.175,
+        0.0
+      ],
+      "size": [
+        1.9,
+        0.35,
+        1.8
+      ],
+      "triangles": 44
+    },
+    "Block": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.728,
+        0.0
+      ],
+      "size": [
+        1.736,
+        0.756,
+        2.3
+      ],
+      "triangles": 108
+    },
+    "Head": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.255,
+        0.0
+      ],
+      "size": [
+        1.624,
+        0.298,
+        2.1
+      ],
+      "triangles": 44
+    },
+    "TrimBand": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.44,
+        0.0
+      ],
+      "size": [
+        1.68,
+        0.072,
+        2.06
+      ],
+      "triangles": 12
+    },
+    "ValveCover": {
+      "role": "Brand",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.602,
+        0.0
+      ],
+      "size": [
+        1.4,
+        0.252,
+        1.95
+      ],
+      "triangles": 44
+    },
+    "PlugBoots": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.764,
+        0.0
+      ],
+      "size": [
+        0.2,
+        0.3,
+        1.707
+      ],
+      "triangles": 60
+    },
+    "Intake": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.143,
+        1.083,
+        0.0
+      ],
+      "size": [
+        0.897,
+        0.7,
+        1.955
+      ],
+      "triangles": 88
+    },
+    "ExhaustHeaders": {
+      "role": "Metal",
+      "color": [
+        196,
+        120,
+        80
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.054,
+        0.73,
+        0.0
+      ],
+      "size": [
+        0.771,
+        0.993,
+        1.761
+      ],
+      "triangles": 88
+    },
+    "CrankPulley": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.576,
+        -1.23
+      ],
+      "size": [
+        0.713,
+        0.75,
+        0.15
+      ],
+      "triangles": 76
+    },
+    "Alternator": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.84,
+        1.08,
+        -0.9
+      ],
+      "size": [
+        0.618,
+        0.65,
+        0.55
+      ],
+      "triangles": 76
+    },
+    "DriveBelt": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.42,
+        0.828,
+        -1.27
+      ],
+      "size": [
+        0.47,
+        0.6,
+        0.08
+      ],
+      "triangles": 12
+    },
+    "AirFilter": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.336,
+        1.9,
+        -0.575
+      ],
+      "size": [
+        1.0,
+        0.3,
+        1.0
+      ],
+      "triangles": 92
+    },
+    "AirFilter_Lid": {
+      "role": "Brand",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.336,
+        2.07,
+        -0.575
+      ],
+      "size": [
+        1.05,
+        0.08,
+        1.05
+      ],
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "socket": "Engine",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_engine_i3.fbx"
+}
