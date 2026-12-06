@@ -186,7 +186,7 @@ def _lathe_geo(profile, segs, closed=False):
 
 
 def _cyl_segs(d):
-    return max(12, min(28, int(d * 8 + 10) // 2 * 2))
+    return max(10, min(24, int(d * 6 + 8) // 2 * 2))
 
 
 # --------------------------------------------------------------------------- asset
@@ -308,7 +308,7 @@ class Asset:
         fs = [(0, 1, 2, 3), (3, 2, 5, 4), (0, 4, 5, 1), (0, 3, 4), (1, 5, 2)]
         self._add(mesh, color, material, role, vs, fs, cf, self._bev(2 * hx, 2 * hy, 2 * hz) * 0.6)
 
-    def cylinder(self, mesh, length, diameter, cf, color, material=None, role=None, segs=None):
+    def cylinder(self, mesh, length, diameter, cf, color, material=None, role=None, segs=None, bevel=None):
         r, h = max(diameter, 0.05) / 2, max(length, 0.05) / 2
         vs, fs = _lathe_geo([(0, -h), (r, -h), (r, h), (0, h)], segs or _cyl_segs(diameter))
         # replace fans with ngon caps (fewer, cleaner bevels)
@@ -320,7 +320,8 @@ class Asset:
             fs.append((k, k2, n + k2, n + k))
         # small round parts read fine without a bevel and it would double their triangles
         self._add(mesh, color, material, role, vs, fs, cf,
-                  min(self._bev(length, diameter), diameter * 0.12) if diameter >= 0.35 else 0)
+                  bevel if bevel is not None else
+                  min(self._bev(length, diameter), diameter * 0.12) if diameter >= 0.6 else 0)
 
     def ball(self, mesh, diameter, cf, color, material=None, role=None):
         r = diameter / 2
@@ -386,7 +387,7 @@ class Asset:
         look = lookAt(mid, p1) if length > 1e-4 else CF(mid)
         if round_:
             self.cylinder(mesh, length, thickness, origin @ look @ AXIS_Z, color, material, role,
-                          segs=8 if thickness < 0.32 else 12 if thickness < 0.5 else None)
+                          segs=6 if thickness < 0.3 else 8 if thickness < 0.5 else None)
         else:
             self.box(mesh, (thickness, thickness, length), origin @ look, color, material, role)
 

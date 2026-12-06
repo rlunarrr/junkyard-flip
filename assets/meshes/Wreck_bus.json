@@ -1,0 +1,345 @@
+{
+  "asset": "Wreck_bus",
+  "pivot": "chassis origin at axle height (wheel radius 1.9, ground y=-1.9), forward -Z; 36 long",
+  "triangles": 6772,
+  "textures": {
+    "ColorMap": "assets/textures/Wreck_bus_ColorMap.png",
+    "NormalMap": "assets/textures/Wreck_bus_NormalMap.png",
+    "RoughnessMap": "assets/textures/Wreck_bus_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/Wreck_bus_MetalnessMap.png"
+  },
+  "meshes": {
+    "Body": {
+      "role": "Paint",
+      "color": [
+        118,
+        64,
+        40
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.75,
+        0.0
+      ],
+      "size": [
+        9.0,
+        7.3,
+        36.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 916
+    },
+    "Body_Ccc9c48": {
+      "role": "Paint",
+      "color": [
+        204,
+        156,
+        72
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.05,
+        0.0
+      ],
+      "size": [
+        9.0,
+        7.9,
+        36.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 2832
+    },
+    "Body_Rust": {
+      "role": "Paint",
+      "color": [
+        171,
+        96,
+        56
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.75,
+        0.7
+      ],
+      "size": [
+        9.0,
+        7.3,
+        35.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 648
+    },
+    "Glass": {
+      "role": "Glass",
+      "color": [
+        173,
+        187,
+        180
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        4.9,
+        0.0
+      ],
+      "size": [
+        8.8,
+        2.8,
+        37.0
+      ],
+      "surfaceAppearance": false,
+      "triangles": 208
+    },
+    "Stripes": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.95,
+        0.0
+      ],
+      "size": [
+        9.06,
+        0.3,
+        35.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "ArchTrims": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.425,
+        -0.5
+      ],
+      "size": [
+        9.2,
+        0.25,
+        27.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 432
+    },
+    "Underbody": {
+      "role": "Metal",
+      "color": [
+        118,
+        64,
+        40
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.25,
+        0.0
+      ],
+      "size": [
+        8.3,
+        1.3,
+        36.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Bumpers": {
+      "role": "Metal",
+      "color": [
+        84,
+        72,
+        60
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "size": [
+        9.2,
+        0.8,
+        37.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 376
+    },
+    "Lights": {
+      "role": "Light",
+      "color": [
+        166,
+        164,
+        152
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.9,
+        -18.45
+      ],
+      "size": [
+        8.056,
+        0.9,
+        0.12
+      ],
+      "surfaceAppearance": false,
+      "triangles": 152
+    },
+    "Lights_Rear": {
+      "role": "Light",
+      "color": [
+        152,
+        61,
+        65
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.0,
+        18.43
+      ],
+      "size": [
+        8.2,
+        0.8,
+        0.06
+      ],
+      "surfaceAppearance": false,
+      "triangles": 24
+    },
+    "Sign": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        6.55,
+        -18.425
+      ],
+      "size": [
+        5.0,
+        0.4,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Tyres": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.25,
+        -0.5
+      ],
+      "size": [
+        8.3,
+        3.116,
+        26.705
+      ],
+      "surfaceAppearance": true,
+      "triangles": 504
+    },
+    "Rims": {
+      "role": "Metal",
+      "color": [
+        120,
+        108,
+        96
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -3.4,
+        -0.25,
+        -0.5
+      ],
+      "size": [
+        1.3,
+        1.476,
+        24.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 280
+    },
+    "Rims_RustDark": {
+      "role": "Metal",
+      "color": [
+        118,
+        64,
+        40
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        3.4,
+        -0.25,
+        -12.0
+      ],
+      "size": [
+        1.3,
+        1.476,
+        1.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 140
+    },
+    "BrakeDrums": {
+      "role": "Plain",
+      "color": [
+        171,
+        96,
+        56
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        2.72,
+        0.0,
+        11.0
+      ],
+      "size": [
+        0.6,
+        1.6,
+        1.522
+      ],
+      "surfaceAppearance": true,
+      "triangles": 116
+    }
+  },
+  "extra": {},
+  "fbx": "assets/meshes/Wreck_bus.fbx"
+}

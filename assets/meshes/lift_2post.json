@@ -1,0 +1,314 @@
+{
+  "asset": "lift_2post",
+  "pivot": "bottom centre on the floor; Root box 12x9x18 centred at (0, 4.5, 0), front -Z",
+  "triangles": 2248,
+  "textures": {
+    "ColorMap": "assets/textures/lift_2post_ColorMap.png",
+    "NormalMap": "assets/textures/lift_2post_NormalMap.png",
+    "RoughnessMap": "assets/textures/lift_2post_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/lift_2post_MetalnessMap.png"
+  },
+  "meshes": {
+    "BasePlates": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.075,
+        0.0
+      ],
+      "size": [
+        11.7,
+        0.15,
+        2.2
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "Posts": {
+      "role": "Metal",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.225,
+        0.075
+      ],
+      "size": [
+        11.7,
+        8.15,
+        1.15
+      ],
+      "surfaceAppearance": true,
+      "triangles": 432
+    },
+    "Carriages": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.4,
+        0.0
+      ],
+      "size": [
+        10.2,
+        1.6,
+        1.2
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "Arms": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "size": [
+        9.607,
+        0.35,
+        7.307
+      ],
+      "surfaceAppearance": true,
+      "triangles": 432
+    },
+    "ArmPads": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.18,
+        0.0
+      ],
+      "size": [
+        6.0,
+        0.25,
+        7.961
+      ],
+      "surfaceAppearance": true,
+      "triangles": 464
+    },
+    "SafetyStripes": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.225,
+        0.0
+      ],
+      "size": [
+        11.9,
+        8.15,
+        1.04
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "OverheadBeam": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        8.65,
+        0.0
+      ],
+      "size": [
+        11.7,
+        0.7,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Hoses": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        8.5,
+        0.45
+      ],
+      "size": [
+        10.8,
+        0.12,
+        0.104
+      ],
+      "surfaceAppearance": true,
+      "triangles": 20
+    },
+    "ControlBox": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        5.925,
+        3.7,
+        -0.1
+      ],
+      "size": [
+        0.15,
+        1.4,
+        0.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "ControlButtons": {
+      "role": "Light",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        6.04,
+        4.025,
+        -0.125
+      ],
+      "size": [
+        0.08,
+        0.25,
+        0.35
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "FloorLines": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "size": [
+        7.8,
+        0.05,
+        17.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "FloorHazard_Yellow": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.015,
+        0.0
+      ],
+      "size": [
+        6.9,
+        0.05,
+        17.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 96
+    },
+    "FloorHazard_Black": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        1.0,
+        0.015,
+        0.0
+      ],
+      "size": [
+        6.9,
+        0.05,
+        17.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 96
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        12,
+        9,
+        18
+      ],
+      "center": [
+        0,
+        4.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/lift_2post.fbx"
+}

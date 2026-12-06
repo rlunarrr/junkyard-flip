@@ -1,7 +1,13 @@
 {
   "asset": "pickup_exhaust_stack",
   "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-  "triangles": 284,
+  "triangles": 364,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_exhaust_stack_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_exhaust_stack_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_exhaust_stack_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_exhaust_stack_MetalnessMap.png"
+  },
   "meshes": {
     "Pipes": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         0.65,
         8.574
       ],
-      "triangles": 164
+      "surfaceAppearance": true,
+      "triangles": 244
     },
     "Muffler_Label": {
       "role": "Brand",
@@ -43,6 +50,7 @@
         0.35,
         0.9
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "Tips": {
@@ -64,6 +72,7 @@
         0.42,
         0.899
       ],
+      "surfaceAppearance": true,
       "triangles": 72
     },
     "TipTrim": {
@@ -85,6 +94,7 @@
         0.5,
         0.476
       ],
+      "surfaceAppearance": false,
       "triangles": 36
     }
   },

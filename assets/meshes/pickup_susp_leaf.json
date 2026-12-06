@@ -1,7 +1,13 @@
 {
   "asset": "pickup_susp_leaf",
   "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-  "triangles": 420,
+  "triangles": 620,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_susp_leaf_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_susp_leaf_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_susp_leaf_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_susp_leaf_MetalnessMap.png"
+  },
   "meshes": {
     "Leaves_Top": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         1.716,
         3.85
       ],
-      "triangles": 152
+      "surfaceAppearance": true,
+      "triangles": 288
     },
     "Leaves": {
       "role": "Metal",
@@ -43,6 +50,7 @@
         0.38,
         3.0
       ],
+      "surfaceAppearance": true,
       "triangles": 132
     },
     "ClampPlate": {
@@ -64,6 +72,7 @@
         0.12,
         0.8
       ],
+      "surfaceAppearance": true,
       "triangles": 44
     },
     "Spacer": {
@@ -85,7 +94,8 @@
         0.3,
         0.6
       ],
-      "triangles": 44
+      "surfaceAppearance": false,
+      "triangles": 108
     },
     "UBolts": {
       "role": "Metal",
@@ -106,6 +116,7 @@
         0.9,
         0.68
       ],
+      "surfaceAppearance": true,
       "triangles": 48
     }
   },

@@ -56,9 +56,9 @@ def _arch_flare(A, a, R, sill, W, s, paint):
     A.prism("Body", band, x0, x1, paint, None, "Paint", bevel=0.06)
 
 
-def _bumper(A, mesh, W, z_face, depth, y0, y1, color, material, sign):
+def _bumper(A, mesh, W, z_face, depth, y0, y1, color, material, sign, n=6):
     """Bumper that wraps round the corners: plan-view C shape with big corner radii."""
-    rc, t, n = 0.6, 0.38, 6
+    rc, t = 0.6, 0.38
     pts_o, pts_i = [], []
     for s in (1, -1):
         cx, cz = s * (W + 0.05 - rc), z_face + sign * rc
@@ -188,8 +188,9 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
         A.cylinder("HeadLights", 0.12, 0.95, CF(x, belt - 0.75, nose - 0.08) @ AXIS_Z, "HeadLight", "Neon", "Light")
         S("Indicators", x - 0.3, x + 0.3, belt - 1.55, belt - 1.35, nose - 0.08, nose, "Indicator", "Neon", "Light")
     bc, bmat = spec["BumperColor"], spec["BumperMaterial"]
-    _bumper(A, "Bumper_Front", W, nose - 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, 1)
-    _bumper(A, "Bumper_Rear", W, tail + 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, -1)
+    bn = 6 if spec["LayoutId"] in ("car_hatch", "car_pickup") else 4
+    _bumper(A, "Bumper_Front", W, nose - 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, 1, bn)
+    _bumper(A, "Bumper_Rear", W, tail + 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, -1, bn)
     S("NumberPlates", -0.8, 0.8, sill + 0.15, sill + 0.6, tail + 0.6, tail + 0.65, "White")
     S("NumberPlates", -0.8, 0.8, sill + 0.15, sill + 0.6, nose - 0.65, nose - 0.6, "White")
 
@@ -320,8 +321,8 @@ def tow_flatbed_gear(A):
         A.box("Deck_Rails", (0.25, 0.35, dl), dcf @ CF(s * (W - 0.1), 0.25, 0), "Safety", "Metal", "Paint")
         for i in range(6):
             z = -dl / 2 + 0.6 + i * (dl - 1.2) / 5
-            A.box("Deck_RailStripes", (0.27, 0.37, 0.4), dcf @ CF(s * (W - 0.1), 0.25, z), "SafetyBlack")
-            A.box("TieDowns", (0.2, 0.15, 0.35), dcf @ CF(s * (W - 0.55), 0.2, z), "SteelDark", "Metal", "Metal")
+            A.box("Deck_RailStripes", (0.27, 0.37, 0.4), dcf @ CF(s * (W - 0.1), 0.25, z), "SafetyBlack", bevel=0)
+            A.box("TieDowns", (0.2, 0.15, 0.35), dcf @ CF(s * (W - 0.55), 0.2, z), "SteelDark", "Metal", "Metal", bevel=0)
         A.span("Deck_Supports", IDENTITY, s * 1.3, s * 2.0, spec["SillY"] + 0.9, deckY - 0.15, df + 0.5, db - 0.5, "SafetyBlack", "Metal", "Metal")
         A.span("Toolboxes", IDENTITY, s * 2.0, s * (W - 0.1), spec["SillY"] + 0.3, deckY - 0.2, cab + 0.6, rr_z - 2.4, "Steel", "DiamondPlate", "Metal")
     A.wedge("Deck_RampLip", (2 * W - 0.4, 0.3, 1.2), CF(0, deckY - 0.3, db + 0.6) @ Angles(0, math.pi, 0), "Steel", "DiamondPlate", "Metal")
@@ -393,21 +394,27 @@ def car_pickup():
 def tow_rusty():
     A = Asset("tow_rusty", PIVOT)
     A.weathering = (0.45, seeded(11))
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_rusty")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_rusty_gear(A)
     return A
 
 
 def tow_flatbed():
     A = Asset("tow_flatbed", PIVOT)
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_flatbed")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_flatbed_gear(A)
     return A
 
 
 def tow_wrecker():
     A = Asset("tow_wrecker", PIVOT)
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_wrecker")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_wrecker_gear(A)
     return A
 

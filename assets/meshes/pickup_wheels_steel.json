@@ -1,7 +1,13 @@
 {
   "asset": "pickup_wheels_steel",
   "pivot": "hub centre, axle along X, outer face +X",
-  "triangles": 740,
+  "triangles": 1300,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_wheels_steel_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_wheels_steel_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_wheels_steel_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_wheels_steel_MetalnessMap.png"
+  },
   "meshes": {
     "Tyre": {
       "role": "Rubber",
@@ -18,11 +24,12 @@
         0.0
       ],
       "size": [
-        1.6,
+        1.66,
         3.5,
         3.5
       ],
-      "triangles": 256
+      "surfaceAppearance": true,
+      "triangles": 768
     },
     "SidewallStripe": {
       "role": "Trim",
@@ -43,6 +50,7 @@
         3.08,
         3.08
       ],
+      "surfaceAppearance": false,
       "triangles": 128
     },
     "Rim": {
@@ -64,6 +72,7 @@
         2.23,
         2.23
       ],
+      "surfaceAppearance": true,
       "triangles": 64
     },
     "Rim_Holes": {
@@ -85,6 +94,7 @@
         1.588,
         1.651
       ],
+      "surfaceAppearance": true,
       "triangles": 100
     },
     "Hub": {
@@ -106,7 +116,8 @@
         0.76,
         0.76
       ],
-      "triangles": 92
+      "surfaceAppearance": true,
+      "triangles": 140
     },
     "LugNuts": {
       "role": "Metal",
@@ -127,6 +138,7 @@
         0.586,
         0.609
       ],
+      "surfaceAppearance": true,
       "triangles": 100
     }
   },

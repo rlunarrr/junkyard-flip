@@ -1,6 +1,1980 @@
 {
+  "ScrapPile_Large": {
+    "assetId": "",
+    "meshes": {
+      "Drums_FadedBlue": {
+        "center": [
+          0.497,
+          2.958,
+          -1.488
+        ],
+        "color": [
+          104,
+          128,
+          160
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          8.705,
+          2.131,
+          6.847
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drums_Rust": {
+        "center": [
+          -0.086,
+          3.035,
+          4.075
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.437,
+          3.064,
+          3.306
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drums_ToolRed": {
+        "center": [
+          2.108,
+          3.31,
+          0.176
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          6.137,
+          3.76,
+          5.649
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Mound": {
+        "center": [
+          0.0,
+          1.65,
+          0.0
+        ],
+        "color": [
+          120,
+          92,
+          66
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          12.88,
+          3.3,
+          12.88
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_Rust": {
+        "center": [
+          4.52,
+          2.056,
+          -2.051
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          2.701,
+          2.48,
+          3.358
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_car_pickup": {
+        "center": [
+          -0.435,
+          3.235,
+          1.703
+        ],
+        "color": [
+          186,
+          84,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          5.305,
+          2.316,
+          5.597
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_Rust": {
+        "center": [
+          -0.694,
+          3.482,
+          1.055
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          4.823,
+          0.643,
+          4.847
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_SteelDark": {
+        "center": [
+          2.088,
+          3.095,
+          -1.13
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          6.452,
+          1.467,
+          5.755
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tyres": {
+        "center": [
+          1.099,
+          2.841,
+          0.189
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          10.179,
+          3.06,
+          4.246
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the ground; footprint 14x14, height 6",
+    "textures": {}
+  },
+  "ScrapPile_Medium": {
+    "assetId": "",
+    "meshes": {
+      "Drums_FadedBlue": {
+        "center": [
+          -0.85,
+          2.003,
+          3.142
+        ],
+        "color": [
+          104,
+          128,
+          160
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.15,
+          1.82,
+          1.342
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drums_Rust": {
+        "center": [
+          0.477,
+          2.821,
+          -0.412
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.128,
+          1.783,
+          1.261
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drums_ToolRed": {
+        "center": [
+          0.069,
+          2.599,
+          1.673
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.41,
+          2.245,
+          2.946
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Mound": {
+        "center": [
+          0.0,
+          1.1,
+          0.0
+        ],
+        "color": [
+          120,
+          92,
+          66
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          9.2,
+          2.2,
+          9.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_Rust": {
+        "center": [
+          -0.041,
+          2.493,
+          0.308
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          2.812,
+          2.481,
+          1.663
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_RustDark": {
+        "center": [
+          0.456,
+          2.278,
+          -1.664
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.787,
+          1.855,
+          2.308
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_car_pickup": {
+        "center": [
+          -0.293,
+          2.49,
+          0.218
+        ],
+        "color": [
+          186,
+          84,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          2.896,
+          1.016,
+          2.484
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_CopperPipe": {
+        "center": [
+          -0.772,
+          2.222,
+          -0.75
+        ],
+        "color": [
+          196,
+          120,
+          80
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          2.145,
+          0.88,
+          6.728
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_Rust": {
+        "center": [
+          -1.325,
+          2.341,
+          -0.626
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          4.268,
+          0.396,
+          1.399
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_SteelDark": {
+        "center": [
+          1.355,
+          2.355,
+          -0.363
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          3.38,
+          0.386,
+          2.497
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tyres": {
+        "center": [
+          -1.337,
+          1.74,
+          -1.492
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          5.389,
+          1.364,
+          4.386
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the ground; footprint 10x10, height 4",
+    "textures": {}
+  },
+  "ScrapPile_Small": {
+    "assetId": "",
+    "meshes": {
+      "Drums_Rust": {
+        "center": [
+          0.585,
+          1.247,
+          2.429
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.666,
+          0.962,
+          1.448
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drums_ToolRed": {
+        "center": [
+          1.789,
+          1.674,
+          0.938
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          0.962,
+          1.558,
+          1.187
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Mound": {
+        "center": [
+          0.0,
+          0.825,
+          0.0
+        ],
+        "color": [
+          120,
+          92,
+          66
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          6.44,
+          1.65,
+          6.44
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Panels_RustDark": {
+        "center": [
+          0.384,
+          1.653,
+          -0.726
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.612,
+          1.49,
+          4.294
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_CopperPipe": {
+        "center": [
+          -0.068,
+          1.948,
+          0.099
+        ],
+        "color": [
+          196,
+          120,
+          80
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          3.485,
+          0.32,
+          1.303
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Pipes_Rust": {
+        "center": [
+          -0.663,
+          1.898,
+          -0.159
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          3.036,
+          0.331,
+          1.009
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tyres": {
+        "center": [
+          0.316,
+          1.775,
+          0.104
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          3.745,
+          1.181,
+          2.718
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the ground; footprint 7x7, height 3",
+    "textures": {}
+  },
+  "Wreck_bus": {
+    "assetId": "",
+    "meshes": {
+      "ArchTrims": {
+        "center": [
+          0.0,
+          2.425,
+          -0.5
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          9.2,
+          0.25,
+          27.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body": {
+        "center": [
+          0.0,
+          2.75,
+          0.0
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          9.0,
+          7.3,
+          36.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_Ccc9c48": {
+        "center": [
+          0.0,
+          3.05,
+          0.0
+        ],
+        "color": [
+          204,
+          156,
+          72
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          9.0,
+          7.9,
+          36.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_Rust": {
+        "center": [
+          0.0,
+          2.75,
+          0.7
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          9.0,
+          7.3,
+          35.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "BrakeDrums": {
+        "center": [
+          2.72,
+          0.0,
+          11.0
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Plain",
+        "size": [
+          0.6,
+          1.6,
+          1.522
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumpers": {
+        "center": [
+          0.0,
+          -0.6,
+          0.0
+        ],
+        "color": [
+          84,
+          72,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Metal",
+        "size": [
+          9.2,
+          0.8,
+          37.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass": {
+        "center": [
+          0.0,
+          4.9,
+          0.0
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          8.8,
+          2.8,
+          37.0
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Lights": {
+        "center": [
+          0.0,
+          0.9,
+          -18.45
+        ],
+        "color": [
+          166,
+          164,
+          152
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          8.056,
+          0.9,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Lights_Rear": {
+        "center": [
+          0.0,
+          1.0,
+          18.43
+        ],
+        "color": [
+          152,
+          61,
+          65
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          8.2,
+          0.8,
+          0.06
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Rims": {
+        "center": [
+          -3.4,
+          -0.25,
+          -0.5
+        ],
+        "color": [
+          120,
+          108,
+          96
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.3,
+          1.476,
+          24.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Rims_RustDark": {
+        "center": [
+          3.4,
+          -0.25,
+          -12.0
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          1.3,
+          1.476,
+          1.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Sign": {
+        "center": [
+          0.0,
+          6.55,
+          -18.425
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          5.0,
+          0.4,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Stripes": {
+        "center": [
+          0.0,
+          2.95,
+          0.0
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          9.06,
+          0.3,
+          35.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tyres": {
+        "center": [
+          0.0,
+          -0.25,
+          -0.5
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          8.3,
+          3.116,
+          26.705
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          8.3,
+          1.3,
+          36.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "chassis origin at axle height (wheel radius 1.9, ground y=-1.9), forward -Z; 36 long",
+    "textures": {}
+  },
+  "Wreck_car_hatch": {
+    "assetId": "",
+    "meshes": {
+      "Body": {
+        "center": [
+          -0.6,
+          2.008,
+          0.0
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          5.8,
+          5.016,
+          14.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_C849090": {
+        "center": [
+          0.0,
+          2.2,
+          0.0
+        ],
+        "color": [
+          132,
+          144,
+          144
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.32,
+          5.4,
+          14.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_Rust": {
+        "center": [
+          -0.455,
+          2.075,
+          -0.698
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          6.41,
+          5.15,
+          12.396
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Front": {
+        "center": [
+          0.0,
+          -0.15,
+          -7.1
+        ],
+        "color": [
+          120,
+          108,
+          96
+        ],
+        "material": "SmoothPlastic",
+        "role": "Metal",
+        "size": [
+          7.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Rear": {
+        "center": [
+          0.0,
+          -0.15,
+          7.1
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          7.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R": {
+        "center": [
+          2.9,
+          0.94,
+          -0.9
+        ],
+        "color": [
+          132,
+          144,
+          144
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.2,
+          2.68,
+          4.12
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Handle": {
+        "center": [
+          3.55,
+          1.675,
+          0.65
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Mirror": {
+        "center": [
+          3.675,
+          2.7,
+          -2.575
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass_Side": {
+        "center": [
+          0.0,
+          3.35,
+          2.0
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          5.84,
+          2.1,
+          5.8
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_SideFront": {
+        "center": [
+          0.0,
+          3.343,
+          -1.844
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          5.84,
+          2.087,
+          1.888
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Grille": {
+        "center": [
+          0.0,
+          1.4,
+          -7.23
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          3.9,
+          0.9,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats": {
+        "center": [
+          0.0,
+          1.29,
+          -7.275
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          3.7,
+          0.38,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats_Cccc0b4": {
+        "center": [
+          0.0,
+          1.74,
+          -7.275
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          3.7,
+          0.08,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels": {
+        "center": [
+          -2.65,
+          1.55,
+          -7.23
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.17,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels_RustDark": {
+        "center": [
+          2.65,
+          1.55,
+          -7.23
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          1.17,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLights": {
+        "center": [
+          0.0,
+          1.55,
+          -7.28
+        ],
+        "color": [
+          166,
+          164,
+          152
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.25,
+          0.95,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Hood": {
+        "center": [
+          0.0,
+          2.485,
+          -5.025
+        ],
+        "color": [
+          132,
+          144,
+          144
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          6.4,
+          0.37,
+          4.25
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Indicators": {
+        "center": [
+          0.0,
+          0.85,
+          -7.24
+        ],
+        "color": [
+          166,
+          116,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          5.9,
+          0.2,
+          0.08
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "NumberPlates": {
+        "center": [
+          0.0,
+          -0.125,
+          0.0
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.6,
+          0.45,
+          15.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SideSkirts": {
+        "center": [
+          0.0,
+          -0.35,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          7.16,
+          0.3,
+          6.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TailLights": {
+        "center": [
+          0.0,
+          1.6,
+          7.23
+        ],
+        "color": [
+          152,
+          61,
+          65
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.5,
+          0.6,
+          0.06
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          0.9,
+          0.0
+        ],
+        "color": [
+          108,
+          84,
+          72
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.6,
+          2.8,
+          13.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody_Rust": {
+        "center": [
+          0.0,
+          1.2,
+          -4.65
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          4.6,
+          2.2,
+          3.9
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody_RustDark": {
+        "center": [
+          0.0,
+          0.9,
+          4.8
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          4.6,
+          2.8,
+          3.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius (wreck: weathered, no interior)",
+    "textures": {}
+  },
+  "Wreck_car_pickup": {
+    "assetId": "",
+    "meshes": {
+      "BedFloor": {
+        "center": [
+          0.0,
+          1.15,
+          5.375
+        ],
+        "color": [
+          120,
+          108,
+          96
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          6.9,
+          0.2,
+          6.55
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body": {
+        "center": [
+          0.08,
+          2.825,
+          -0.408
+        ],
+        "color": [
+          180,
+          108,
+          72
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.76,
+          6.15,
+          17.185
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_Rust": {
+        "center": [
+          -0.08,
+          2.575,
+          0.0
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          7.76,
+          5.65,
+          18.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_RustDark": {
+        "center": [
+          0.0,
+          1.375,
+          3.0
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          7.6,
+          3.25,
+          12.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Front": {
+        "center": [
+          0.0,
+          0.1,
+          -8.9
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.7,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Rear": {
+        "center": [
+          0.0,
+          0.1,
+          8.9
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.7,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L": {
+        "center": [
+          -3.075,
+          1.415,
+          -0.7
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          1.45,
+          3.13,
+          4.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Handle": {
+        "center": [
+          -3.85,
+          2.375,
+          1.05
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Mirror": {
+        "center": [
+          -3.975,
+          3.4,
+          -2.575
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass_Side": {
+        "center": [
+          0.0,
+          4.2,
+          0.325
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.34,
+          2.4,
+          3.05
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_SideFront": {
+        "center": [
+          0.0,
+          4.193,
+          -2.095
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.34,
+          2.386,
+          1.789
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Windshield": {
+        "center": [
+          0.0,
+          4.2,
+          -2.1
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.1,
+          2.429,
+          1.853
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Grille": {
+        "center": [
+          0.0,
+          2.1,
+          -9.03
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.0,
+          0.9,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats": {
+        "center": [
+          0.0,
+          2.14,
+          -9.075
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          3.8,
+          0.68,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels": {
+        "center": [
+          -2.95,
+          2.25,
+          -9.03
+        ],
+        "color": [
+          204,
+          192,
+          180
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.17,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels_RustDark": {
+        "center": [
+          2.95,
+          2.25,
+          -9.03
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          1.17,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLights": {
+        "center": [
+          0.0,
+          2.25,
+          -9.08
+        ],
+        "color": [
+          166,
+          164,
+          152
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.85,
+          0.95,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Hood": {
+        "center": [
+          0.0,
+          3.185,
+          -6.025
+        ],
+        "color": [
+          180,
+          108,
+          72
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.0,
+          0.37,
+          5.85
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Indicators": {
+        "center": [
+          0.0,
+          1.55,
+          -9.04
+        ],
+        "color": [
+          166,
+          116,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.5,
+          0.2,
+          0.08
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "NumberPlates": {
+        "center": [
+          0.0,
+          0.125,
+          0.0
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.6,
+          0.45,
+          19.3
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SideSkirts": {
+        "center": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          7.76,
+          0.3,
+          7.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TailLights": {
+        "center": [
+          0.0,
+          2.075,
+          8.865
+        ],
+        "color": [
+          152,
+          61,
+          65
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          7.64,
+          0.95,
+          0.33
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Tailgate": {
+        "center": [
+          0.0,
+          1.975,
+          8.825
+        ],
+        "color": [
+          180,
+          108,
+          72
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          6.9,
+          1.85,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tailgate_Handle": {
+        "center": [
+          0.0,
+          2.525,
+          9.025
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.0,
+          0.15,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          1.375,
+          0.3
+        ],
+        "color": [
+          108,
+          84,
+          72
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.7,
+          3.25,
+          17.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody_RustDark": {
+        "center": [
+          2.25,
+          1.75,
+          -5.75
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          0.2,
+          2.5,
+          5.3
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius (wreck: weathered, no interior)",
+    "textures": {}
+  },
   "car_hatch": {
-    "assetId": "125084871790814",
+    "assetId": "89058490667517",
     "meshes": {
       "Body": {
         "center": [
@@ -373,7 +2347,7 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          6.482,
+          6.47,
           1.2,
           0.1
         ],
@@ -541,9 +2515,9 @@
         "material": "SmoothPlastic",
         "role": "Plain",
         "size": [
-          0.35,
-          0.345,
-          0.263
+          0.333,
+          0.379,
+          0.297
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -593,36 +2567,15 @@
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
     "textures": {
-      "ColorMap": "121768973866529",
-      "MetalnessMap": "115643302662959",
-      "NormalMap": "120472342129154",
-      "RoughnessMap": "139838324793571"
+      "ColorMap": "113902718133864",
+      "MetalnessMap": "79442563962062",
+      "NormalMap": "91263598238476",
+      "RoughnessMap": "81976521861945"
     }
   },
   "car_pickup": {
-    "assetId": "73101500853884",
+    "assetId": "104122644243721",
     "meshes": {
-      "ArchTrims": {
-        "center": [
-          0.0,
-          1.01,
-          0.0
-        ],
-        "color": [
-          36,
-          36,
-          40
-        ],
-        "material": "SmoothPlastic",
-        "role": "Rubber",
-        "size": [
-          7.8,
-          2.52,
-          16.14
-        ],
-        "surfaceAppearance": false,
-        "transparency": 0.0
-      },
       "BedFloor": {
         "center": [
           0.0,
@@ -641,13 +2594,13 @@
           0.2,
           6.55
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Body": {
         "center": [
           0.0,
-          2.75,
+          2.825,
           0.0
         ],
         "color": [
@@ -658,18 +2611,18 @@
         "material": "SmoothPlastic",
         "role": "Paint",
         "size": [
-          7.6,
-          6.0,
+          7.92,
+          6.15,
           18.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Bumper_Front": {
         "center": [
           0.0,
           0.1,
-          -9.25
+          -8.9
         ],
         "color": [
           222,
@@ -679,18 +2632,18 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          7.5,
-          0.85,
-          0.7
+          7.7,
+          0.86,
+          1.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Bumper_Rear": {
         "center": [
           0.0,
           0.1,
-          9.25
+          8.9
         ],
         "color": [
           222,
@@ -700,11 +2653,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          7.5,
-          0.85,
-          0.7
+          7.7,
+          0.86,
+          1.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Dashboard": {
@@ -725,7 +2678,7 @@
           0.9,
           0.9
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L": {
@@ -746,7 +2699,7 @@
           3.13,
           4.52
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L_Handle": {
@@ -767,7 +2720,7 @@
           0.15,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L_Mirror": {
@@ -788,7 +2741,7 @@
           0.5,
           0.35
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R": {
@@ -809,7 +2762,7 @@
           3.13,
           4.52
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R_Handle": {
@@ -830,7 +2783,7 @@
           0.15,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R_Mirror": {
@@ -851,7 +2804,7 @@
           0.5,
           0.35
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Glass_Back": {
@@ -899,8 +2852,8 @@
       "Glass_SideFront": {
         "center": [
           0.0,
-          4.2,
-          -2.1
+          4.193,
+          -2.095
         ],
         "color": [
           150,
@@ -911,8 +2864,8 @@
         "role": "Glass",
         "size": [
           6.34,
-          2.4,
-          1.8
+          2.386,
+          1.789
         ],
         "surfaceAppearance": false,
         "transparency": 0.45
@@ -932,8 +2885,8 @@
         "role": "Glass",
         "size": [
           6.1,
-          2.436,
-          1.86
+          2.429,
+          1.853
         ],
         "surfaceAppearance": false,
         "transparency": 0.45
@@ -956,7 +2909,7 @@
           0.9,
           0.06
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Grille_Slats": {
@@ -977,7 +2930,7 @@
           0.68,
           0.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "HeadLight_Bezels": {
@@ -994,11 +2947,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          7.1,
+          7.07,
           1.2,
           0.1
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "HeadLights": {
@@ -1015,7 +2968,7 @@
         "material": "Neon",
         "role": "Light",
         "size": [
-          6.804,
+          6.85,
           0.95,
           0.12
         ],
@@ -1025,7 +2978,7 @@
       "Hood": {
         "center": [
           0.0,
-          3.17,
+          3.185,
           -6.025
         ],
         "color": [
@@ -1037,10 +2990,10 @@
         "role": "Paint",
         "size": [
           7.0,
-          0.34,
+          0.37,
           5.85
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Indicators": {
@@ -1082,7 +3035,7 @@
           0.45,
           19.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Seats": {
@@ -1103,7 +3056,7 @@
           2.85,
           1.925
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideSkirts": {
@@ -1124,7 +3077,7 @@
           0.3,
           7.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SteeringWheel": {
@@ -1145,7 +3098,7 @@
           1.081,
           1.41
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SteeringWheel_Hub": {
@@ -1162,11 +3115,11 @@
         "material": "SmoothPlastic",
         "role": "Plain",
         "size": [
-          0.35,
+          0.333,
           0.379,
           0.297
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailLights": {
@@ -1208,7 +3161,7 @@
           1.85,
           0.35
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Tailgate_Handle": {
@@ -1229,7 +3182,7 @@
           0.15,
           0.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Underbody": {
@@ -1250,15 +3203,20 @@
           3.25,
           17.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-    "textures": {}
+    "textures": {
+      "ColorMap": "74621593443702",
+      "MetalnessMap": "106046302000816",
+      "NormalMap": "102831735920305",
+      "RoughnessMap": "101214977015239"
+    }
   },
   "hatch_engine_i3": {
-    "assetId": "136544988541917",
+    "assetId": "105080257652935",
     "meshes": {
       "AirFilter": {
         "center": [
@@ -1358,7 +3316,7 @@
         "material": "Metal",
         "role": "Plain",
         "size": [
-          0.713,
+          0.75,
           0.75,
           0.15
         ],
@@ -1400,9 +3358,9 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          0.773,
+          0.771,
           0.993,
-          1.755
+          1.761
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -1536,14 +3494,14 @@
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
     "textures": {
-      "ColorMap": "129296220333417",
-      "MetalnessMap": "81447436650679",
-      "NormalMap": "94886146438106",
-      "RoughnessMap": "104840744753298"
+      "ColorMap": "98763934762748",
+      "MetalnessMap": "101980002853241",
+      "NormalMap": "90535853514503",
+      "RoughnessMap": "70754569804838"
     }
   },
   "hatch_engine_i4_turbo": {
-    "assetId": "84575641700641",
+    "assetId": "75617125049297",
     "meshes": {
       "AirFilter": {
         "center": [
@@ -1563,7 +3521,7 @@
           0.3,
           1.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "AirFilter_Lid": {
@@ -1584,7 +3542,7 @@
           0.08,
           1.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Alternator": {
@@ -1605,7 +3563,7 @@
           0.65,
           0.55
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Block": {
@@ -1626,7 +3584,7 @@
           0.777,
           2.6
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -1643,11 +3601,11 @@
         "material": "Metal",
         "role": "Plain",
         "size": [
-          0.713,
+          0.75,
           0.75,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "DriveBelt": {
@@ -1668,7 +3626,7 @@
           0.614,
           0.08
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -1689,7 +3647,7 @@
           1.007,
           2.169
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Head": {
@@ -1710,7 +3668,7 @@
           0.316,
           2.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Intake": {
@@ -1729,9 +3687,9 @@
         "size": [
           0.916,
           0.708,
-          2.21
+          2.25
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "OilPan": {
@@ -1752,7 +3710,7 @@
           0.35,
           2.1
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -1773,7 +3731,7 @@
           0.3,
           2.123
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimBand": {
@@ -1801,7 +3759,7 @@
         "center": [
           1.682,
           1.018,
-          0.212
+          0.2
         ],
         "color": [
           190,
@@ -1813,9 +3771,9 @@
         "size": [
           0.5,
           0.95,
-          1.15
+          1.127
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Turbo_Hot": {
@@ -1836,7 +3794,7 @@
           0.75,
           0.713
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Turbo_Pipe": {
@@ -1853,11 +3811,11 @@
         "material": "SmoothPlastic",
         "role": "Brand",
         "size": [
-          2.172,
+          2.164,
           0.817,
-          1.211
+          1.233
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ValveCover": {
@@ -1878,15 +3836,20 @@
           0.259,
           2.25
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "96164635741388",
+      "MetalnessMap": "97712359957950",
+      "NormalMap": "108950839086413",
+      "RoughnessMap": "107450829092797"
+    }
   },
   "hatch_exhaust_single": {
-    "assetId": "139671657000422",
+    "assetId": "90087075343214",
     "meshes": {
       "Catalyst": {
         "center": [
@@ -1906,7 +3869,7 @@
           0.55,
           1.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hanger": {
@@ -1927,7 +3890,7 @@
           0.3,
           0.12
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "MufflerBand": {
@@ -1969,7 +3932,7 @@
           0.3,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Pipes": {
@@ -1990,7 +3953,7 @@
           0.66,
           9.695
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Tips": {
@@ -2011,15 +3974,20 @@
           0.36,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-    "textures": {}
+    "textures": {
+      "ColorMap": "84522350580189",
+      "MetalnessMap": "124337122536410",
+      "NormalMap": "138449495289152",
+      "RoughnessMap": "88592036096054"
+    }
   },
   "hatch_exhaust_twin": {
-    "assetId": "124412062906949",
+    "assetId": "83829546582903",
     "meshes": {
       "Pipes": {
         "center": [
@@ -2039,7 +4007,7 @@
           0.725,
           9.68
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "RearBox_Label": {
@@ -2060,7 +4028,7 @@
           0.3,
           0.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TipTrim": {
@@ -2102,15 +4070,20 @@
           0.48,
           0.55
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-    "textures": {}
+    "textures": {
+      "ColorMap": "74833488381177",
+      "MetalnessMap": "72994295067418",
+      "NormalMap": "73025701232455",
+      "RoughnessMap": "123579419650062"
+    }
   },
   "hatch_gearbox_4spd": {
-    "assetId": "74418110209346",
+    "assetId": "84203674827130",
     "meshes": {
       "BrandPlate": {
         "center": [
@@ -2130,7 +4103,7 @@
           0.35,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case": {
@@ -2151,7 +4124,7 @@
           1.45,
           1.95
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -2172,7 +4145,7 @@
           0.9,
           0.53
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -2193,14 +4166,14 @@
           0.864,
           0.219
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShifterBoot": {
         "center": [
           0.0,
-          1.392,
-          0.553
+          1.395,
+          0.55
         ],
         "color": [
           28,
@@ -2211,10 +4184,10 @@
         "role": "Plain",
         "size": [
           0.4,
-          1.083,
-          0.433
+          1.09,
+          0.44
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -2235,7 +4208,7 @@
           0.35,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -2261,10 +4234,15 @@
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "125175067793178",
+      "MetalnessMap": "127819176199878",
+      "NormalMap": "111285900246212",
+      "RoughnessMap": "78617363772720"
+    }
   },
   "hatch_gearbox_6spd": {
-    "assetId": "106926835342110",
+    "assetId": "122160015933779",
     "meshes": {
       "BrandPlate": {
         "center": [
@@ -2284,7 +4262,7 @@
           0.35,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case": {
@@ -2305,7 +4283,7 @@
           1.45,
           2.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -2326,7 +4304,7 @@
           0.9,
           0.63
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShiftKnob": {
@@ -2344,10 +4322,10 @@
         "role": "Brand",
         "size": [
           0.34,
-          0.323,
-          0.323
+          0.34,
+          0.34
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -2368,7 +4346,7 @@
           0.571,
           0.218
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShifterBoot": {
@@ -2389,7 +4367,7 @@
           0.2,
           0.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -2410,7 +4388,7 @@
           0.35,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -2436,10 +4414,15 @@
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "100528667543774",
+      "MetalnessMap": "133416832694602",
+      "NormalMap": "129132339729391",
+      "RoughnessMap": "77976760621488"
+    }
   },
   "hatch_radiator_dented": {
-    "assetId": "128538330588616",
+    "assetId": "121626963014201",
     "meshes": {
       "Cap": {
         "center": [
@@ -2459,7 +4442,7 @@
           0.12,
           0.333
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Core": {
@@ -2480,7 +4463,7 @@
           1.24,
           0.38
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Dent": {
@@ -2501,7 +4484,7 @@
           0.823,
           0.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hoses": {
@@ -2522,7 +4505,7 @@
           1.728,
           1.151
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -2564,15 +4547,20 @@
           1.8,
           0.48
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), core faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "107436249141162",
+      "MetalnessMap": "102656292158356",
+      "NormalMap": "94658933307136",
+      "RoughnessMap": "118744342193389"
+    }
   },
   "hatch_radiator_race": {
-    "assetId": "130200429992587",
+    "assetId": "138919422259368",
     "meshes": {
       "Cap": {
         "center": [
@@ -2592,7 +4580,7 @@
           1.909,
           1.393
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Core": {
@@ -2613,7 +4601,7 @@
           1.29,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -2655,15 +4643,20 @@
           1.85,
           0.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), core faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "97146794234064",
+      "MetalnessMap": "77514894244283",
+      "NormalMap": "97958653282388",
+      "RoughnessMap": "98179991468153"
+    }
   },
   "hatch_susp_coilovers": {
-    "assetId": "83136606474457",
+    "assetId": "115151013078482",
     "meshes": {
       "AdjustCollars": {
         "center": [
@@ -2683,7 +4676,7 @@
           0.225,
           0.571
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Damper_Body": {
@@ -2704,7 +4697,7 @@
           0.962,
           0.361
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -2725,7 +4718,7 @@
           0.875,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Mounts": {
@@ -2746,7 +4739,7 @@
           1.99,
           0.926
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Spring": {
@@ -2767,7 +4760,7 @@
           1.085,
           0.85
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -2793,10 +4786,15 @@
       }
     },
     "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-    "textures": {}
+    "textures": {
+      "ColorMap": "127204574861099",
+      "MetalnessMap": "124509331221685",
+      "NormalMap": "83728865218122",
+      "RoughnessMap": "95072507849606"
+    }
   },
   "hatch_susp_struts": {
-    "assetId": "132239537331244",
+    "assetId": "129261710344607",
     "meshes": {
       "Damper_Body": {
         "center": [
@@ -2816,7 +4814,7 @@
           1.155,
           0.361
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -2837,7 +4835,7 @@
           1.05,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Mounts": {
@@ -2858,7 +4856,7 @@
           2.34,
           0.926
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Spring": {
@@ -2879,7 +4877,7 @@
           1.302,
           0.85
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -2905,10 +4903,15 @@
       }
     },
     "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-    "textures": {}
+    "textures": {
+      "ColorMap": "138404659424625",
+      "MetalnessMap": "139434697795341",
+      "NormalMap": "124322549966581",
+      "RoughnessMap": "126945244856717"
+    }
   },
   "hatch_wheels_alloy": {
-    "assetId": "117481240632830",
+    "assetId": "93796029881150",
     "meshes": {
       "BrakeCaliper": {
         "center": [
@@ -3081,14 +5084,14 @@
     },
     "pivot": "hub centre, axle along X, outer face +X",
     "textures": {
-      "ColorMap": "93194834487899",
-      "MetalnessMap": "138334803818048",
-      "NormalMap": "82522574316126",
-      "RoughnessMap": "131237502941477"
+      "ColorMap": "111409110620440",
+      "MetalnessMap": "127936728283563",
+      "NormalMap": "72717550200286",
+      "RoughnessMap": "86791157070251"
     }
   },
   "hatch_wheels_steel": {
-    "assetId": "73981111453869",
+    "assetId": "97661781313360",
     "meshes": {
       "Hubcap": {
         "center": [
@@ -3219,14 +5222,14 @@
     },
     "pivot": "hub centre, axle along X, outer face +X",
     "textures": {
-      "ColorMap": "88489868403322",
-      "MetalnessMap": "124197977829693",
-      "NormalMap": "124398928566190",
-      "RoughnessMap": "114995121821761"
+      "ColorMap": "100678450069905",
+      "MetalnessMap": "110742236617596",
+      "NormalMap": "96003287244136",
+      "RoughnessMap": "112192076753315"
     }
   },
   "pickup_engine_v6": {
-    "assetId": "104678839571069",
+    "assetId": "136169648699778",
     "meshes": {
       "AirCleaner": {
         "center": [
@@ -3244,9 +5247,9 @@
         "size": [
           1.4,
           0.35,
-          1.4
+          1.365
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "AirCleaner_Nut": {
@@ -3267,7 +5270,7 @@
           0.2,
           0.217
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Alternator": {
@@ -3288,13 +5291,13 @@
           0.7,
           0.55
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Block": {
         "center": [
           0.0,
-          1.044,
+          1.059,
           0.0
         ],
         "color": [
@@ -3305,11 +5308,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          2.623,
-          1.288,
+          2.682,
+          1.317,
           2.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -3326,11 +5329,11 @@
         "material": "Metal",
         "role": "Plain",
         "size": [
-          0.808,
+          0.85,
           0.85,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -3351,7 +5354,7 @@
           1.174,
           2.104
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "IntakeManifold": {
@@ -3372,7 +5375,7 @@
           0.788,
           2.75
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "OilPan": {
@@ -3393,7 +5396,7 @@
           0.4,
           2.2
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -3412,9 +5415,9 @@
         "size": [
           3.107,
           0.32,
-          2.023
+          2.047
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimBands": {
@@ -3452,19 +5455,24 @@
         "material": "SmoothPlastic",
         "role": "Brand",
         "size": [
-          2.852,
-          0.629,
+          2.88,
+          0.658,
           2.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "129598030499283",
+      "MetalnessMap": "93424617582512",
+      "NormalMap": "93124506399037",
+      "RoughnessMap": "127574116071151"
+    }
   },
   "pickup_engine_v8": {
-    "assetId": "128632912575411",
+    "assetId": "82525503462777",
     "meshes": {
       "AirCleaner": {
         "center": [
@@ -3482,9 +5490,9 @@
         "size": [
           1.7,
           0.35,
-          1.7
+          1.657
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "AirCleaner_Nut": {
@@ -3505,7 +5513,7 @@
           0.2,
           0.217
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Alternator": {
@@ -3526,13 +5534,13 @@
           0.7,
           0.55
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Block": {
         "center": [
           0.0,
-          1.091,
+          1.106,
           0.0
         ],
         "color": [
@@ -3543,11 +5551,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          2.789,
-          1.382,
+          2.848,
+          1.411,
           3.2
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -3564,11 +5572,11 @@
         "material": "Metal",
         "role": "Plain",
         "size": [
-          0.808,
+          0.85,
           0.85,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -3589,7 +5597,7 @@
           1.21,
           2.63
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "IntakeManifold": {
@@ -3610,7 +5618,7 @@
           0.815,
           3.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "OilPan": {
@@ -3631,7 +5639,7 @@
           0.4,
           2.6
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -3650,9 +5658,9 @@
         "size": [
           3.275,
           0.32,
-          2.556
+          2.58
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimBands": {
@@ -3678,7 +5686,7 @@
       },
       "ValveCovers": {
         "center": [
-          0.0,
+          -0.0,
           1.633,
           0.0
         ],
@@ -3690,19 +5698,24 @@
         "material": "SmoothPlastic",
         "role": "Brand",
         "size": [
-          3.014,
-          0.662,
+          3.042,
+          0.69,
           2.9
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "74834731042788",
+      "MetalnessMap": "74852065828098",
+      "NormalMap": "121667390367290",
+      "RoughnessMap": "98030408675794"
+    }
   },
   "pickup_exhaust_single": {
-    "assetId": "89970402020793",
+    "assetId": "121025517023642",
     "meshes": {
       "Catalyst": {
         "center": [
@@ -3722,7 +5735,7 @@
           0.55,
           1.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hanger": {
@@ -3743,7 +5756,7 @@
           0.3,
           0.12
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "MufflerBand": {
@@ -3785,7 +5798,7 @@
           0.3,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Pipes": {
@@ -3806,7 +5819,7 @@
           0.66,
           11.735
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Tips": {
@@ -3827,15 +5840,20 @@
           0.36,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-    "textures": {}
+    "textures": {
+      "ColorMap": "126986277125812",
+      "MetalnessMap": "134433549544357",
+      "NormalMap": "108981615592512",
+      "RoughnessMap": "127312368299601"
+    }
   },
   "pickup_exhaust_stack": {
-    "assetId": "127591495613643",
+    "assetId": "119387217594931",
     "meshes": {
       "Muffler_Label": {
         "center": [
@@ -3855,7 +5873,7 @@
           0.35,
           0.9
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Pipes": {
@@ -3876,7 +5894,7 @@
           0.65,
           8.574
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TipTrim": {
@@ -3918,15 +5936,20 @@
           0.42,
           0.899
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-    "textures": {}
+    "textures": {
+      "ColorMap": "139359591140930",
+      "MetalnessMap": "75424706738338",
+      "NormalMap": "132461808107399",
+      "RoughnessMap": "92585279888636"
+    }
   },
   "pickup_gearbox_5spd": {
-    "assetId": "77673549627350",
+    "assetId": "119234891726271",
     "meshes": {
       "BrandPlate": {
         "center": [
@@ -3946,7 +5969,7 @@
           0.403,
           0.92
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case": {
@@ -3967,7 +5990,7 @@
           1.667,
           2.142
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -3988,7 +6011,7 @@
           1.035,
           0.547
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -4009,14 +6032,14 @@
           0.864,
           0.219
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ShifterBoot": {
         "center": [
           0.0,
-          1.534,
-          0.659
+          1.537,
+          0.655
         ],
         "color": [
           28,
@@ -4027,10 +6050,10 @@
         "role": "Plain",
         "size": [
           0.4,
-          1.083,
-          0.433
+          1.09,
+          0.44
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -4051,7 +6074,7 @@
           0.403,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -4077,10 +6100,15 @@
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "81989680346646",
+      "MetalnessMap": "86221724382324",
+      "NormalMap": "104522499960838",
+      "RoughnessMap": "111967589294036"
+    }
   },
   "pickup_gearbox_auto": {
-    "assetId": "117021937232422",
+    "assetId": "132682425759879",
     "meshes": {
       "BrandPlate": {
         "center": [
@@ -4100,7 +6128,7 @@
           0.42,
           0.96
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case": {
@@ -4121,7 +6149,7 @@
           1.74,
           2.34
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -4142,7 +6170,7 @@
           1.08,
           0.62
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CoolerLines": {
@@ -4163,7 +6191,7 @@
           0.695,
           1.91
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "FluidPan": {
@@ -4184,7 +6212,7 @@
           0.18,
           0.66
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Solenoid": {
@@ -4205,7 +6233,7 @@
           0.3,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -4226,7 +6254,7 @@
           0.42,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -4252,10 +6280,15 @@
       }
     },
     "pivot": "bottom centre (mounting point), front of the part faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "87262287162762",
+      "MetalnessMap": "75121470092071",
+      "NormalMap": "79186869627692",
+      "RoughnessMap": "136875387932322"
+    }
   },
   "pickup_radiator_hd": {
-    "assetId": "132487489887547",
+    "assetId": "87096454766946",
     "meshes": {
       "BrandPlate": {
         "center": [
@@ -4275,7 +6308,7 @@
           0.18,
           0.05
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Cap": {
@@ -4296,7 +6329,7 @@
           0.12,
           0.333
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Core": {
@@ -4317,7 +6350,7 @@
           1.64,
           0.5
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "FanBlades": {
@@ -4338,7 +6371,7 @@
           1.49,
           0.163
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "FanShroud": {
@@ -4359,7 +6392,7 @@
           1.804,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hoses": {
@@ -4380,7 +6413,7 @@
           2.129,
           1.162
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -4422,15 +6455,20 @@
           2.2,
           0.6
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), core faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "123169745281528",
+      "MetalnessMap": "104671065661203",
+      "NormalMap": "135635119361137",
+      "RoughnessMap": "107421818062336"
+    }
   },
   "pickup_radiator_stock": {
-    "assetId": "104942283979967",
+    "assetId": "107997174925210",
     "meshes": {
       "Cap": {
         "center": [
@@ -4450,7 +6488,7 @@
           0.12,
           0.333
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Core": {
@@ -4471,7 +6509,7 @@
           1.54,
           0.38
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "FanBlades": {
@@ -4492,7 +6530,7 @@
           1.23,
           0.163
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "FanShroud": {
@@ -4513,7 +6551,7 @@
           1.47,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hoses": {
@@ -4534,7 +6572,7 @@
           2.028,
           1.16
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -4576,15 +6614,20 @@
           2.1,
           0.48
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "bottom centre (mounting point), core faces -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "138555496201532",
+      "MetalnessMap": "80572216022626",
+      "NormalMap": "112424004637501",
+      "RoughnessMap": "121837039993028"
+    }
   },
   "pickup_susp_leaf": {
-    "assetId": "137873414148557",
+    "assetId": "101844555580096",
     "meshes": {
       "ClampPlate": {
         "center": [
@@ -4604,7 +6647,7 @@
           0.12,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Leaves": {
@@ -4625,7 +6668,7 @@
           0.38,
           3.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Leaves_Top": {
@@ -4646,7 +6689,7 @@
           1.716,
           3.85
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Spacer": {
@@ -4688,15 +6731,20 @@
           0.9,
           0.68
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-    "textures": {}
+    "textures": {
+      "ColorMap": "120509220081007",
+      "MetalnessMap": "87476193764720",
+      "NormalMap": "96206413076046",
+      "RoughnessMap": "103997289081282"
+    }
   },
   "pickup_susp_liftkit": {
-    "assetId": "126342548326773",
+    "assetId": "102215217412076",
     "meshes": {
       "Damper_Body": {
         "center": [
@@ -4716,7 +6764,7 @@
           1.43,
           0.361
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -4737,7 +6785,7 @@
           1.3,
           0.15
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "LiftBlock": {
@@ -4758,7 +6806,7 @@
           0.45,
           0.8
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Mounts": {
@@ -4779,7 +6827,7 @@
           2.84,
           0.926
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Reservoir": {
@@ -4800,7 +6848,7 @@
           0.8,
           0.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ReservoirHose": {
@@ -4821,7 +6869,7 @@
           0.323,
           0.223
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Spring": {
@@ -4842,7 +6890,7 @@
           1.612,
           1.0
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -4868,10 +6916,15 @@
       }
     },
     "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-    "textures": {}
+    "textures": {
+      "ColorMap": "132314591981511",
+      "MetalnessMap": "130552247958092",
+      "NormalMap": "132795985385490",
+      "RoughnessMap": "85210564348255"
+    }
   },
   "pickup_towhitch": {
-    "assetId": "135186628176251",
+    "assetId": "123464636803061",
     "meshes": {
       "Cover": {
         "center": [
@@ -4891,14 +6944,14 @@
           0.06,
           0.4
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Drawbar": {
         "center": [
           0.0,
-          0.244,
-          0.669
+          0.25,
+          0.675
         ],
         "color": [
           222,
@@ -4909,10 +6962,10 @@
         "role": "Metal",
         "size": [
           0.5,
-          0.888,
-          0.738
+          0.9,
+          0.75
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Receiver": {
@@ -4933,7 +6986,7 @@
           0.6,
           1.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimPin": {
@@ -4959,10 +7012,15 @@
       }
     },
     "pivot": "receiver centre at the TowHitch socket, ball towards +Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "115414420704248",
+      "MetalnessMap": "134697562352499",
+      "NormalMap": "136625802554738",
+      "RoughnessMap": "93241718161993"
+    }
   },
   "pickup_wheels_offroad": {
-    "assetId": "99921682694592",
+    "assetId": "89063676550224",
     "meshes": {
       "Hub": {
         "center": [
@@ -4982,7 +7040,7 @@
           0.76,
           0.76
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "LugNuts": {
@@ -5003,7 +7061,7 @@
           0.586,
           0.609
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim": {
@@ -5024,7 +7082,7 @@
           2.23,
           2.23
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim_Holes": {
@@ -5045,7 +7103,7 @@
           1.588,
           1.651
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -5083,11 +7141,11 @@
         "material": "SmoothPlastic",
         "role": "Rubber",
         "size": [
-          1.6,
+          1.66,
           3.3,
           3.3
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Tyre_Tread": {
@@ -5108,15 +7166,20 @@
           3.58,
           3.58
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
     "pivot": "hub centre, axle along X, outer face +X",
-    "textures": {}
+    "textures": {
+      "ColorMap": "121341197648731",
+      "MetalnessMap": "103974530426297",
+      "NormalMap": "91690413654449",
+      "RoughnessMap": "124792164627657"
+    }
   },
   "pickup_wheels_steel": {
-    "assetId": "114156524038631",
+    "assetId": "116608072678884",
     "meshes": {
       "Hub": {
         "center": [
@@ -5136,7 +7199,7 @@
           0.76,
           0.76
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "LugNuts": {
@@ -5157,7 +7220,7 @@
           0.586,
           0.609
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim": {
@@ -5178,7 +7241,7 @@
           2.23,
           2.23
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim_Holes": {
@@ -5199,7 +7262,7 @@
           1.588,
           1.651
         ],
-        "surfaceAppearance": false,
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -5237,15 +7300,2897 @@
         "material": "SmoothPlastic",
         "role": "Rubber",
         "size": [
-          1.6,
+          1.66,
           3.5,
           3.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "hub centre, axle along X, outer face +X",
+    "textures": {
+      "ColorMap": "92633367319628",
+      "MetalnessMap": "119054588567652",
+      "NormalMap": "115738394361825",
+      "RoughnessMap": "72151329171040"
+    }
+  },
+  "tow_flatbed": {
+    "assetId": "",
+    "meshes": {
+      "Body": {
+        "center": [
+          0.0,
+          3.25,
+          -6.25
+        ],
+        "color": [
+          60,
+          98,
+          170
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          8.32,
+          7.3,
+          11.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Front": {
+        "center": [
+          0.0,
+          -0.05,
+          -11.9
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          8.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Rear": {
+        "center": [
+          0.0,
+          -0.05,
+          11.9
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          8.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Dashboard": {
+        "center": [
+          0.0,
+          2.95,
+          -5.5
+        ],
+        "color": [
+          58,
+          56,
+          62
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.9,
+          0.9,
+          1.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Deck": {
+        "center": [
+          0.0,
+          2.6,
+          6.2
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.8,
+          0.3,
+          12.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Deck_RailStripes": {
+        "center": [
+          0.0,
+          2.85,
+          6.2
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          8.07,
+          0.37,
+          11.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Deck_Rails": {
+        "center": [
+          0.0,
+          2.85,
+          6.2
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "Metal",
+        "role": "Paint",
+        "size": [
+          8.05,
+          0.35,
+          12.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Deck_RampLip": {
+        "center": [
+          0.0,
+          2.293,
+          12.984
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.6,
+          0.287,
+          1.169
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Deck_Supports": {
+        "center": [
+          0.0,
+          1.475,
+          6.2
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.0,
+          1.95,
+          11.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L": {
+        "center": [
+          -3.225,
+          1.54,
+          -3.0
+        ],
+        "color": [
+          60,
+          98,
+          170
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.55,
+          3.68,
+          3.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Handle": {
+        "center": [
+          -4.05,
+          2.775,
+          -1.75
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Mirror": {
+        "center": [
+          -4.175,
+          3.8,
+          -4.375
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R": {
+        "center": [
+          3.225,
+          1.54,
+          -3.0
+        ],
+        "color": [
+          60,
+          98,
+          170
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.55,
+          3.68,
+          3.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Handle": {
+        "center": [
+          4.05,
+          2.775,
+          -1.75
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Mirror": {
+        "center": [
+          4.175,
+          3.8,
+          -4.375
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame": {
+        "center": [
+          0.0,
+          0.05,
+          5.7
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.0,
+          0.9,
+          12.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame_RearBar": {
+        "center": [
+          0.0,
+          0.0,
+          11.8
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.2,
+          0.8,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass_Back": {
+        "center": [
+          0.0,
+          4.9,
+          -0.575
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          5.6,
+          2.3,
+          0.05
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Side": {
+        "center": [
+          0.0,
+          4.9,
+          -2.625
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.74,
+          3.0,
+          3.55
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_SideFront": {
+        "center": [
+          0.0,
+          4.892,
+          -5.196
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.74,
+          2.984,
+          1.592
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Windshield": {
+        "center": [
+          0.0,
+          4.9,
+          -5.2
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.5,
+          3.023,
+          1.672
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Grille": {
+        "center": [
+          0.0,
+          2.5,
+          -12.03
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.2,
+          0.9,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats": {
+        "center": [
+          0.0,
+          2.54,
+          -12.075
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.0,
+          0.68,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels": {
+        "center": [
+          0.0,
+          2.65,
+          -12.03
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.47,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLights": {
+        "center": [
+          0.0,
+          2.65,
+          -12.08
+        ],
+        "color": [
+          255,
+          246,
+          214
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          7.25,
+          0.95,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "HeadacheRack": {
+        "center": [
+          0.0,
+          4.75,
+          -0.15
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.7,
+          4.3,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Hood": {
+        "center": [
+          0.0,
+          3.585,
+          -9.075
+        ],
+        "color": [
+          60,
+          98,
+          170
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.4,
+          0.37,
+          5.75
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Indicators": {
+        "center": [
+          0.0,
+          1.95,
+          -12.04
+        ],
+        "color": [
+          255,
+          150,
+          30
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          6.9,
+          0.2,
+          0.08
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "LightBar_Base": {
+        "center": [
+          0.0,
+          6.825,
+          -2.5
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.4,
+          0.15,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "LightBar_Lamps": {
+        "center": [
+          -0.04,
+          7.075,
+          -2.5
+        ],
+        "color": [
+          255,
+          150,
+          30
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          4.12,
+          0.35,
+          0.56
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "MudFlaps": {
+        "center": [
+          0.0,
+          0.7,
+          9.15
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          9.0,
+          2.8,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Mudguards": {
+        "center": [
+          0.0,
+          2.2,
+          7.0
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Plain",
+        "size": [
+          9.0,
+          0.2,
+          4.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "NumberPlates": {
+        "center": [
+          0.0,
+          -0.025,
+          0.0
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.6,
+          0.45,
+          25.3
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Seats": {
+        "center": [
+          0.0,
+          2.1,
+          -2.437
+        ],
+        "color": [
+          84,
+          70,
+          64
+        ],
+        "material": "Fabric",
+        "role": "Plain",
+        "size": [
+          4.1,
+          2.85,
+          1.925
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SideSkirts": {
+        "center": [
+          0.0,
+          -0.25,
+          -2.7
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          8.16,
+          0.3,
+          4.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel": {
+        "center": [
+          -1.25,
+          2.55,
+          -4.523
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.15,
+          1.081,
+          1.41
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel_Hub": {
+        "center": [
+          -1.25,
+          2.55,
+          -4.15
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.333,
+          0.379,
+          0.297
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Stripes": {
+        "center": [
+          0.0,
+          2.6,
+          -6.15
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          8.1,
+          0.3,
+          11.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TailLights": {
+        "center": [
+          0.0,
+          0.0,
+          12.03
+        ],
+        "color": [
+          226,
+          40,
+          40
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          7.0,
+          0.5,
+          0.06
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "TieDowns": {
+        "center": [
+          0.0,
+          2.8,
+          6.2
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.1,
+          0.15,
+          11.55
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Toolboxes": {
+        "center": [
+          0.0,
+          1.15,
+          2.3
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.8,
+          2.5,
+          4.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          1.5,
+          -6.0
+        ],
+        "color": [
+          52,
+          54,
+          60
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.9,
+          3.8,
+          10.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Winch_Drum": {
+        "center": [
+          0.0,
+          3.15,
+          0.7
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.6,
+          0.8,
+          0.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Winch_Motor": {
+        "center": [
+          1.2,
+          3.15,
+          0.7
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "WorkLights": {
+        "center": [
+          0.0,
+          6.7,
+          0.1
+        ],
+        "color": [
+          255,
+          244,
+          220
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          6.8,
+          0.4,
+          0.2
         ],
         "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "hub centre, axle along X, outer face +X",
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
+    "textures": {}
+  },
+  "tow_rusty": {
+    "assetId": "",
+    "meshes": {
+      "Beacon": {
+        "center": [
+          0.0,
+          6.1,
+          0.45
+        ],
+        "color": [
+          166,
+          116,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          0.6,
+          0.6,
+          0.6
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Beacon_Base": {
+        "center": [
+          0.0,
+          5.85,
+          0.45
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.7,
+          0.2,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "BedFloor": {
+        "center": [
+          0.0,
+          1.15,
+          5.375
+        ],
+        "color": [
+          96,
+          96,
+          84
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          6.9,
+          0.2,
+          6.55
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body": {
+        "center": [
+          0.0,
+          2.825,
+          0.0
+        ],
+        "color": [
+          132,
+          132,
+          84
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.92,
+          6.15,
+          18.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_Rust": {
+        "center": [
+          -0.08,
+          1.375,
+          4.892
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          7.76,
+          3.25,
+          6.585
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Body_RustDark": {
+        "center": [
+          -3.075,
+          2.575,
+          1.75
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          1.45,
+          5.65,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom": {
+        "center": [
+          -1.2,
+          3.625,
+          6.45
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          2.695,
+          4.95,
+          6.466
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Ce4b430": {
+        "center": [
+          1.199,
+          3.625,
+          6.47
+        ],
+        "color": [
+          228,
+          180,
+          48
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          2.697,
+          4.95,
+          6.506
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Front": {
+        "center": [
+          0.0,
+          0.1,
+          -8.9
+        ],
+        "color": [
+          96,
+          96,
+          84
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.7,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Rear": {
+        "center": [
+          0.0,
+          0.1,
+          8.9
+        ],
+        "color": [
+          96,
+          96,
+          84
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.7,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Dashboard": {
+        "center": [
+          0.0,
+          2.55,
+          -2.45
+        ],
+        "color": [
+          58,
+          56,
+          62
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.7,
+          0.9,
+          0.9
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L": {
+        "center": [
+          -3.075,
+          1.415,
+          -0.7
+        ],
+        "color": [
+          132,
+          132,
+          84
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.45,
+          3.13,
+          4.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Handle": {
+        "center": [
+          -3.85,
+          2.375,
+          1.05
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Mirror": {
+        "center": [
+          -3.975,
+          3.4,
+          -2.575
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R": {
+        "center": [
+          3.075,
+          1.415,
+          -0.7
+        ],
+        "color": [
+          132,
+          132,
+          84
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.45,
+          3.13,
+          4.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Handle": {
+        "center": [
+          3.85,
+          2.375,
+          1.05
+        ],
+        "color": [
+          204,
+          204,
+          192
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Mirror": {
+        "center": [
+          3.975,
+          3.4,
+          -2.575
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass_Back": {
+        "center": [
+          0.0,
+          4.2,
+          2.125
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          5.2,
+          1.7,
+          0.05
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Side": {
+        "center": [
+          0.0,
+          4.2,
+          0.325
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.34,
+          2.4,
+          3.05
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_SideFront": {
+        "center": [
+          0.0,
+          4.193,
+          -2.095
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.34,
+          2.386,
+          1.789
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Windshield": {
+        "center": [
+          0.0,
+          4.2,
+          -2.1
+        ],
+        "color": [
+          173,
+          187,
+          180
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.1,
+          2.429,
+          1.853
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Grille": {
+        "center": [
+          0.0,
+          2.1,
+          -9.03
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.0,
+          0.9,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats": {
+        "center": [
+          0.0,
+          2.14,
+          -9.075
+        ],
+        "color": [
+          204,
+          204,
+          192
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          3.8,
+          0.68,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels": {
+        "center": [
+          0.0,
+          2.25,
+          -9.03
+        ],
+        "color": [
+          204,
+          204,
+          192
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.07,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLights": {
+        "center": [
+          0.0,
+          2.25,
+          -9.08
+        ],
+        "color": [
+          166,
+          164,
+          152
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.85,
+          0.95,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Hood": {
+        "center": [
+          0.0,
+          3.185,
+          -6.025
+        ],
+        "color": [
+          132,
+          132,
+          84
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.0,
+          0.37,
+          5.85
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Indicators": {
+        "center": [
+          0.0,
+          1.55,
+          -9.04
+        ],
+        "color": [
+          166,
+          116,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          6.5,
+          0.2,
+          0.08
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Jerrycan": {
+        "center": [
+          2.6,
+          1.75,
+          3.1
+        ],
+        "color": [
+          192,
+          72,
+          60
+        ],
+        "material": "SmoothPlastic",
+        "role": "Metal",
+        "size": [
+          0.5,
+          1.0,
+          0.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "NumberPlates": {
+        "center": [
+          0.0,
+          0.125,
+          0.0
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.6,
+          0.45,
+          19.3
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Seats": {
+        "center": [
+          0.0,
+          1.85,
+          0.562
+        ],
+        "color": [
+          84,
+          70,
+          64
+        ],
+        "material": "Fabric",
+        "role": "Plain",
+        "size": [
+          4.0,
+          2.85,
+          1.925
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SideSkirts": {
+        "center": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          7.76,
+          0.3,
+          7.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SpareTyre": {
+        "center": [
+          -1.4,
+          1.6,
+          5.3
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          2.4,
+          0.7,
+          2.376
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel": {
+        "center": [
+          -1.2,
+          2.3,
+          -1.523
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.15,
+          1.081,
+          1.41
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel_Hub": {
+        "center": [
+          -1.2,
+          2.3,
+          -1.15
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.333,
+          0.379,
+          0.297
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TailLights": {
+        "center": [
+          0.0,
+          2.075,
+          8.865
+        ],
+        "color": [
+          152,
+          61,
+          65
+        ],
+        "material": "SmoothPlastic",
+        "role": "Light",
+        "size": [
+          7.64,
+          0.95,
+          0.33
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Tailgate": {
+        "center": [
+          0.0,
+          1.975,
+          8.825
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          6.9,
+          1.85,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tailgate_Handle": {
+        "center": [
+          0.0,
+          2.525,
+          9.025
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.0,
+          0.15,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TowCable": {
+        "center": [
+          0.0,
+          3.275,
+          9.6
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.087,
+          5.45,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TowHook": {
+        "center": [
+          0.0,
+          0.0,
+          9.6
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          0.666,
+          0.7,
+          0.18
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TowHook_Block": {
+        "center": [
+          0.0,
+          0.45,
+          9.6
+        ],
+        "color": [
+          228,
+          180,
+          48
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.5,
+          0.6,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          1.375,
+          -3.15
+        ],
+        "color": [
+          84,
+          72,
+          60
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.7,
+          3.25,
+          10.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody_RustDark": {
+        "center": [
+          0.0,
+          0.4,
+          5.55
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          4.7,
+          1.3,
+          6.9
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Winch_Drum": {
+        "center": [
+          0.0,
+          1.7,
+          2.9
+        ],
+        "color": [
+          96,
+          96,
+          84
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.4,
+          0.7,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
+    "textures": {}
+  },
+  "tow_wrecker": {
+    "assetId": "",
+    "meshes": {
+      "Body": {
+        "center": [
+          0.0,
+          3.25,
+          -0.45
+        ],
+        "color": [
+          242,
+          140,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          8.32,
+          7.3,
+          21.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Inner": {
+        "center": [
+          0.0,
+          8.272,
+          10.503
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.6,
+          2.886,
+          3.348
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Outer": {
+        "center": [
+          0.0,
+          5.618,
+          7.307
+        ],
+        "color": [
+          242,
+          140,
+          40
+        ],
+        "material": "Metal",
+        "role": "Paint",
+        "size": [
+          0.9,
+          4.246,
+          4.909
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Rams": {
+        "center": [
+          0.0,
+          4.778,
+          7.097
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.4,
+          3.326,
+          2.441
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Sheave": {
+        "center": [
+          0.0,
+          9.6,
+          12.1
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.4,
+          0.9,
+          0.9
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Boom_Turret": {
+        "center": [
+          0.0,
+          2.9,
+          5.0
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          2.6,
+          1.2,
+          2.574
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Front": {
+        "center": [
+          0.0,
+          -0.05,
+          -10.9
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          8.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumper_Rear": {
+        "center": [
+          0.0,
+          -0.05,
+          10.4
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          8.1,
+          0.86,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Chevrons_Black": {
+        "center": [
+          0.0,
+          1.5,
+          10.13
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          6.936,
+          0.938,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Chevrons_Yellow": {
+        "center": [
+          0.0,
+          1.5,
+          10.13
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          7.57,
+          0.938,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Dashboard": {
+        "center": [
+          0.0,
+          2.95,
+          -4.5
+        ],
+        "color": [
+          58,
+          56,
+          62
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.9,
+          0.9,
+          1.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L": {
+        "center": [
+          -3.225,
+          1.54,
+          -2.0
+        ],
+        "color": [
+          242,
+          140,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.55,
+          3.68,
+          3.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Handle": {
+        "center": [
+          -4.05,
+          2.775,
+          -0.75
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_L_Mirror": {
+        "center": [
+          -4.175,
+          3.8,
+          -3.375
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R": {
+        "center": [
+          3.225,
+          1.54,
+          -2.0
+        ],
+        "color": [
+          242,
+          140,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          1.55,
+          3.68,
+          3.52
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Handle": {
+        "center": [
+          4.05,
+          2.775,
+          -0.75
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.1,
+          0.15,
+          0.5
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Door_R_Mirror": {
+        "center": [
+          4.175,
+          3.8,
+          -3.375
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.55,
+          0.5,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame": {
+        "center": [
+          0.0,
+          0.05,
+          5.45
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.0,
+          0.9,
+          10.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame_RearBar": {
+        "center": [
+          0.0,
+          0.0,
+          10.3
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          7.2,
+          0.8,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Glass_Back": {
+        "center": [
+          0.0,
+          4.9,
+          0.425
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          5.6,
+          2.3,
+          0.05
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Side": {
+        "center": [
+          0.0,
+          4.9,
+          -1.625
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.74,
+          3.0,
+          3.55
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_SideFront": {
+        "center": [
+          0.0,
+          4.892,
+          -4.196
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.74,
+          2.984,
+          1.592
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Glass_Windshield": {
+        "center": [
+          0.0,
+          4.9,
+          -4.2
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          6.5,
+          3.023,
+          1.672
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      },
+      "Grille": {
+        "center": [
+          0.0,
+          2.5,
+          -11.03
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.2,
+          0.9,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grille_Slats": {
+        "center": [
+          0.0,
+          2.54,
+          -11.075
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.0,
+          0.68,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLight_Bezels": {
+        "center": [
+          0.0,
+          2.65,
+          -11.03
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          7.47,
+          1.2,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HeadLights": {
+        "center": [
+          0.0,
+          2.65,
+          -11.08
+        ],
+        "color": [
+          255,
+          246,
+          214
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          7.25,
+          0.95,
+          0.12
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Hood": {
+        "center": [
+          0.0,
+          3.585,
+          -8.075
+        ],
+        "color": [
+          242,
+          140,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Paint",
+        "size": [
+          7.4,
+          0.37,
+          5.75
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Indicators": {
+        "center": [
+          0.0,
+          1.95,
+          -11.04
+        ],
+        "color": [
+          255,
+          150,
+          30
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          6.9,
+          0.2,
+          0.08
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "LightBar_Base": {
+        "center": [
+          0.0,
+          6.825,
+          -1.5
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.6,
+          0.15,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "LightBar_Lamps": {
+        "center": [
+          -0.04,
+          7.075,
+          -1.5
+        ],
+        "color": [
+          255,
+          150,
+          30
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          4.32,
+          0.35,
+          0.56
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Locker_Doors": {
+        "center": [
+          0.0,
+          1.6,
+          2.1
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          8.1,
+          3.0,
+          2.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "MudFlaps": {
+        "center": [
+          0.0,
+          0.7,
+          8.15
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          9.0,
+          2.8,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Mudguards": {
+        "center": [
+          0.0,
+          2.2,
+          6.0
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "DiamondPlate",
+        "role": "Plain",
+        "size": [
+          9.0,
+          0.2,
+          4.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "NumberPlates": {
+        "center": [
+          0.0,
+          -0.025,
+          -0.25
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.6,
+          0.45,
+          22.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Seats": {
+        "center": [
+          0.0,
+          2.1,
+          -1.438
+        ],
+        "color": [
+          84,
+          70,
+          64
+        ],
+        "material": "Fabric",
+        "role": "Plain",
+        "size": [
+          4.1,
+          2.85,
+          1.925
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SideSkirts": {
+        "center": [
+          0.0,
+          -0.25,
+          -1.7
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          8.16,
+          0.3,
+          4.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel": {
+        "center": [
+          -1.25,
+          2.55,
+          -3.523
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.15,
+          1.081,
+          1.41
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SteeringWheel_Hub": {
+        "center": [
+          -1.25,
+          2.55,
+          -3.15
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.333,
+          0.379,
+          0.297
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Stripes": {
+        "center": [
+          0.0,
+          2.6,
+          -5.15
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          8.1,
+          0.3,
+          11.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TailLights": {
+        "center": [
+          0.0,
+          0.0,
+          10.53
+        ],
+        "color": [
+          226,
+          40,
+          40
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          7.0,
+          0.5,
+          0.06
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "TowCable": {
+        "center": [
+          0.0,
+          5.35,
+          12.1
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.087,
+          8.5,
+          0.1
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TowHook": {
+        "center": [
+          0.0,
+          0.55,
+          12.1
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.666,
+          0.7,
+          0.18
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TowHook_Block": {
+        "center": [
+          0.0,
+          1.0,
+          12.1
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.5,
+          0.6,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underbody": {
+        "center": [
+          0.0,
+          1.5,
+          -5.0
+        ],
+        "color": [
+          52,
+          54,
+          60
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.9,
+          3.8,
+          10.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underlift": {
+        "center": [
+          0.0,
+          0.05,
+          11.3
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.8,
+          0.5,
+          3.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Underlift_Bar": {
+        "center": [
+          0.0,
+          0.025,
+          13.65
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          4.8,
+          0.45,
+          1.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Wrecker_Deck": {
+        "center": [
+          0.0,
+          2.15,
+          5.3
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          4.9,
+          0.3,
+          9.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
     "textures": {}
   }
 }

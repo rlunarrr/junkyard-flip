@@ -1,7 +1,7 @@
 {
   "asset": "car_hatch",
   "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-  "triangles": 9880,
+  "triangles": 9640,
   "textures": {
     "ColorMap": "assets/textures/car_hatch_ColorMap.png",
     "NormalMap": "assets/textures/car_hatch_NormalMap.png",
@@ -288,12 +288,12 @@
         -7.23
       ],
       "size": [
-        6.482,
+        6.47,
         1.2,
         0.1
       ],
       "surfaceAppearance": true,
-      "triangles": 280
+      "triangles": 216
     },
     "HeadLights": {
       "role": "Light",
@@ -315,7 +315,7 @@
         0.12
       ],
       "surfaceAppearance": false,
-      "triangles": 248
+      "triangles": 184
     },
     "Indicators": {
       "role": "Light",
@@ -601,7 +601,7 @@
         1.41
       ],
       "surfaceAppearance": true,
-      "triangles": 124
+      "triangles": 116
     },
     "SteeringWheel_Hub": {
       "role": "Plain",
@@ -618,12 +618,12 @@
         -0.65
       ],
       "size": [
-        0.35,
-        0.345,
-        0.263
+        0.333,
+        0.379,
+        0.297
       ],
       "surfaceAppearance": true,
-      "triangles": 140
+      "triangles": 36
     }
   },
   "extra": {

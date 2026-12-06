@@ -1,7 +1,13 @@
 {
   "asset": "hatch_radiator_race",
   "pivot": "bottom centre (mounting point), core faces -Z",
-  "triangles": 440,
+  "triangles": 760,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_radiator_race_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_radiator_race_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_radiator_race_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_radiator_race_MetalnessMap.png"
+  },
   "meshes": {
     "Tanks": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         1.85,
         0.4
       ],
-      "triangles": 232
+      "surfaceAppearance": true,
+      "triangles": 360
     },
     "Core": {
       "role": "Plain",
@@ -43,7 +50,8 @@
         1.29,
         0.3
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "SideBrackets": {
       "role": "Trim",
@@ -64,7 +72,8 @@
         1.85,
         0.42
       ],
-      "triangles": 88
+      "surfaceAppearance": false,
+      "triangles": 216
     },
     "Cap": {
       "role": "Brand",
@@ -85,6 +94,7 @@
         1.909,
         1.393
       ],
+      "surfaceAppearance": true,
       "triangles": 76
     }
   },

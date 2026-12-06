@@ -1,7 +1,13 @@
 {
   "asset": "pickup_engine_v8",
   "pivot": "bottom centre (mounting point), front of the part faces -Z",
-  "triangles": 1096,
+  "triangles": 1464,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_engine_v8_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_engine_v8_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_engine_v8_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_engine_v8_MetalnessMap.png"
+  },
   "meshes": {
     "OilPan": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         0.4,
         2.6
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "Block": {
       "role": "Metal",
@@ -35,15 +42,16 @@
       "transparency": 0.0,
       "center": [
         0.0,
-        1.091,
+        1.106,
         0.0
       ],
       "size": [
-        2.789,
-        1.382,
+        2.848,
+        1.411,
         3.2
       ],
-      "triangles": 196
+      "surfaceAppearance": true,
+      "triangles": 324
     },
     "ValveCovers": {
       "role": "Brand",
@@ -55,16 +63,17 @@
       "material": "SmoothPlastic",
       "transparency": 0.0,
       "center": [
-        0.0,
+        -0.0,
         1.633,
         0.0
       ],
       "size": [
-        3.014,
-        0.662,
+        3.042,
+        0.69,
         2.9
       ],
-      "triangles": 88
+      "surfaceAppearance": true,
+      "triangles": 216
     },
     "TrimBands": {
       "role": "Trim",
@@ -85,6 +94,7 @@
         0.646,
         3.1
       ],
+      "surfaceAppearance": false,
       "triangles": 24
     },
     "ExhaustHeaders": {
@@ -106,6 +116,7 @@
         1.21,
         2.63
       ],
+      "surfaceAppearance": true,
       "triangles": 216
     },
     "PlugBoots": {
@@ -125,9 +136,10 @@
       "size": [
         3.275,
         0.32,
-        2.556
+        2.58
       ],
-      "triangles": 160
+      "surfaceAppearance": true,
+      "triangles": 96
     },
     "IntakeManifold": {
       "role": "Metal",
@@ -148,7 +160,8 @@
         0.815,
         3.15
       ],
-      "triangles": 72
+      "surfaceAppearance": true,
+      "triangles": 136
     },
     "AirCleaner": {
       "role": "Metal",
@@ -167,9 +180,10 @@
       "size": [
         1.7,
         0.35,
-        1.7
+        1.657
       ],
-      "triangles": 124
+      "surfaceAppearance": true,
+      "triangles": 164
     },
     "AirCleaner_Nut": {
       "role": "Brand",
@@ -190,6 +204,7 @@
         0.2,
         0.217
       ],
+      "surfaceAppearance": true,
       "triangles": 20
     },
     "CrankPulley": {
@@ -207,11 +222,12 @@
         -1.68
       ],
       "size": [
-        0.808,
+        0.85,
         0.85,
         0.15
       ],
-      "triangles": 76
+      "surfaceAppearance": true,
+      "triangles": 44
     },
     "Alternator": {
       "role": "Metal",
@@ -232,7 +248,8 @@
         0.7,
         0.55
       ],
-      "triangles": 76
+      "surfaceAppearance": true,
+      "triangles": 116
     }
   },
   "extra": {

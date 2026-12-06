@@ -1,7 +1,7 @@
 {
   "asset": "hatch_wheels_alloy",
   "pivot": "hub centre, axle along X, outer face +X",
-  "triangles": 1472,
+  "triangles": 1424,
   "textures": {
     "ColorMap": "assets/textures/hatch_wheels_alloy_ColorMap.png",
     "NormalMap": "assets/textures/hatch_wheels_alloy_NormalMap.png",
@@ -139,7 +139,7 @@
         0.449
       ],
       "surfaceAppearance": true,
-      "triangles": 92
+      "triangles": 44
     },
     "BrakeDisc": {
       "role": "Plain",

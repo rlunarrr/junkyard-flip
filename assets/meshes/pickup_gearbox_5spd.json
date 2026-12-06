@@ -1,7 +1,13 @@
 {
   "asset": "pickup_gearbox_5spd",
   "pivot": "bottom centre (mounting point), front of the part faces -Z",
-  "triangles": 564,
+  "triangles": 916,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_gearbox_5spd_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_gearbox_5spd_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_gearbox_5spd_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_gearbox_5spd_MetalnessMap.png"
+  },
   "meshes": {
     "Case": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         1.667,
         2.142
       ],
-      "triangles": 308
+      "surfaceAppearance": true,
+      "triangles": 492
     },
     "TrimRing": {
       "role": "Trim",
@@ -43,6 +50,7 @@
         1.725,
         0.08
       ],
+      "surfaceAppearance": false,
       "triangles": 52
     },
     "Case_Ribs": {
@@ -64,6 +72,7 @@
         1.035,
         0.547
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "TailShaft": {
@@ -85,6 +94,7 @@
         0.403,
         0.5
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "BrandPlate": {
@@ -106,6 +116,7 @@
         0.403,
         0.92
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "ShifterBoot": {
@@ -119,15 +130,16 @@
       "transparency": 0.0,
       "center": [
         0.0,
-        1.534,
-        0.659
+        1.537,
+        0.655
       ],
       "size": [
         0.4,
-        1.083,
-        0.433
+        1.09,
+        0.44
       ],
-      "triangles": 108
+      "surfaceAppearance": true,
+      "triangles": 276
     },
     "ShiftLever": {
       "role": "Metal",
@@ -148,6 +160,7 @@
         0.864,
         0.219
       ],
+      "surfaceAppearance": true,
       "triangles": 20
     }
   },

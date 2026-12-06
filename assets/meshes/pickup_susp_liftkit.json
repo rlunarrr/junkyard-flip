@@ -1,7 +1,13 @@
 {
   "asset": "pickup_susp_liftkit",
   "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-  "triangles": 668,
+  "triangles": 844,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_susp_liftkit_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_susp_liftkit_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_susp_liftkit_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_susp_liftkit_MetalnessMap.png"
+  },
   "meshes": {
     "Damper_Body": {
       "role": "Metal",
@@ -22,6 +28,7 @@
         1.43,
         0.361
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "Damper_Rod": {
@@ -43,6 +50,7 @@
         1.3,
         0.15
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "SpringSeat": {
@@ -64,7 +72,8 @@
         0.1,
         0.926
       ],
-      "triangles": 52
+      "surfaceAppearance": false,
+      "triangles": 108
     },
     "Mounts": {
       "role": "Metal",
@@ -85,7 +94,8 @@
         2.84,
         0.926
       ],
-      "triangles": 136
+      "surfaceAppearance": true,
+      "triangles": 192
     },
     "Spring": {
       "role": "Brand",
@@ -106,6 +116,7 @@
         1.612,
         1.0
       ],
+      "surfaceAppearance": true,
       "triangles": 324
     },
     "LiftBlock": {
@@ -127,7 +138,8 @@
         0.45,
         0.8
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "Reservoir": {
       "role": "Metal",
@@ -148,6 +160,7 @@
         0.8,
         0.3
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "ReservoirHose": {
@@ -169,6 +182,7 @@
         0.323,
         0.223
       ],
+      "surfaceAppearance": true,
       "triangles": 20
     }
   },

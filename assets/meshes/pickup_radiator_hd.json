@@ -1,7 +1,13 @@
 {
   "asset": "pickup_radiator_hd",
   "pivot": "bottom centre (mounting point), core faces -Z",
-  "triangles": 664,
+  "triangles": 984,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_radiator_hd_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_radiator_hd_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_radiator_hd_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_radiator_hd_MetalnessMap.png"
+  },
   "meshes": {
     "Tanks": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         2.2,
         0.6
       ],
-      "triangles": 256
+      "surfaceAppearance": true,
+      "triangles": 384
     },
     "Core": {
       "role": "Plain",
@@ -43,7 +50,8 @@
         1.64,
         0.5
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "SideBrackets": {
       "role": "Trim",
@@ -64,7 +72,8 @@
         2.2,
         0.62
       ],
-      "triangles": 88
+      "surfaceAppearance": false,
+      "triangles": 216
     },
     "Cap": {
       "role": "Brand",
@@ -85,6 +94,7 @@
         0.12,
         0.333
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "Hoses": {
@@ -106,6 +116,7 @@
         2.129,
         1.162
       ],
+      "surfaceAppearance": true,
       "triangles": 40
     },
     "FanShroud": {
@@ -127,6 +138,7 @@
         1.804,
         0.3
       ],
+      "surfaceAppearance": true,
       "triangles": 128
     },
     "FanBlades": {
@@ -148,6 +160,7 @@
         1.49,
         0.163
       ],
+      "surfaceAppearance": true,
       "triangles": 60
     },
     "BrandPlate": {
@@ -169,6 +182,7 @@
         0.18,
         0.05
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     }
   },

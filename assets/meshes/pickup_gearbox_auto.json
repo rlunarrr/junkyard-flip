@@ -1,7 +1,13 @@
 {
   "asset": "pickup_gearbox_auto",
   "pivot": "bottom centre (mounting point), front of the part faces -Z",
-  "triangles": 564,
+  "triangles": 876,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_gearbox_auto_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_gearbox_auto_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_gearbox_auto_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_gearbox_auto_MetalnessMap.png"
+  },
   "meshes": {
     "Case": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         1.74,
         2.34
       ],
-      "triangles": 308
+      "surfaceAppearance": true,
+      "triangles": 492
     },
     "TrimRing": {
       "role": "Trim",
@@ -43,6 +50,7 @@
         1.8,
         0.08
       ],
+      "surfaceAppearance": false,
       "triangles": 52
     },
     "Case_Ribs": {
@@ -64,6 +72,7 @@
         1.08,
         0.62
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "TailShaft": {
@@ -85,6 +94,7 @@
         0.42,
         0.5
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "BrandPlate": {
@@ -106,6 +116,7 @@
         0.42,
         0.96
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "FluidPan": {
@@ -127,7 +138,8 @@
         0.18,
         0.66
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "CoolerLines": {
       "role": "Plain",
@@ -148,6 +160,7 @@
         0.695,
         1.91
       ],
+      "surfaceAppearance": true,
       "triangles": 40
     },
     "Solenoid": {
@@ -169,7 +182,8 @@
         0.3,
         0.5
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     }
   },
   "extra": {

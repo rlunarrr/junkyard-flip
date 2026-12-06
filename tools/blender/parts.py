@@ -39,14 +39,14 @@ def inline_engine(A, p):
         A.beam("ExhaustHeaders", IDENTITY, V(w * 0.27, h * 0.62, z), V(w * 0.45, h * 0.42, z * 0.6), 0.26, "CopperPipe", "Metal", "Metal", True)
     A.cylinder("Intake", d * 0.85, 0.55, CF(-w * 0.47, h * 0.56, 0) @ AXIS_Z, "Aluminium", "Metal", "Metal", segs=8)
     A.cylinder("ExhaustHeaders", 0.9, 0.36, CF(w * 0.45, h * 0.38, d * 0.1) @ AXIS_Y, "CopperPipe", "Metal", "Metal", segs=8)
-    A.cylinder("CrankPulley", 0.15, 0.75, CF(0, h * 0.32, -d / 2 - 0.08) @ AXIS_Z, "SteelDark", "Metal", segs=10)
+    A.cylinder("CrankPulley", 0.15, 0.75, CF(0, h * 0.32, -d / 2 - 0.08) @ AXIS_Z, "SteelDark", "Metal", segs=12, bevel=0)
     A.cylinder("Alternator", 0.55, 0.65, CF(w * 0.3, h * 0.6, -d / 2 + 0.25) @ AXIS_Z, "Aluminium", "Metal", "Metal", segs=10)
     A.box("DriveBelt", (0.12, h * 0.36, 0.08), CF(w * 0.15, h * 0.46, -d / 2 - 0.12) @ Angles(0, 0, math.radians(-35)), "Black")
     A.cylinder("AirFilter", 0.3, 1.0, CF(-w * 0.12, h * 1.0 + 0.1, -d * 0.25) @ AXIS_Y, "Black", segs=12)
     A.cylinder("AirFilter_Lid", 0.08, 1.05, CF(-w * 0.12, h * 1.0 + 0.27, -d * 0.25) @ AXIS_Y, brand, None, "Brand", segs=12)
     if p.get("Turbo"):
         snail = CF(w * 0.58, h * 0.55, d * 0.12)
-        A.cylinder("Turbo", 0.45, 0.95, snail, "Aluminium", "Metal", "Metal", segs=12)
+        A.cylinder("Turbo", 0.45, 0.95, snail, "Aluminium", "Metal", "Metal", segs=10)
         A.cylinder("Turbo_Hot", 0.4, 0.75, snail @ CF(-0.35, 0, 0), "CopperPipe", "Metal", "Metal", segs=10)
         A.cylinder("Turbo", 0.45, 0.5, snail @ CF(0, 0.2, -0.45) @ AXIS_Z, "Aluminium", "Metal", "Metal", segs=8)
         A.beam("Turbo_Pipe", IDENTITY, pos(snail) + V(0, 0.4, 0), V(-w * 0.12, h * 1.05, -d * 0.25), 0.3, brand, None, "Brand", True)
@@ -60,18 +60,18 @@ def v_engine(A, p):
     per = cyl // 2
     for s in (-1, 1):
         bank = CF(s * w * 0.24, h * 0.62, 0) @ Angles(0, 0, -s * math.radians(35))
-        A.box("Block", (w * 0.3, h * 0.36, d), bank, "Steel", "Metal", "Metal")
+        A.box("Block", (w * 0.3, h * 0.36, d), bank, "Steel", "Metal", "Metal", bevel=0.04)
         A.roundBox("ValveCovers", (d - 0.3, 0.26, w * 0.28), bank @ CF(0, h * 0.18 + 0.12, 0) @ AXIS_Z, brand, None, "Brand", 0.1)
         A.box("TrimBands", (w * 0.31, 0.05, d - 0.1), bank @ CF(0, h * 0.18, 0), "Steel", None, "Trim", bevel=0)
         for i in range(1, per + 1):
             z = -d / 2 + (i - 0.5) * d / per
             A.beam("ExhaustHeaders", IDENTITY, V(s * w * 0.38, h * 0.55, z), V(s * w * 0.52, h * 0.3, z * 0.7), 0.26, "CopperPipe", "Metal", "Metal", True)
-            A.cylinder("PlugBoots", 0.3, 0.18, bank @ CF(w * 0.15 * s, h * 0.2, z), "Black", segs=6)
+            A.box("PlugBoots", (0.3, 0.18, 0.18), bank @ CF(w * 0.15 * s, h * 0.2, z), "Black", bevel=0)
         A.cylinder("ExhaustHeaders", 0.9, 0.38, CF(s * w * 0.52, h * 0.22, d * 0.15) @ AXIS_Y, "CopperPipe", "Metal", "Metal", segs=8)
     A.span("IntakeManifold", IDENTITY, -w * 0.17, w * 0.17, h * 0.6, h * 0.82, -(d / 2 - 0.3), d / 2 - 0.3, "Aluminium", "Metal", "Metal")
-    A.cylinder("AirCleaner", 0.35, 1.7 if cyl >= 8 else 1.4, CF(0, h * 0.82 + 0.2, 0) @ AXIS_Y, "Chrome", "Metal", "Metal", segs=16)
+    A.cylinder("AirCleaner", 0.35, 1.7 if cyl >= 8 else 1.4, CF(0, h * 0.82 + 0.2, 0) @ AXIS_Y, "Chrome", "Metal", "Metal", segs=14)
     A.cylinder("AirCleaner_Nut", 0.2, 0.25, CF(0, h * 0.82 + 0.45, 0) @ AXIS_Y, brand, None, "Brand", segs=6)
-    A.cylinder("CrankPulley", 0.15, 0.85, CF(0, h * 0.3, -d / 2 - 0.08) @ AXIS_Z, "SteelDark", "Metal", segs=10)
+    A.cylinder("CrankPulley", 0.15, 0.85, CF(0, h * 0.3, -d / 2 - 0.08) @ AXIS_Z, "SteelDark", "Metal", segs=12, bevel=0)
     A.cylinder("IntakeManifold", 0.3, 0.55, CF(0, h * 0.55, -d / 2 - 0.1) @ AXIS_Z, "Aluminium", "Metal", "Metal", segs=8)
     A.cylinder("Alternator", 0.55, 0.7, CF(w * 0.32, h * 0.72, -d / 2 + 0.25) @ AXIS_Z, "Aluminium", "Metal", "Metal", segs=10)
 
@@ -371,6 +371,8 @@ CATALOGUE = {
 def build_part(item_id):
     socket, vehicle, fn, params = CATALOGUE[item_id]
     A = Asset(item_id, PIVOTS[socket])
+    if socket == "Engine":
+        A.segments = 2  # engines are busy; 2-segment rounds keep them under 1,500 triangles
     layout = LAYOUTS[vehicle]
     if fn in (wheel, exhaust):
         fn(A, params, layout)

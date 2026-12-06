@@ -1,7 +1,7 @@
 {
   "asset": "hatch_engine_i3",
   "pivot": "bottom centre (mounting point), front of the part faces -Z",
-  "triangles": 1364,
+  "triangles": 1060,
   "textures": {
     "ColorMap": "assets/textures/hatch_engine_i3_ColorMap.png",
     "NormalMap": "assets/textures/hatch_engine_i3_NormalMap.png",
@@ -51,7 +51,7 @@
         2.3
       ],
       "surfaceAppearance": true,
-      "triangles": 188
+      "triangles": 108
     },
     "Head": {
       "role": "Metal",
@@ -161,7 +161,7 @@
         1.955
       ],
       "surfaceAppearance": true,
-      "triangles": 176
+      "triangles": 112
     },
     "ExhaustHeaders": {
       "role": "Metal",
@@ -178,12 +178,12 @@
         0.0
       ],
       "size": [
-        0.773,
+        0.771,
         0.993,
-        1.755
+        1.761
       ],
       "surfaceAppearance": true,
-      "triangles": 176
+      "triangles": 88
     },
     "CrankPulley": {
       "role": "Plain",
@@ -200,12 +200,12 @@
         -1.23
       ],
       "size": [
-        0.713,
+        0.75,
         0.75,
         0.15
       ],
       "surfaceAppearance": true,
-      "triangles": 116
+      "triangles": 44
     },
     "Alternator": {
       "role": "Metal",

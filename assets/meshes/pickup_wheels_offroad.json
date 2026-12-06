@@ -1,7 +1,13 @@
 {
   "asset": "pickup_wheels_offroad",
   "pivot": "hub centre, axle along X, outer face +X",
-  "triangles": 788,
+  "triangles": 1284,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_wheels_offroad_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_wheels_offroad_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_wheels_offroad_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_wheels_offroad_MetalnessMap.png"
+  },
   "meshes": {
     "Tyre": {
       "role": "Rubber",
@@ -18,11 +24,12 @@
         0.0
       ],
       "size": [
-        1.6,
+        1.66,
         3.3,
         3.3
       ],
-      "triangles": 192
+      "surfaceAppearance": true,
+      "triangles": 640
     },
     "Tyre_Tread": {
       "role": "Rubber",
@@ -43,6 +50,7 @@
         3.58,
         3.58
       ],
+      "surfaceAppearance": true,
       "triangles": 144
     },
     "SidewallStripe": {
@@ -64,6 +72,7 @@
         2.88,
         2.88
       ],
+      "surfaceAppearance": false,
       "triangles": 96
     },
     "Rim": {
@@ -85,6 +94,7 @@
         2.23,
         2.23
       ],
+      "surfaceAppearance": true,
       "triangles": 64
     },
     "Rim_Holes": {
@@ -106,6 +116,7 @@
         1.588,
         1.651
       ],
+      "surfaceAppearance": true,
       "triangles": 100
     },
     "Hub": {
@@ -127,7 +138,8 @@
         0.76,
         0.76
       ],
-      "triangles": 92
+      "surfaceAppearance": true,
+      "triangles": 140
     },
     "LugNuts": {
       "role": "Metal",
@@ -148,6 +160,7 @@
         0.586,
         0.609
       ],
+      "surfaceAppearance": true,
       "triangles": 100
     }
   },
