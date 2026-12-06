@@ -1,19 +1,27 @@
 --!strict
 --[[
   DataService
-  Purpose:  Loads and saves player profiles with ProfileStore (session locking, auto-save).
-            Owns the data template and migrations. Other services read data through
-            DataService.Get(player) and call DataService.MarkChanged(player) after editing it.
-  Doc:      Development guideline, section 3 (Saving, Player data shape)
-  Uses:     ProfileStore (Wally: ServerStorage/ServerPackages), Config/Game, Config/Economy, BuildRules
+  Purpose:  Loads and saves player profiles with ProfileStore (session locking, auto-save, saves on
+            leave and on server shutdown). Runs every profile through DataSchema on load
+            (migrations, template fill, repair), handles load failures safely, keeps lifetime
+            Stats, and processes developer product receipts exactly once. Other services read
+            data through DataService.Get(player) and call DataService.MarkChanged(player) after
+            editing it.
+  Doc:      Development guideline, section 3 (Saving, Player data shape), 12.2 (receipts)
+  Uses:     ProfileStore (Wally: ServerStorage/ServerPackages), Lib/DataSchema, Config/Game, BuildRules
   Used by:  Every other service; ClientStateService listens to OnChanged; ReferralService uses
-            SendMessage/OnMessage for offline inviter rewards (section 6.3 step 6)
-  Notes:    While Config/Game.SAVING_ENABLED is false it uses ProfileStore's Mock store
-            (in memory, nothing saved), which is what prototype stage A asks for.
+            SendMessage/OnMessage for offline inviter rewards (section 6.3 step 6); ShopService
+            uses WaitForProfile/ProcessPurchase/IsDataSafe; AnalyticsService listens to OnDataEvent
+  Studio:   DataStore named Config/Game.PROFILE_STORE_NAME. Needs "Enable Studio Access to API
+            Services" in Studio, and a published place (section 3 rule 5).
+  Notes:    Player attribute DataStatus = "Loading" | "Ready" | "Failed" (DataStatusController
+            shows the loading / failed screen). Config/Game.SAVING_ENABLED = false, or
+            USE_MOCK_STORE_IN_STUDIO in Studio, swaps to ProfileStore's in-memory Mock store.
 ]]
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local packages = ServerStorage:FindFirstChild("ServerPackages")
@@ -25,88 +33,144 @@ if not profileStoreModule then
 end
 local ProfileStore = require(profileStoreModule :: ModuleScript) :: any
 local GameConfig = require(ReplicatedStorage.Shared.Config.Game)
-local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 local Types = require(ReplicatedStorage.Shared.Types)
 local BuildRules = require(ReplicatedStorage.Shared.BuildRules)
+local DataSchema = require(script.Parent.Parent.Lib.DataSchema)
 
-local CURRENT_DATA_VERSION = 1
-
--- Section 3 "Player data shape (version 1)". Never store Instances here.
-local TEMPLATE: Types.PlayerData = {
-	DataVersion = CURRENT_DATA_VERSION,
-	Cash = Economy.STARTING_CASH,
-	LifetimeEarned = 0,
-	GarageLevel = 1,
-	TowTruckTier = 1,
-	ZonesUnlocked = { "Scrapyard" },
-	Plot = { ActiveLayout = 1, Layouts = {} },
-	BuildInventory = {},
-	Inventory = {},
-	Projects = {},
-	KeptVehicles = {},
-	Repairs = {},
-	Collection = {},
-	Passes = {},
-	PurchaseIds = {},
-	StarterPackBought = false,
-	Tickets = { GoldenPile = 0, BarnFindKey = 0 },
-	ReferralRewardsThisWeek = 0,
-	ReferralWeekStart = 0,
-	Referral = { ReferredBy = 0, PlaySeconds = 0, Done = false },
-	Vouchers = {},
-	RebirthCount = 0,
-	Settings = { Music = 0.6, Sfx = 0.8 },
-	Onboarding = { GuaranteedSearchesLeft = Economy.GUARANTEED_FIRST_SEARCHES },
-}
-
--- [fromVersion] = function(data) that upgrades data to fromVersion + 1
-local MIGRATIONS: { [number]: (any) -> () } = {}
+local STATUS_ATTRIBUTE = "DataStatus"
+local PURCHASE_SAVE_RETRY_SECONDS = 10
 
 local DataService = {}
 
+-- Event names passed to OnDataEvent callbacks (AnalyticsService logs them):
+--   "LoadFailed"   fields { Reason: string }
+--   "Repaired"     fields { Count: number, Fields: string }
+--   "Purchase"     fields { ProductKey: string, Robux: number, First: boolean }
+export type DataEvent = "LoadFailed" | "Repaired" | "Purchase"
+
 local store: any
+local usingMock = false
 local profiles: { [Player]: any } = {}
+local failed: { [Player]: boolean } = {}
+local sessionStart: { [Player]: number } = {}
 local messageHandlers: { [string]: (Player, any) -> boolean } = {}
 local loadedCallbacks: { (Player, Types.PlayerData) -> () } = {}
 local changedCallbacks: { (Player) -> () } = {}
+local eventCallbacks: { (Player, string, { [string]: any }) -> () } = {}
 local pendingChange: { [Player]: boolean } = {}
 
-local function migrate(data: any)
-	while (data.DataVersion or 1) < CURRENT_DATA_VERSION do
-		local from = data.DataVersion or 1
-		local step = MIGRATIONS[from]
-		assert(step, `Missing migration from DataVersion {from}`)
-		step(data)
-		data.DataVersion = from + 1
+local function fireEvent(player: Player, name: DataEvent, fields: { [string]: any })
+	for _, callback in eventCallbacks do
+		task.spawn(callback, player, name, fields)
+	end
+end
+
+local function setStatus(player: Player, status: string)
+	if player.Parent == Players then
+		player:SetAttribute(STATUS_ATTRIBUTE, status)
+	end
+end
+
+local function fail(player: Player, reason: string, kickMessage: string)
+	warn(`[DataService] {player.Name} ({player.UserId}): {reason}`)
+	failed[player] = true
+	setStatus(player, "Failed")
+	fireEvent(player, "LoadFailed", { Reason = reason })
+	-- A moment for the client to show the failed screen and for analytics to flush
+	task.delay(GameConfig.DATA_FAIL_KICK_DELAY, function()
+		if player.Parent == Players then
+			player:Kick(kickMessage)
+		end
+	end)
+end
+
+-- Adds this session's play time to the lifetime counter (called on leave and before saves).
+local function flushPlayTime(player: Player, data: Types.PlayerData)
+	local started = sessionStart[player]
+	if started then
+		local now = os.clock()
+		data.Stats.PlaySeconds += math.floor(now - started)
+		sessionStart[player] = now - (now - started) % 1
 	end
 end
 
 local function onPlayerAdded(player: Player)
+	setStatus(player, "Loading")
+	local started = os.clock()
 	local profile = store:StartSessionAsync(`Player_{player.UserId}`, {
+		-- Stop trying when the player leaves, or after the timeout (DataStores down, or another
+		-- server refuses to release the session lock).
 		Cancel = function()
-			return player.Parent ~= Players
+			return player.Parent ~= Players or os.clock() - started > GameConfig.DATA_LOAD_TIMEOUT
 		end,
 	})
 
 	if profile == nil then
-		-- Another server holds the session lock, or Roblox servers are down.
-		player:Kick("Could not load your garage. Please rejoin in a minute.")
+		if player.Parent == Players then
+			fail(
+				player,
+				"profile did not load in time",
+				"We couldn't load your garage (Roblox saving may be busy). Your progress is safe. Please rejoin in a minute."
+			)
+		end
 		return
 	end
 
-	profile:AddUserId(player.UserId) -- GDPR
-	profile:Reconcile() -- fills fields added to TEMPLATE since this profile was made
-	migrate(profile.Data)
+	-- Never play on data this server can't understand: a newer DataVersion means an updated
+	-- server saved it, and writing it back from this old server could lose fields.
+	local ok, reason = DataSchema.Migrate(profile.Data)
+	if not ok then
+		profile:EndSession()
+		fail(
+			player,
+			`migration refused: {reason}`,
+			"Junkyard Flip was just updated. Please rejoin to get the new version."
+		)
+		return
+	end
+
+	profile:AddUserId(player.UserId) -- GDPR erasure requests find the key by user id
+	DataSchema.Reconcile(profile.Data, DataSchema.Template()) -- fields added since this profile was made
+	local data = profile.Data :: Types.PlayerData
+	local fixes = DataSchema.Repair(data)
+	if #fixes > 0 then
+		warn(`[DataService] Repaired {player.Name}'s data: {table.concat(fixes, ", ")}`)
+		-- Analytics gets only the top-level field names (few distinct values; no part uids)
+		local kinds: { string } = {}
+		for _, fix in fixes do
+			local kind = string.match(fix, "^[^%.]+") or fix
+			if not table.find(kinds, kind) then
+				table.insert(kinds, kind)
+			end
+		end
+		table.sort(kinds)
+		fireEvent(player, "Repaired", { Count = #fixes, Fields = table.concat(kinds, ",") })
+	end
+
 	-- A garage with no layout yet gets the starter layout (one lift) before any service sees it,
 	-- so the first project and the 60-second first sale work without opening build mode.
-	if not BuildRules.GetLayout(profile.Data.Plot) then
-		profile.Data.Plot.ActiveLayout = 1
-		profile.Data.Plot.Layouts = { BuildRules.StarterLayout(os.time()) }
+	if not BuildRules.GetLayout(data.Plot) then
+		data.Plot.ActiveLayout = 1
+		data.Plot.Layouts = { BuildRules.StarterLayout(os.time()) }
 	end
+
+	local now = os.time()
+	if data.Stats.FirstJoinAt == 0 then
+		data.Stats.FirstJoinAt = now
+	end
+	data.Stats.LastJoinAt = now
+	data.Stats.Sessions += 1
 
 	profile.OnSessionEnd:Connect(function()
 		profiles[player] = nil
-		player:Kick("Your garage was opened on another server. Please rejoin.")
+		if player.Parent == Players then
+			player:Kick("Your garage was opened on another server. Please rejoin.")
+		end
+	end)
+	profile.OnSave:Connect(function()
+		if profiles[player] == profile then
+			flushPlayTime(player, profile.Data)
+		end
 	end)
 
 	if player.Parent ~= Players then
@@ -115,6 +179,7 @@ local function onPlayerAdded(player: Player)
 	end
 
 	profiles[player] = profile
+	sessionStart[player] = os.clock()
 	-- Messages other servers queued for this player while they were offline (ProfileStore
 	-- MessageAsync). A handler returns true once it has applied the message.
 	profile:MessageHandler(function(message: any, processed: () -> ())
@@ -124,16 +189,27 @@ local function onPlayerAdded(player: Player)
 			DataService.MarkChanged(player)
 		end
 	end)
+	setStatus(player, "Ready")
+	print(
+		`[DataService] Loaded {player.Name} (session {data.Stats.Sessions}, data v{data.DataVersion}) in {math.floor(
+			(os.clock() - started) * 10
+		) / 10} s`
+	)
 	for _, callback in loadedCallbacks do
-		task.spawn(callback, player, profile.Data)
+		task.spawn(callback, player, data)
 	end
 	DataService.MarkChanged(player)
 end
 
 function DataService.Init()
-	local realStore = ProfileStore.New(GameConfig.PROFILE_STORE_NAME, TEMPLATE)
-	store = if GameConfig.SAVING_ENABLED then realStore else realStore.Mock
-	print(`[DataService] Saving {if GameConfig.SAVING_ENABLED then "ON" else "OFF (Mock store)"}`)
+	local realStore = ProfileStore.New(GameConfig.PROFILE_STORE_NAME, DataSchema.Template())
+	usingMock = not GameConfig.SAVING_ENABLED or (RunService:IsStudio() and GameConfig.USE_MOCK_STORE_IN_STUDIO)
+	store = if usingMock then realStore.Mock else realStore
+	print(
+		`[DataService] Saving {if usingMock
+			then "OFF (Mock store, nothing is saved)"
+			else `ON ({GameConfig.PROFILE_STORE_NAME})`}, data v{DataSchema.VERSION}`
+	)
 end
 
 function DataService.Start()
@@ -143,18 +219,52 @@ function DataService.Start()
 	Players.PlayerAdded:Connect(onPlayerAdded)
 	Players.PlayerRemoving:Connect(function(player)
 		local profile = profiles[player]
-		if profile then
-			profile:EndSession()
-		end
 		profiles[player] = nil
+		if profile then
+			flushPlayTime(player, profile.Data)
+			profile:EndSession() -- saves and releases the session lock
+		end
+		sessionStart[player] = nil
+		failed[player] = nil
 		pendingChange[player] = nil
 	end)
+	-- ProfileStore saves and releases every active profile in its own BindToClose on shutdown.
 end
 
--- Returns the live data table, or nil while the profile is still loading.
+-- Returns the live data table, or nil while the profile is still loading (or failed to load).
 function DataService.Get(player: Player): Types.PlayerData?
 	local profile = profiles[player]
 	return if profile then profile.Data else nil
+end
+
+-- Yields until the player's profile is loaded. Returns nil if they leave or loading fails.
+function DataService.WaitForProfile(player: Player): Types.PlayerData?
+	while profiles[player] == nil and not failed[player] and player.Parent == Players do
+		task.wait(0.1)
+	end
+	return DataService.Get(player)
+end
+
+-- True while the player's profile is loaded and its session lock is held, so changes will save.
+-- The shop must not prompt purchases otherwise.
+function DataService.IsDataSafe(player: Player): boolean
+	local profile = profiles[player]
+	return profile ~= nil and profile:IsActive()
+end
+
+-- Lifetime play time in seconds, including the part of this session not yet saved.
+function DataService.GetPlaySeconds(player: Player): number
+	local profile = profiles[player]
+	if not profile then
+		return 0
+	end
+	local started = sessionStart[player]
+	return profile.Data.Stats.PlaySeconds + (if started then os.clock() - started else 0)
+end
+
+-- True when saving is off (Mock store): data lives in memory only.
+function DataService.IsMock(): boolean
+	return usingMock
 end
 
 -- Called once per player after their profile loads (and for already-loaded players).
@@ -192,6 +302,11 @@ function DataService.OnChanged(callback: (Player) -> ())
 	table.insert(changedCallbacks, callback)
 end
 
+-- Register in Init. See DataEvent above for names and fields.
+function DataService.OnDataEvent(callback: (Player, string, { [string]: any }) -> ())
+	table.insert(eventCallbacks, callback)
+end
+
 -- Coalesces many edits in one frame into one OnChanged call.
 function DataService.MarkChanged(player: Player)
 	if pendingChange[player] then
@@ -206,6 +321,76 @@ function DataService.MarkChanged(player: Player)
 			end
 		end
 	end)
+end
+
+-- Developer product receipts (section 12.2, ProfileStore "devproducts" pattern). Call from the one
+-- ProcessReceipt handler. grant(data) runs synchronously inside pcall with the live data table and
+-- must not yield; validate first and write last, because a grant that errors is retried later.
+-- Returns PurchaseGranted only once the receipt id is confirmed saved to the DataStore.
+function DataService.ProcessPurchase(
+	player: Player,
+	purchaseId: string,
+	productKey: string,
+	robux: number,
+	grant: (Types.PlayerData) -> ()
+): Enum.ProductPurchaseDecision
+	DataService.WaitForProfile(player)
+	local profile = profiles[player]
+	if not profile or not profile:IsActive() then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local data = profile.Data :: Types.PlayerData
+	purchaseId = tostring(purchaseId)
+
+	if not DataSchema.HasPurchaseId(data, purchaseId) then
+		local ok, err = pcall(function()
+			grant(data)
+		end)
+		if not ok then
+			warn(`[DataService] Grant failed for {player.Name}, {productKey}, receipt {purchaseId}: {err}`)
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		DataSchema.RecordPurchaseId(data, purchaseId)
+		local first = DataSchema.CountPurchase(data, productKey, robux, os.time())
+		fireEvent(player, "Purchase", { ProductKey = productKey, Robux = robux, First = first })
+		DataService.MarkChanged(player)
+	end
+
+	if usingMock then
+		return Enum.ProductPurchaseDecision.PurchaseGranted
+	end
+
+	local function isSaved(): boolean
+		local saved = profile.LastSavedData
+		return saved ~= nil and saved.PurchaseIds ~= nil and table.find(saved.PurchaseIds, purchaseId) ~= nil
+	end
+	while profile:IsActive() do
+		if isSaved() then
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		local before = profile.LastSavedData
+		profile:Save()
+		if profile.LastSavedData == before then
+			profile.OnAfterSave:Wait()
+		end
+		if isSaved() then
+			return Enum.ProductPurchaseDecision.PurchaseGranted
+		end
+		if profile:IsActive() then
+			task.wait(PURCHASE_SAVE_RETRY_SECONDS)
+		end
+	end
+	-- Session ended before the save was confirmed: Roblox re-sends the receipt on the next join,
+	-- and the saved PurchaseIds stop a double grant if the save did land.
+	return Enum.ProductPurchaseDecision.NotProcessedYet
+end
+
+-- Asks ProfileStore to save now (it also auto-saves every few minutes and on leave).
+function DataService.SaveNow(player: Player)
+	local profile = profiles[player]
+	if profile and profile:IsActive() then
+		profile:Save()
+	end
 end
 
 return DataService

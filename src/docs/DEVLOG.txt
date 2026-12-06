@@ -13,7 +13,7 @@ Last updated: 2026-12-06   Game version: 0.1.0-graybox
 
 Systems by keyword        Doc section   State    Details
   Project setup ......... 2             DONE     SYSTEM_MAP: PROJECT SETUP
-  Data saving ........... 3             TEST     SYSTEM_MAP: DATA  (Mock store in graybox)
+  Data saving ........... 3             TEST     SYSTEM_MAP: DATA  (live ProfileStore, data v2)
   Economy ............... 3             TEST     SYSTEM_MAP: ECONOMY
   Price formula ......... 3             TEST     SYSTEM_MAP: PRICE FORMULA
   Inventory ............. 3, 4.1        TEST     SYSTEM_MAP: INVENTORY
@@ -173,6 +173,12 @@ Branch:      main
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Live saving + analytics: SAVING_ENABLED on; DataSchema (v2 template, v1->v2 migration,
+            newer-data refusal, repair pass, capped receipt log); DataService load timeout + Failed
+            screen, Stats, WaitForProfile/IsDataSafe/ProcessPurchase for the shop; analytics for the
+            launch "numbers to watch" (Shop funnel, Garage progression, JoinSource, purchases, data
+            health). DataTests + DataServiceOffline pass offline; luau-lsp strict clean. Needs the
+            Studio checklist in docs/LIVE_SAVING_AND_ANALYTICS.md before saving is trusted.
 2026-12-06  Open world map v1 (graybox): procedural terrain, roads and trails, town plots, spawn
             square, scrapyard, drag strip moved onto the map, locked Barn Country gate, petrol
             stations, minimap + full map. MapTests pass offline (Lune); not yet played in Studio.

@@ -238,7 +238,7 @@ function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 	data.Projects[lift] = nil
 	EconomyService.AddCash(player, price.Total, `VehicleSale_{project.VehicleId}`)
 	VehicleService.EnsureProjects(player)
-	AnalyticsService.Onboarding(player, "FirstVehicleSold")
+	AnalyticsService.VehicleSold(player, project.VehicleId, price.Total)
 	return true, `Sold for ${price.Total}`
 end
 
