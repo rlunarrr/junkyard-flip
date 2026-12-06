@@ -20,6 +20,7 @@ export type ChassisClass = {
 	BrakeDecel: Range, -- studs/s², from the Braking stat
 	SteerAngle: Range, -- degrees at standstill, from the Handling stat
 	TyreFriction: Range, -- wheel friction on tarmac, from the Handling stat
+	OffroadFriction: Range, -- wheel friction on loose ground (dirt, grass, sand), from OffroadGrip
 	SpringStiffness: Range, -- multiplier on the stiffness that holds the car at SUSPENSION_SAG
 
 	ReverseTopSpeed: number,
@@ -36,6 +37,19 @@ export type ChassisClass = {
 	BodyDensity: number, -- heavy, low body keeps the centre of mass low (no flipping)
 	WheelDensity: number,
 	SuspensionTravel: number, -- studs up and down from rest
+	Hitch: Vector3?, -- tow point, relative to the point between the axles at axle height (tow trucks)
+	BodyColor: Color3?, -- graybox colour; project cars use their paint job instead
+}
+
+-- Tow trucks are owned, not built, so their stats are fixed here instead of coming from parts.
+export type TruckStats = {
+	TopSpeed: number,
+	Acceleration: number,
+	Handling: number,
+	Braking: number,
+	OffroadGrip: number,
+	Cooling: number,
+	Gears: number,
 }
 
 local Driving = {
@@ -93,6 +107,32 @@ local Driving = {
 	AERO_DRAG = 0.0008, -- studs/s² per (studs/s)²
 	COAST_BRAKE_DECEL = 6, -- engine braking with no throttle
 
+	-- Ground surfaces (section 4.5: off-road grip). The client raycasts under each wheel and sets
+	-- its friction: "Road" surfaces use TyreFriction (Handling); "Loose" ones use OffroadFriction
+	-- (Off-road grip stat) × Factor. Names are Enum.Material names (terrain or parts).
+	-- Anything not listed counts as Road with Factor 1.
+	SURFACES = {
+		Asphalt = { Kind = "Road", Factor = 1 },
+		Pavement = { Kind = "Road", Factor = 1 },
+		Concrete = { Kind = "Road", Factor = 1 },
+		Cobblestone = { Kind = "Road", Factor = 0.95 },
+		Brick = { Kind = "Road", Factor = 0.95 },
+		Slate = { Kind = "Road", Factor = 0.95 },
+		Basalt = { Kind = "Road", Factor = 0.95 },
+		Ground = { Kind = "Loose", Factor = 1 }, -- dirt trails
+		Rock = { Kind = "Loose", Factor = 1 },
+		Pebble = { Kind = "Loose", Factor = 0.95 },
+		Grass = { Kind = "Loose", Factor = 0.9 },
+		LeafyGrass = { Kind = "Loose", Factor = 0.85 },
+		Sand = { Kind = "Loose", Factor = 0.7 },
+		Sandstone = { Kind = "Loose", Factor = 0.9 },
+		Mud = { Kind = "Loose", Factor = 0.6 },
+		Snow = { Kind = "Loose", Factor = 0.55 },
+		Glacier = { Kind = "Loose", Factor = 0.4 },
+		Ice = { Kind = "Loose", Factor = 0.3 },
+	} :: { [string]: { Kind: string, Factor: number } },
+	SURFACE_CHECK_INTERVAL = 0.1, -- seconds between wheel ground checks (client)
+
 	-- Steering gets tighter at speed so fast cars don't spin out.
 	STEER_SPEED_FALLOFF = 0.55, -- at top speed the steer angle is (1 - this) of the standstill angle
 	STEER_RATE = 3, -- how fast the wheels turn, radians/s
@@ -115,6 +155,7 @@ local Driving = {
 			BrakeDecel = { Min = 35, Max = 110 },
 			SteerAngle = { Min = 22, Max = 36 },
 			TyreFriction = { Min = 0.8, Max = 1.6 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.8, Max = 1.4 },
 			ReverseTopSpeed = 25,
 			DefaultGears = 4,
@@ -135,6 +176,7 @@ local Driving = {
 			BrakeDecel = { Min = 30, Max = 95 },
 			SteerAngle = { Min = 20, Max = 32 },
 			TyreFriction = { Min = 0.8, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.7, Max = 1.2 },
 			ReverseTopSpeed = 22,
 			DefaultGears = 5,
@@ -149,7 +191,109 @@ local Driving = {
 			WheelDensity = 1,
 			SuspensionTravel = 0.9,
 		},
+		-- Tow trucks (section 5.4). Dimensions and hitch points from Models/VehicleLayouts.
+		tow_rusty = { -- shares the pickup layout
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 16, Max = 55 },
+			BrakeDecel = { Min = 30, Max = 90 },
+			SteerAngle = { Min = 20, Max = 32 },
+			TyreFriction = { Min = 0.9, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
+			SpringStiffness = { Min = 0.8, Max = 1.2 },
+			ReverseTopSpeed = 22,
+			DefaultGears = 4,
+			DrivenWheels = "Rear",
+			BodySize = Vector3.new(7, 1.8, 17),
+			CabinSize = Vector3.new(6.2, 2.8, 5.5),
+			WheelRadius = 1.75,
+			WheelWidth = 1.2,
+			WheelBase = 11.6,
+			TrackWidth = 6.6,
+			BodyDensity = 2.2,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.3, 9.6),
+			BodyColor = Color3.fromRGB(150, 95, 60), -- rust
+		},
+		tow_flatbed = {
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 16, Max = 55 },
+			BrakeDecel = { Min = 30, Max = 90 },
+			SteerAngle = { Min = 18, Max = 30 },
+			TyreFriction = { Min = 0.9, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
+			SpringStiffness = { Min = 0.9, Max = 1.3 },
+			ReverseTopSpeed = 20,
+			DefaultGears = 5,
+			DrivenWheels = "Rear",
+			BodySize = Vector3.new(7.4, 2, 23),
+			CabinSize = Vector3.new(7, 3.4, 5.5),
+			WheelRadius = 1.9,
+			WheelWidth = 1.4,
+			WheelBase = 14,
+			TrackWidth = 7,
+			BodyDensity = 2.4,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.2, 12.4),
+			BodyColor = Color3.fromRGB(230, 150, 30), -- tow-truck orange
+		},
+		tow_wrecker = {
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 18, Max = 60 },
+			BrakeDecel = { Min = 30, Max = 95 },
+			SteerAngle = { Min = 18, Max = 30 },
+			TyreFriction = { Min = 1.0, Max = 1.6 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
+			SpringStiffness = { Min = 1.0, Max = 1.4 },
+			ReverseTopSpeed = 20,
+			DefaultGears = 6,
+			DrivenWheels = "All",
+			BodySize = Vector3.new(7.4, 2, 20),
+			CabinSize = Vector3.new(7, 3.4, 5.5),
+			WheelRadius = 1.9,
+			WheelWidth = 1.4,
+			WheelBase = 12,
+			TrackWidth = 7,
+			BodyDensity = 2.6,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.6, 11.4),
+			BodyColor = Color3.fromRGB(200, 40, 40), -- wrecker red
+		},
 	} :: { [string]: ChassisClass },
+
+	-- Fixed tow truck stats (0-100), keyed by Config/Economy.TowTrucks Id. GUESSES: slow and
+	-- sure-footed, each tier a step better. They map through the classes above like project cars.
+	Trucks = {
+		tow_rusty = {
+			TopSpeed = 35,
+			Acceleration = 40,
+			Handling = 40,
+			Braking = 45,
+			OffroadGrip = 55,
+			Cooling = 45,
+			Gears = 4,
+		},
+		tow_flatbed = {
+			TopSpeed = 50,
+			Acceleration = 50,
+			Handling = 45,
+			Braking = 60,
+			OffroadGrip = 55,
+			Cooling = 60,
+			Gears = 5,
+		},
+		tow_wrecker = {
+			TopSpeed = 55,
+			Acceleration = 70,
+			Handling = 50,
+			Braking = 70,
+			OffroadGrip = 70,
+			Cooling = 75,
+			Gears = 6,
+		},
+	} :: { [string]: TruckStats },
 
 	-- Driving session rules (DriveService)
 	DESPAWN_EMPTY_SECONDS = 120, -- a car nobody sits in is returned after this long

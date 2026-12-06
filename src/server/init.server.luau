@@ -1,10 +1,13 @@
 --!strict
 --[[
   Server (bootstrap)
-  Purpose:  Builds the graybox world if needed, then initialises and starts every service in order.
+  Purpose:  Builds the open map and the drag strip if needed, then initialises and starts every
+            service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
-            Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests
+  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Graybox/TowWorld,
+            Services/*,
+            Tests/LootAndPriceTests, Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests,
+            Tests/CrewTests, Tests/MapTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -17,16 +20,18 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 -- Create the remotes before any client asks for them.
 Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
-require(script.Graybox.GrayboxWorld).Build()
+require(script.World.MapBuilder).Build() -- zones, plots, roads; terrain near spawn now, the rest in the background
 local WorldDressing = require(script.Graybox.WorldDressing)
-WorldDressing.Dress()
-require(script.Graybox.DragStripWorld).Build() -- after GrayboxWorld: it places a car pad per garage plot
+WorldDressing.Dress() -- after the map: swaps scrap pile/wreck boxes for models
+require(script.Graybox.DragStripWorld).Build()
+require(script.Graybox.TowWorld).Build() -- towable wreck spawn markers in the scrapyard
 
 local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
 local ORDER = {
 	"DataService",
 	"AnalyticsService",
+	"CrewService", -- before EconomyService: the Crew Boost is read there
 	"EconomyService",
 	"InventoryService",
 	"VehicleService",
@@ -39,6 +44,9 @@ local ORDER = {
 	"ScavengeService",
 	"DriveService",
 	"DragStripService",
+	"TowService",
+	"ReferralService",
+	"HeavyHaulService",
 }
 
 local loaded = {}
@@ -85,5 +93,7 @@ if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
 	task.spawn(require(script.Tests.ProgressionTests) :: any)
 	task.spawn(require(script.Tests.DrivingTests) :: any)
+	task.spawn(require(script.Tests.CrewTests) :: any)
 	task.spawn(require(script.Tests.BuildTests) :: any)
+	task.spawn(require(script.Tests.MapTests) :: any)
 end

@@ -40,6 +40,7 @@ export type ChassisParams = {
 	BrakeDecel: number, -- studs/s²
 	SteerAngle: number, -- degrees
 	TyreFriction: number,
+	OffroadFriction: number, -- loose-ground friction before the surface factor
 	SpringStiffnessMult: number,
 	ReverseTopSpeed: number,
 	Gears: number,
@@ -127,6 +128,29 @@ function VehicleStats.Calculate(project: Types.Project, getPart: (string) -> Typ
 	}
 end
 
+-- Stats for something with fixed numbers instead of parts (tow trucks, Config/Driving.Trucks).
+function VehicleStats.FromFixed(fixed: Driving.TruckStats): Stats
+	local overallSum, weightSum = 0, 0
+	for _, name in Driving.STAT_NAMES do
+		local weight = Driving.OVERALL_WEIGHTS[name] or 0
+		overallSum += (fixed :: any)[name] * weight
+		weightSum += weight
+	end
+	local overall = math.floor(overallSum / weightSum + 0.5)
+	return {
+		TopSpeed = fixed.TopSpeed,
+		Acceleration = fixed.Acceleration,
+		Handling = fixed.Handling,
+		Braking = fixed.Braking,
+		OffroadGrip = fixed.OffroadGrip,
+		Cooling = fixed.Cooling,
+		Overall = overall,
+		Class = VehicleStats.ClassFor(overall),
+		Gears = fixed.Gears,
+		Complete = true,
+	}
+end
+
 function VehicleStats.ToChassis(vehicleId: string, stats: Stats): ChassisParams
 	local class = Driving.Classes[vehicleId]
 	assert(class, `No chassis class for {vehicleId} in Config/Driving.Classes`)
@@ -137,6 +161,7 @@ function VehicleStats.ToChassis(vehicleId: string, stats: Stats): ChassisParams
 		BrakeDecel = lerp(class.BrakeDecel, stats.Braking / 100),
 		SteerAngle = lerp(class.SteerAngle, stats.Handling / 100),
 		TyreFriction = lerp(class.TyreFriction, stats.Handling / 100),
+		OffroadFriction = lerp(class.OffroadFriction, stats.OffroadGrip / 100),
 		SpringStiffnessMult = lerp(class.SpringStiffness, stats.Handling / 100),
 		ReverseTopSpeed = class.ReverseTopSpeed,
 		Gears = stats.Gears,

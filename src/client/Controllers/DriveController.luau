@@ -1,18 +1,20 @@
 --!strict
 --[[
   DriveController
-  Purpose:  Everything driving on the client:
+  Purpose:  Everything driving on the client (project cars and tow trucks):
             - Vehicle card: each project's stats as 0-100 bars, overall class (D-S), an estimated
               quarter-mile time, and the Drive button once every socket is filled (section 4.5)
             - Driving: while the local player sits in THEIR car's DriveSeat, reads throttle/steer
               from the VehicleSeat (keyboard, gamepad and mobile thumbstick all work) and runs the
               wheel motors and steering from the stats the server wrote on the car
-            - Driving HUD: speed, gear, RPM bar, Flip (R) and Return buttons
+            - Driving HUD: speed, gear, RPM bar, Flip (R), Hitch (H, tow trucks) and Put away
+            - Tyre grip follows the ground under each wheel (Off-road grip stat on dirt, grass, sand)
+            - Tow truck button (section 5.4); a hitched load's TowMass is added to the car's mass
             - Drag strip HUD: lights, result and best time
             The server decides stats and times; this only drives the physics it was handed and shows.
   Doc:      Development guideline, section 4.4 step 4, 4.5, 5.5, 10.2 (HUD layout)
   Uses:     StateController, Remotes, VehicleStats, DriveModel, DragSim, Config/Driving,
-            Config/Vehicles, Types
+            Config/Vehicles, Config/Economy, Types
   Used by:  Client bootstrap
   UI:       PlayerGui/DriveHUD/{VehicleCards, Speedo, DragPanel}
 ]]
@@ -26,6 +28,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage.Shared
 local Driving = require(Shared.Config.Driving)
 local Vehicles = require(Shared.Config.Vehicles)
+local Economy = require(Shared.Config.Economy)
 local VehicleStats = require(Shared.VehicleStats)
 local DriveModel = require(Shared.DriveModel)
 local DragSim = require(Shared.DragSim)
@@ -59,6 +62,7 @@ local speedo: Frame
 local speedLabel: TextLabel
 local gearLabel: TextLabel
 local rpmFill: Frame
+local hitchButton: TextButton
 local dragPanel: Frame
 local dragLights: { Frame } = {}
 local dragLabel: TextLabel
@@ -151,6 +155,17 @@ local function renderCards(state: Types.ClientState)
 			child:Destroy()
 		end
 	end
+	-- Tow truck (section 5.4): always available, best tier the player owns
+	local truck = Economy.TowTrucks[state.TowTruckTier]
+	if truck and Driving.Classes[truck.Id] then
+		local truckButton =
+			button("TowTruckButton", `DRIVE TOW TRUCK · {truck.Name}`, Color3.fromRGB(200, 120, 30), cards)
+		truckButton.LayoutOrder = 0
+		truckButton.Activated:Connect(function()
+			request(Remotes.Functions.Drive_SpawnTruck)
+		end)
+	end
+
 	local partsByUid: { [string]: Types.ClientPart } = {}
 	for _, part in state.Parts do
 		partsByUid[part.Uid] = part
@@ -226,7 +241,46 @@ type Active = {
 	Seat: VehicleSeat,
 	Axles: { [string]: HingeConstraint },
 	Steers: { HingeConstraint },
+	Wheels: { [string]: BasePart },
+	WheelFriction: { [string]: number }, -- last friction set per wheel
+	NextSurfaceCheck: number,
+	Surface: string, -- "Road" | "Loose", for the HUD
 }
+
+-- Section 4.5 off-road grip: friction of each wheel follows the ground under it. The driver's
+-- client owns the physics, so setting it here is what the simulation uses.
+local surfaceParams = RaycastParams.new()
+surfaceParams.FilterType = Enum.RaycastFilterType.Exclude
+surfaceParams.IgnoreWater = true
+
+local function updateSurfaces(car: Active, params: VehicleStats.ChassisParams, radius: number)
+	local now = os.clock()
+	if now < car.NextSurfaceCheck then
+		return
+	end
+	car.NextSurfaceCheck = now + Driving.SURFACE_CHECK_INTERVAL
+	surfaceParams.FilterDescendantsInstances = { car.Model, player.Character :: Instance }
+	local loose = 0
+	for corner, wheel in car.Wheels do
+		local down = -car.Body.CFrame.UpVector * (radius + 1.5)
+		local hit = workspace:Raycast(wheel.Position, down, surfaceParams)
+		if not hit then
+			continue -- in the air: keep the last value
+		end
+		local material = hit.Material.Name
+		local surface = Driving.SURFACES[material]
+		if surface and surface.Kind == "Loose" then
+			loose += 1
+		end
+		local friction = DriveModel.SurfaceFriction(params, material)
+		if car.WheelFriction[corner] ~= friction then
+			car.WheelFriction[corner] = friction
+			local current = wheel.CurrentPhysicalProperties
+			wheel.CustomPhysicalProperties = PhysicalProperties.new(current.Density, friction, 0, 100, 1)
+		end
+	end
+	car.Surface = if loose >= 2 then "Loose" else "Road"
+end
 
 local active: Active? = nil
 
@@ -243,6 +297,7 @@ local function paramsOf(model: Model): VehicleStats.ChassisParams
 		BrakeDecel = attr(model, "BrakeDecel", 40),
 		SteerAngle = attr(model, "SteerAngle", 25),
 		TyreFriction = attr(model, "TyreFriction", 1),
+		OffroadFriction = attr(model, "OffroadFriction", 0.6),
 		SpringStiffnessMult = 1,
 		ReverseTopSpeed = attr(model, "ReverseTopSpeed", 20),
 		Gears = attr(model, "Gears", 4),
@@ -264,7 +319,8 @@ local function driveStep()
 	end
 	local model = car.Model
 	local params = paramsOf(model)
-	local mass = attr(model, "Mass", car.Body.AssemblyMass)
+	-- A hitched load adds its share of mass (TowService sets TowMass), so towing is slower
+	local mass = attr(model, "Mass", car.Body.AssemblyMass) + attr(model, "TowMass", 0)
 	local radius = attr(model, "WheelRadius", 1.4)
 	local drivenWheels = (model:GetAttribute("DrivenWheels") :: string?) or "All"
 	local drivenCount = 0
@@ -316,8 +372,14 @@ local function driveStep()
 		hinge.TargetAngle = Driving.STEER_SIGN * steer * angle
 	end
 
+	updateSurfaces(car, params, radius)
+
+	if hitchButton.Visible then
+		hitchButton.Text = if model:GetAttribute("Towing") == true then "Unhitch (H)" else "Hitch (H)"
+	end
 	speedLabel.Text = `{mph(speed)} mph`
-	gearLabel.Text = if throttle < 0 and speed < 2 then "R" else `Gear {gear.Gear}`
+	gearLabel.Text = (if throttle < 0 and speed < 2 then "R" else `Gear {gear.Gear}`)
+		.. (if car.Surface == "Loose" then "  ·  off-road" else "")
 	rpmFill.Size = UDim2.new((gear.Rpm - Driving.IDLE_RPM) / (Driving.REDLINE_RPM - Driving.IDLE_RPM), 0, 1, 0)
 end
 
@@ -341,7 +403,12 @@ local function startDriving(seat: VehicleSeat)
 	end
 	local axles: { [string]: HingeConstraint } = {}
 	local steers: { HingeConstraint } = {}
+	local wheels: { [string]: BasePart } = {}
 	for _, corner in CORNERS do
+		local wheel = model:FindFirstChild(`Wheel_{corner}`)
+		if wheel and wheel:IsA("BasePart") then
+			wheels[corner] = wheel
+		end
 		local axle = model:FindFirstChild(`Axle_{corner}`)
 		if axle and axle:IsA("HingeConstraint") then
 			axles[corner] = axle
@@ -351,7 +418,18 @@ local function startDriving(seat: VehicleSeat)
 			table.insert(steers, steerHinge)
 		end
 	end
-	active = { Model = model, Body = body, Seat = seat, Axles = axles, Steers = steers }
+	active = {
+		Model = model,
+		Body = body,
+		Seat = seat,
+		Axles = axles,
+		Steers = steers,
+		Wheels = wheels,
+		WheelFriction = {},
+		NextSurfaceCheck = 0,
+		Surface = "Road",
+	}
+	hitchButton.Visible = model:GetAttribute("Kind") == "Truck"
 	speedo.Visible = true
 	cards.Visible = false
 end
@@ -448,16 +526,18 @@ local function buildGui()
 		Name = "Speedo",
 		AnchorPoint = Vector2.new(0, 1),
 		Position = UDim2.new(0, 8, 1, -8),
-		Size = UDim2.fromOffset(220, 186),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Size = UDim2.fromOffset(220, 0),
 		BackgroundColor3 = PANEL_COLOR,
 		BackgroundTransparency = 0.15,
 		Visible = false,
 	}, gui)
-	create(
-		"UIPadding",
-		{ PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 6) },
-		speedo
-	)
+	create("UIPadding", {
+		PaddingLeft = UDim.new(0, 10),
+		PaddingRight = UDim.new(0, 10),
+		PaddingTop = UDim.new(0, 6),
+		PaddingBottom = UDim.new(0, 8),
+	}, speedo)
 	create("UIListLayout", { Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, speedo)
 	speedLabel = text("Speed", "0 mph", 30, speedo)
 	speedLabel.LayoutOrder = 1
@@ -474,8 +554,14 @@ local function buildGui()
 	flip.Activated:Connect(function()
 		request(Remotes.Functions.Drive_Flip)
 	end)
-	local back = button("ReturnButton", "Return to lift", RED, speedo)
-	back.LayoutOrder = 5
+	hitchButton = button("HitchButton", "Hitch (H)", Color3.fromRGB(200, 120, 30), speedo)
+	hitchButton.LayoutOrder = 5
+	hitchButton.Visible = false
+	hitchButton.Activated:Connect(function()
+		request(Remotes.Functions.Tow_Hitch)
+	end)
+	local back = button("ReturnButton", "Put it away", RED, speedo)
+	back.LayoutOrder = 6
 	back.Activated:Connect(function()
 		request(Remotes.Functions.Drive_Return)
 	end)
@@ -490,16 +576,12 @@ local function buildGui()
 		BackgroundTransparency = 0.15,
 		Visible = false,
 	}, gui)
-	local lightRow = create(
-		"Frame",
-		{
-			Name = "Lights",
-			BackgroundTransparency = 1,
-			Position = UDim2.fromOffset(0, 8),
-			Size = UDim2.new(1, 0, 0, 30),
-		},
-		dragPanel
-	)
+	local lightRow = create("Frame", {
+		Name = "Lights",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(0, 8),
+		Size = UDim2.new(1, 0, 0, 30),
+	}, dragPanel)
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -546,8 +628,13 @@ function DriveController.Start()
 	player.CharacterAdded:Connect(watchCharacter)
 
 	UserInputService.InputBegan:Connect(function(input, processed)
-		if not processed and active and input.KeyCode == Enum.KeyCode.R then
+		if processed or not active then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.R then
 			request(Remotes.Functions.Drive_Flip)
+		elseif input.KeyCode == Enum.KeyCode.H and hitchButton.Visible then
+			request(Remotes.Functions.Tow_Hitch)
 		end
 	end)
 

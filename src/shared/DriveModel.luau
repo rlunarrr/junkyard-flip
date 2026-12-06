@@ -2,7 +2,8 @@
 --[[
   DriveModel
   Purpose:  The engine and gearbox maths, with no Instances: which gear a car is in at a speed,
-            how hard it can accelerate there, and the RPM to show. Automatic gearbox.
+            how hard it can accelerate there, and the RPM to show. Automatic gearbox. Also tyre
+            friction per ground surface (Off-road grip on dirt, grass, sand...).
   Doc:      Development guideline, section 4.5 (Driving and vehicle stats: top speed, acceleration)
   Uses:     Config/Driving, VehicleStats (ChassisParams type)
   Used by:  DriveController (client, sets wheel motors), DragSim (server/tests), DrivingTests
@@ -48,6 +49,16 @@ function DriveModel.GearAt(params: VehicleStats.ChassisParams, speed: number): G
 		Rpm = Driving.IDLE_RPM + (Driving.REDLINE_RPM - Driving.IDLE_RPM) * rpmAlpha,
 		DriveAccel = accel,
 	}
+end
+
+-- Tyre friction on a ground material (Enum.Material name), section 4.5 off-road grip.
+function DriveModel.SurfaceFriction(params: VehicleStats.ChassisParams, materialName: string): number
+	local surface = Driving.SURFACES[materialName]
+	if not surface then
+		return params.TyreFriction
+	end
+	local base = if surface.Kind == "Loose" then params.OffroadFriction else params.TyreFriction
+	return math.clamp(base * surface.Factor, 0.05, 2)
 end
 
 -- Losses that always act against motion (rolling + air), studs/s².
