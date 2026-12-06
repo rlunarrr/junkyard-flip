@@ -1,0 +1,167 @@
+{
+  "asset": "hatchback",
+  "space": "roblox (+X right, +Y up, -Z forward), 1 unit = 1 stud",
+  "triangles": 2724,
+  "meshes": {
+    "Body": {
+      "triangles": 1508,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds_min": [
+        -3.5,
+        -0.75,
+        -7.65
+      ],
+      "bounds_max": [
+        3.5,
+        4.75,
+        7.65
+      ],
+      "size": [
+        7.0,
+        5.5,
+        15.3
+      ],
+      "materials": [
+        "body_paint",
+        "steel_dark",
+        "underbody"
+      ]
+    },
+    "Hood": {
+      "triangles": 88,
+      "pivot": [
+        0.0,
+        2.3,
+        -2.9
+      ],
+      "bounds_min": [
+        -2.92,
+        1.884,
+        -7.15
+      ],
+      "bounds_max": [
+        2.92,
+        2.42,
+        -2.92
+      ],
+      "size": [
+        5.84,
+        0.536,
+        4.23
+      ],
+      "materials": [
+        "body_paint"
+      ]
+    },
+    "Door_R": {
+      "triangles": 268,
+      "pivot": [
+        3.5,
+        1.0,
+        -2.9
+      ],
+      "bounds_min": [
+        2.885,
+        -0.32,
+        -2.86
+      ],
+      "bounds_max": [
+        3.95,
+        4.425,
+        1.225
+      ],
+      "size": [
+        1.065,
+        4.745,
+        4.085
+      ],
+      "materials": [
+        "body_paint"
+      ]
+    },
+    "Door_L": {
+      "triangles": 268,
+      "pivot": [
+        -3.5,
+        1.0,
+        -2.9
+      ],
+      "bounds_min": [
+        -3.95,
+        -0.32,
+        -2.86
+      ],
+      "bounds_max": [
+        -2.885,
+        4.425,
+        1.225
+      ],
+      "size": [
+        1.065,
+        4.745,
+        4.085
+      ],
+      "materials": [
+        "body_paint"
+      ]
+    },
+    "Glass": {
+      "triangles": 264,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds_min": [
+        -3.08,
+        2.293,
+        -2.81
+      ],
+      "bounds_max": [
+        3.08,
+        4.407,
+        6.711
+      ],
+      "size": [
+        6.16,
+        2.114,
+        9.521
+      ],
+      "materials": [
+        "glass"
+      ]
+    },
+    "Lights": {
+      "triangles": 328,
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds_min": [
+        -3.3,
+        0.822,
+        -7.3
+      ],
+      "bounds_max": [
+        3.3,
+        2.0,
+        7.28
+      ],
+      "size": [
+        6.6,
+        1.178,
+        14.58
+      ],
+      "materials": [
+        "headlight",
+        "taillight"
+      ]
+    }
+  },
+  "fbx": "assets/meshes/hatchback.fbx"
+}
