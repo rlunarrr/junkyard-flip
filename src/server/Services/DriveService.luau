@@ -11,7 +11,7 @@
   Used by:  DragStripService (GetCar)
   Remotes:  Drive_Spawn, Drive_Return, Drive_Flip
   Studio:   Workspace/Vehicles/Car_<UserId>; spawn pads are parts tagged DriveSpawn with a
-            PlotName attribute (built by Graybox/DragStripWorld)
+            PlotName attribute (built by World/ZoneBuilder)
 ]]
 
 local CollectionService = game:GetService("CollectionService")

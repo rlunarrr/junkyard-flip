@@ -1,10 +1,11 @@
 --!strict
 --[[
   Server (bootstrap)
-  Purpose:  Builds the graybox world if needed, then initialises and starts every service in order.
+  Purpose:  Builds the open map and the drag strip if needed, then initialises and starts every
+            service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
-            Tests/ProgressionTests, Tests/DrivingTests
+  Uses:     World/MapBuilder, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
+            Tests/ProgressionTests, Tests/DrivingTests, Tests/MapTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -17,8 +18,8 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 -- Create the remotes before any client asks for them.
 Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
-require(script.Graybox.GrayboxWorld).Build()
-require(script.Graybox.DragStripWorld).Build() -- after GrayboxWorld: it places a car pad per garage plot
+require(script.World.MapBuilder).Build() -- zones, plots, roads; terrain near spawn now, the rest in the background
+require(script.Graybox.DragStripWorld).Build()
 
 local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
@@ -60,4 +61,5 @@ if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
 	task.spawn(require(script.Tests.ProgressionTests) :: any)
 	task.spawn(require(script.Tests.DrivingTests) :: any)
+	task.spawn(require(script.Tests.MapTests) :: any)
 end
