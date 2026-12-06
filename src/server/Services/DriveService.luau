@@ -6,7 +6,7 @@
             owner, hands them network ownership, and cleans the car up again. One car per player.
             Fitting a different part while driving updates the car's stats live.
   Doc:      Development guideline, section 4.4 (Selling, keeping and test drives), 4.5, 13 (Security)
-  Uses:     DataService, ClientStateService, RateLimiter, ChassisBuilder, VehicleStats,
+  Uses:     DataService, ClientStateService, RateLimiter, ChassisBuilder, CarVisuals, Models/Assembler, VehicleStats,
             Config/Driving, Config/Vehicles, Config/Tools, Config/Economy
   Used by:  DragStripService, TowService (GetCar, OnDespawn)
             Also spawns the player's tow truck (section 5.4) on the same chassis, with fixed stats.
@@ -30,6 +30,8 @@ local Remotes = require(Shared.Remotes)
 
 local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local ChassisBuilder = require(script.Parent.Parent.Drive.ChassisBuilder)
+local CarVisuals = require(script.Parent.Parent.Drive.CarVisuals)
+local Assembler = require(Shared.Models.Assembler)
 local DataService = require(script.Parent.DataService)
 local ClientStateService = require(script.Parent.ClientStateService)
 
@@ -165,7 +167,9 @@ local function spawnVehicle(
 	stats: VehicleStats.Stats,
 	params: VehicleStats.ChassisParams,
 	lift: string?,
-	color: Color3?
+	color: Color3?,
+	fitted: Assembler.Fitted,
+	sockets: { string }?
 ): Car
 	DriveService.Despawn(player)
 
@@ -179,6 +183,8 @@ local function spawnVehicle(
 		(model:FindFirstChild("Cabin") :: BasePart).Color = color
 	end
 	ChassisBuilder.Apply(model, params, stats)
+	-- Look like the real vehicle: the player's parts, rarity looks and paint (graybox goes invisible)
+	CarVisuals.Dress(model, classId, fitted, sockets, color)
 	model.Parent = vehiclesFolder()
 	ChassisBuilder.Release(model)
 
@@ -253,7 +259,24 @@ function DriveService.Spawn(player: Player, lift: string): (boolean, string?)
 		return false, "No vehicle on that lift"
 	end
 	local paint = project.Paint and Tools.PaintById[project.Paint]
-	spawnVehicle(player, project.VehicleId, "Project", stats, params, lift, paint and paint.Color)
+	local fitted: Assembler.Fitted = {}
+	for socket, uid in project.Sockets do
+		local part = data and data.Inventory[uid]
+		if part then
+			fitted[socket] = { ItemId = part.ItemId, Rarity = part.Rarity }
+		end
+	end
+	spawnVehicle(
+		player,
+		project.VehicleId,
+		"Project",
+		stats,
+		params,
+		lift,
+		paint and paint.Color,
+		fitted,
+		Vehicles.ById[project.VehicleId].Sockets
+	)
 	return true, `Test drive: {Vehicles.ById[project.VehicleId].DisplayName}, class {stats.Class}`
 end
 
@@ -270,7 +293,8 @@ function DriveService.SpawnTruck(player: Player): (boolean, string?)
 	end
 	local stats = VehicleStats.FromFixed(fixed)
 	local params = VehicleStats.ToChassis(truck.Id, stats)
-	local car = spawnVehicle(player, truck.Id, "Truck", stats, params, nil, nil)
+	local car =
+		spawnVehicle(player, truck.Id, "Truck", stats, params, nil, nil, Assembler.DefaultFitted[truck.Id] or {}, nil)
 	car.Model:SetAttribute("TowTruckTier", truck.Tier)
 	return true, `{truck.Name} ready. Back up to a wreck and press Hitch (H).`
 end
