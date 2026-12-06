@@ -12,7 +12,7 @@
   Doc:      Development guideline, section 5.4 (Tow trucks), 6.2 (Heavy Hauls), 13 (Security)
   Uses:     DataService, DriveService, VehicleService, ClientStateService, RateLimiter,
             Progression, TowRules, Config/Towing, Config/Vehicles
-  Used by:  HeavyHaulService (bus towing, once merged)
+  Used by:  HeavyHaulService (bus towing)
   Remotes:  Tow_Hitch (toggle: hitch the nearest towable, or unhitch)
   Studio:   Workspace/Towables/TowWreck_<VehicleId>_<n> (tag: Towable); spawn markers tagged
             TowWreckSpawn. A load's tow point is an Attachment named TowPoint on its body part.

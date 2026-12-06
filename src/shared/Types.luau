@@ -127,7 +127,6 @@ export type HaulStatus = {
 	Hooked: { string }, -- display names in hook order
 	HooksNeeded: number,
 	Destination: string?, -- display name of the garage owner
-	Paused: boolean?, -- towing, but a hooked player is too far away
 }
 
 -- Drag strip messages to the racer (DragStripService -> DriveController)
