@@ -180,10 +180,24 @@ Branch:      main
 2026-12-06  E-bike part ids (ebike_*) and brands exist only in Models/PartModels until the e-bike
             update adds them to Config/Items. Brands there are GUESSES.
 
+2026-12-06  UI restyle without touching other controllers: UI/Skin styles every ScreenGui at runtime
+            and UIController adopts other controllers' elements by name into the new layout.
+            Later, controllers can switch to UI/Kit directly and drop their own colour constants.
+2026-12-06  Audio ids: only Roblox Creator Store ids that Roblox's own audio tutorials use are
+            filled in; the rest use sounds built into the Roblox client or stay silent until the
+            owner runs tools/studio/find_audio.luau (the cloud can't reach the Creator Store).
+2026-12-06  First drive onboarding is client-only and shows only in the session of the first sale
+            (no saved flag needed). Settings volumes are session-only until saved settings land.
+
 === [KNOWN-BUGS] ===
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  UI polish: UI kit (Theme/Kit/Juice/Platform/Skin), HUD rebuilt (cash panel, rail, side
+            sheets, picker, reveal card, sell breakdown, toasts, next goal, settings), touch/gamepad/
+            console layout and controls, onboarding through first sale + first drive, reveal VFX,
+            SoundController + Config/Audio + find_audio tool. Written in the cloud; not yet run in
+            Studio (no type checker could run there). See the PR's Studio checklist.
 2026-12-06  Heavy Haul switched from the escort stand-in to real tow trucks (TowService API).
             CrewTests updated; not yet driven in Studio.
 2026-12-06  Shop and monetization (section 12): Config/Shop (placeholder ids), ShopRules, ShopService

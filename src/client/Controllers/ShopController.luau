@@ -29,6 +29,8 @@ local ShopRules = require(Shared.ShopRules)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local StateController = require(script.Parent.StateController)
+local SoundController = require(script.Parent.SoundController)
+local Theme = require(script.Parent.Parent.UI.Theme)
 
 local PANEL = Color3.fromRGB(25, 30, 50)
 local CARD = Color3.fromRGB(40, 46, 70)
@@ -99,8 +101,14 @@ local function button(name: string, text: string, color: Color3, size: UDim2, pa
 end
 
 local function toastLocal(message: string)
-	-- Server toasts already appear through UIController; local results show in the codes label
-	-- or as a system chat line so they're never lost.
+	-- Shown as a HUD toast; falls back to a system chat line so it's never lost.
+	local ok, UIController = pcall(function()
+		return require(script.Parent.UIController) :: any
+	end)
+	if ok and UIController and typeof(UIController.ShowToast) == "function" then
+		UIController.ShowToast(message)
+		return
+	end
 	local channels = TextChatService:FindFirstChild("TextChannels")
 	local system = channels and channels:FindFirstChild("RBXSystem")
 	if system and system:IsA("TextChannel") then
@@ -308,6 +316,9 @@ function ShopController.Open(tab: string?)
 	if not panel then
 		return
 	end
+	if not panel.Visible then
+		SoundController.Play("UiOpen")
+	end
 	panel.Visible = true
 	local scale = panel:FindFirstChildOfClass("UIScale")
 	if scale then
@@ -320,6 +331,9 @@ end
 
 function ShopController.Close()
 	if panel then
+		if panel.Visible then
+			SoundController.Play("UiClose")
+		end
 		panel.Visible = false
 	end
 end
@@ -353,7 +367,7 @@ local function buildPanel()
 		BackgroundColor3 = GOLD,
 		Size = UDim2.new(1, 0, 0, 48),
 	}, panel)
-	label("Title", "🛒 Shop", 24, { Size = UDim2.new(1, -60, 1, 0), Position = UDim2.fromOffset(14, 0), TextXAlignment = Enum.TextXAlignment.Left }, header)
+	label("Title", "🛒 Shop", 24, { Size = UDim2.new(1, -60, 1, 0), Position = UDim2.fromOffset(14, 0), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = Theme.Color.TextDark }, header)
 	local close = button("CloseButton", "X", RED, UDim2.fromOffset(44, 44), header)
 	close.AnchorPoint = Vector2.new(1, 0.5)
 	close.Position = UDim2.new(1, -2, 0.5, 0)
