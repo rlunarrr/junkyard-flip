@@ -1,0 +1,96 @@
+{
+  "asset": "hatch_radiator_race",
+  "pivot": "bottom centre (mounting point), core faces -Z",
+  "triangles": 440,
+  "meshes": {
+    "Tanks": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.925,
+        0.0
+      ],
+      "size": [
+        3.5,
+        1.85,
+        0.4
+      ],
+      "triangles": 232
+    },
+    "Core": {
+      "role": "Plain",
+      "color": [
+        52,
+        54,
+        60
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.925,
+        0.0
+      ],
+      "size": [
+        3.26,
+        1.29,
+        0.3
+      ],
+      "triangles": 44
+    },
+    "SideBrackets": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.925,
+        0.0
+      ],
+      "size": [
+        3.54,
+        1.85,
+        0.42
+      ],
+      "triangles": 88
+    },
+    "Cap": {
+      "role": "Brand",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.067,
+        1.016,
+        0.53
+      ],
+      "size": [
+        2.455,
+        1.909,
+        1.393
+      ],
+      "triangles": 76
+    }
+  },
+  "extra": {
+    "socket": "Radiator",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_radiator_race.fbx"
+}

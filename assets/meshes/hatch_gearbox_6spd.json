@@ -1,0 +1,180 @@
+{
+  "asset": "hatch_gearbox_6spd",
+  "pivot": "bottom centre (mounting point), front of the part faces -Z",
+  "triangles": 564,
+  "meshes": {
+    "Case": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.75,
+        -0.025
+      ],
+      "size": [
+        1.414,
+        1.45,
+        2.15
+      ],
+      "triangles": 308
+    },
+    "TrimRing": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.75,
+        -1.05
+      ],
+      "size": [
+        1.462,
+        1.5,
+        0.08
+      ],
+      "triangles": 52
+    },
+    "Case_Ribs": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.55,
+        0.5
+      ],
+      "size": [
+        1.0,
+        0.9,
+        0.63
+      ],
+      "triangles": 36
+    },
+    "TailShaft": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.55,
+        1.2
+      ],
+      "size": [
+        0.35,
+        0.35,
+        0.5
+      ],
+      "triangles": 28
+    },
+    "BrandPlate": {
+      "role": "Brand",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.49,
+        0.6,
+        0.55
+      ],
+      "size": [
+        0.06,
+        0.35,
+        0.8
+      ],
+      "triangles": 12
+    },
+    "ShifterBoot": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.95,
+        0.53
+      ],
+      "size": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "triangles": 44
+    },
+    "ShiftLever": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.225,
+        0.48
+      ],
+      "size": [
+        0.104,
+        0.571,
+        0.218
+      ],
+      "triangles": 20
+    },
+    "ShiftKnob": {
+      "role": "Brand",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        0.43
+      ],
+      "size": [
+        0.34,
+        0.323,
+        0.323
+      ],
+      "triangles": 64
+    }
+  },
+  "extra": {
+    "socket": "Gearbox",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_gearbox_6spd.fbx"
+}
