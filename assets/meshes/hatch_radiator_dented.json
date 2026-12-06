@@ -1,0 +1,138 @@
+{
+  "asset": "hatch_radiator_dented",
+  "pivot": "bottom centre (mounting point), core faces -Z",
+  "triangles": 452,
+  "meshes": {
+    "Tanks": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "size": [
+        3.4,
+        1.8,
+        0.48
+      ],
+      "triangles": 232
+    },
+    "Core": {
+      "role": "Plain",
+      "color": [
+        52,
+        54,
+        60
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "size": [
+        3.16,
+        1.24,
+        0.38
+      ],
+      "triangles": 44
+    },
+    "SideBrackets": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.9,
+        0.0
+      ],
+      "size": [
+        3.44,
+        1.8,
+        0.5
+      ],
+      "triangles": 88
+    },
+    "Dent": {
+      "role": "Plain",
+      "color": [
+        118,
+        64,
+        40
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        0.17,
+        0.81,
+        -0.22
+      ],
+      "size": [
+        0.901,
+        0.823,
+        0.05
+      ],
+      "triangles": 12
+    },
+    "Cap": {
+      "role": "Brand",
+      "color": [
+        70,
+        72,
+        80
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        1.088,
+        1.86,
+        0.0
+      ],
+      "size": [
+        0.35,
+        0.12,
+        0.333
+      ],
+      "triangles": 36
+    },
+    "Hoses": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.003,
+        0.925,
+        0.69
+      ],
+      "size": [
+        2.256,
+        1.728,
+        1.151
+      ],
+      "triangles": 40
+    }
+  },
+  "extra": {
+    "socket": "Radiator",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_radiator_dented.fbx"
+}
