@@ -5,19 +5,19 @@
             that any two tow trucks can pull). Two players hook up their tow trucks, hold
             "Secure chains" at the same time within 20 studs, and the haul goes to the garage of
             the player who hooked up first. There, both get their own 5-8 part loot roll with
-            rarity odds one step better.
+            rarity odds one step better. Hooking needs your tow truck's hitch at the bus's front
+            tow point; securing hitches both trucks through TowService, and they pull it home.
   Doc:      Development guideline, section 6.2 Heavy Hauls
-  Uses:     DataService, EconomyService, InventoryService, ClientStateService, AnalyticsService,
+  Uses:     DataService, EconomyService, InventoryService, ClientStateService, AnalyticsService, TowService,
             HeavyHaulRules, LootRoll, Progression, RateLimiter, Graybox/HeavyHaulWorld,
-            Config/HeavyHauls, Config/Rarities
+            Config/HeavyHauls, Config/Towing, Config/Rarities
   Used by:  HeavyHaulController (client), Remotes.HeavyHaul_*
   Remotes:  HeavyHaul_Status, HeavyHaul_Announced (server -> all), HeavyHaul_RequestStatus.
             Hooking and securing are server-side ProximityPrompt events, so no client remote can
             fake them (section 13).
   Studio:   Workspace/Zones/*/HeavyHaulSpawnPoints (tag: HeavyHaulSpawn); the live haul is
             Workspace/HeavyHauls/HeavyHaul_Bus
-  Notes:    STAND-IN TOWING (guess, see Config/HeavyHauls): there is no drivable tow truck yet, so
-            once secured the bus rolls itself to the garage while both hooked players escort it.
+  Notes:    The bus is ONE part (Body) with the TowPoint attachment and both prompts at its front.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -29,6 +29,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local HeavyHauls = require(Shared.Config.HeavyHauls)
+local Towing = require(Shared.Config.Towing)
 local Rarities = require(Shared.Config.Rarities)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -43,10 +44,12 @@ local EconomyService = require(script.Parent.EconomyService)
 local InventoryService = require(script.Parent.InventoryService)
 local ClientStateService = require(script.Parent.ClientStateService)
 local AnalyticsService = require(script.Parent.AnalyticsService)
+local TowService = require(script.Parent.TowService)
 
 local SPAWN_TAG = "HeavyHaulSpawn"
 local PLOT_TAG = "GaragePlot"
 local SEEN_CHECK_SECONDS = 1
+local TOW_POINT_NAME = "TowPoint"
 
 type Active = {
 	Id: string,
@@ -54,9 +57,10 @@ type Active = {
 	Model: Model,
 	Body: BasePart,
 	Marker: TextLabel,
-	Home: CFrame, -- where it spawned; it goes back here if a tow is abandoned
+	TowPoint: Attachment,
+	Home: CFrame, -- where it spawned; it goes back here if it's abandoned
 	ZoneName: string,
-	PausedSince: number?,
+	AwaySince: number?, -- standing away from Home with nobody hitched (abandon timer)
 	Seen: { [Player]: boolean },
 }
 
@@ -68,6 +72,23 @@ local HeavyHaulService = {}
 
 local function haulType(): HeavyHauls.HaulType
 	return HeavyHauls.Types[HeavyHauls.VERSION_1_TYPE]
+end
+
+local function registerTow(current: Active)
+	local kind = Towing.Kinds[haulType().Id]
+	TowService.Register(current.Body, current.TowPoint, {
+		RequiredTier = haulType().RequiredTowTruckTier,
+		MaxHitches = haulType().HooksNeeded,
+		Mass = kind.Mass,
+		ButtonHitch = false, -- only Secure chains hitches the bus, never the H button
+	})
+end
+
+-- Holds the bus still where it is (nobody pulling it)
+local function park(current: Active)
+	current.Body.Anchored = true
+	current.Body.AssemblyLinearVelocity = Vector3.zero
+	current.Body.AssemblyAngularVelocity = Vector3.zero
 end
 
 local function rootOf(player: Player): BasePart?
@@ -116,7 +137,6 @@ function HeavyHaulService.GetStatus(): Types.HaulStatus
 		Hooked = hooked,
 		HooksNeeded = HeavyHaulRules.HooksNeeded(current.Haul),
 		Destination = if destination then displayName(destination) else nil,
-		Paused = current.Haul.Phase == "Towing" and current.PausedSince ~= nil,
 	}
 end
 
@@ -127,9 +147,7 @@ local function broadcast()
 	if current then
 		local needed = status.HooksNeeded
 		if status.Phase == "Towing" then
-			current.Marker.Text = if status.Paused
-				then `HEAVY HAUL · {status.TypeName}\nWaiting for both escorts`
-				else `HEAVY HAUL · {status.TypeName}\nOn its way to {status.Destination}'s garage`
+			current.Marker.Text = `HEAVY HAUL · {status.TypeName}\nOn its way to {status.Destination}'s garage`
 		else
 			current.Marker.Text =
 				`HEAVY HAUL · {status.TypeName}\nNeeds {needed} players · tow trucks {#status.Hooked}/{needed}`
@@ -138,25 +156,19 @@ local function broadcast()
 	Remotes.GetEvent(Remotes.Events.HeavyHaul_Status):FireAllClients(status)
 end
 
-local function setTowing(current: Active, towing: boolean)
-	for _, child in current.Model:GetDescendants() do
-		if child:IsA("BasePart") then
-			child.CanCollide = not towing -- don't shove players or cars while it rolls
-		end
-	end
-end
-
 local function resetToHome(current: Active, reason: string)
 	for _, userId in current.Haul.Hooks do
 		local player = Players:GetPlayerByUserId(userId)
-		if player then
+		if player and reason ~= "" then
 			ClientStateService.Toast(player, reason)
 		end
 	end
 	current.Haul = HeavyHaulRules.New(current.Haul.TypeId)
-	current.PausedSince = nil
+	current.AwaySince = nil
+	TowService.Unregister(current.Body) -- unhitches any truck still on it
+	park(current)
 	current.Model:PivotTo(current.Home)
-	setTowing(current, false)
+	registerTow(current)
 	broadcast()
 end
 
@@ -164,6 +176,7 @@ local function despawn()
 	local current = active
 	active = nil
 	if current then
+		TowService.Unregister(current.Body)
 		current.Model:Destroy()
 	end
 	broadcast()
@@ -198,6 +211,7 @@ local function giveLoot(player: Player, current: Active)
 			end)
 			if part.Rarity == legendaryId then
 				announced:FireAllClients(player.DisplayName, part.ItemId)
+				AnalyticsService.LegendaryFound(player, part.ItemId, "HeavyHaul")
 			end
 		else
 			-- GUESS: storage full = the part is scrapped for cash, so a full garage loses nothing
@@ -217,13 +231,15 @@ end
 
 local function deliver(current: Active)
 	print(`[HeavyHaulService] Haul {current.Id} delivered`)
+	current.Haul.Phase = "Delivered" -- before Unregister, so onUnhitched ignores the unhitches
+	TowService.Unregister(current.Body)
+	park(current)
 	for _, userId in current.Haul.Hooks do
 		local player = Players:GetPlayerByUserId(userId)
 		if player then
 			giveLoot(player, current)
 		end
 	end
-	current.Haul.Phase = "Delivered"
 	task.delay(1, function()
 		if active == current then
 			despawn()
@@ -242,6 +258,10 @@ local function onHook(player: Player)
 		HeavyHaulRules.Unhook(current.Haul, player.UserId)
 		ClientStateService.Toast(player, "Tow truck unhooked")
 		broadcast()
+		return
+	end
+	if TowService.HitchDistance(player, current.Body) > Towing.HITCH_DISTANCE then
+		ClientStateService.Toast(player, "Back your tow truck's hitch up to the bus's front tow point")
 		return
 	end
 	local ok, reason = HeavyHaulRules.TryHook(current.Haul, player.UserId, data.TowTruckTier)
@@ -290,13 +310,34 @@ local function onSecure(player: Player)
 		resetToHome(current, "No garage to tow it to")
 		return
 	end
-	setTowing(current, true)
+	-- Hitch both trucks. If either can't (moved away, truck put back), nothing stays hitched.
+	for _, userId in table.clone(current.Haul.Hooks) do
+		local hooked = Players:GetPlayerByUserId(userId)
+		local hitched: boolean, why: string? = false, "left the game"
+		if hooked then
+			hitched, why = TowService.Hitch(hooked, current.Body)
+		end
+		if not hitched then
+			for _, other in table.clone(current.Haul.Hooks) do
+				local otherPlayer = Players:GetPlayerByUserId(other)
+				if otherPlayer then
+					TowService.Unhitch(otherPlayer)
+					ClientStateService.Toast(otherPlayer, `Couldn't hitch: {why or "try again"}`)
+				end
+			end
+			HeavyHaulRules.BackToWaiting(current.Haul)
+			park(current)
+			broadcast()
+			return
+		end
+	end
+	current.AwaySince = nil
 	for _, userId in current.Haul.Hooks do
 		local hooked = Players:GetPlayerByUserId(userId)
 		if hooked then
 			ClientStateService.Toast(
 				hooked,
-				`Chains secured! Escort the {haulType().DisplayName} to {displayName(destination)}'s garage`
+				`Chains secured! Pull the {haulType().DisplayName} to {displayName(destination)}'s garage together`
 			)
 			AnalyticsService.CrewHaul(hooked, current.Id, "SecondPlayerJoined")
 		end
@@ -304,7 +345,7 @@ local function onSecure(player: Player)
 	broadcast()
 end
 
-local function buildModel(home: CFrame): (Model, BasePart, TextLabel)
+local function buildModel(home: CFrame): (Model, BasePart, TextLabel, Attachment)
 	local spec = haulType()
 	local model = Instance.new("Model")
 	model.Name = `HeavyHaul_{spec.DisplayName}`
@@ -320,26 +361,33 @@ local function buildModel(home: CFrame): (Model, BasePart, TextLabel)
 	body.Parent = model
 	model.PrimaryPart = body
 
+	-- Front centre (LookVector side), near hitch-ball height: both tow bars connect here, and the
+	-- prompts sit here so a driver backing up to it can reach them from the truck.
+	local towPoint = Instance.new("Attachment")
+	towPoint.Name = TOW_POINT_NAME
+	towPoint.Position = Vector3.new(0, -spec.Size.Y / 2 + HeavyHauls.TOW_POINT_HEIGHT, -spec.Size.Z / 2)
+	towPoint.Parent = body
+
 	local hook = Instance.new("ProximityPrompt")
 	hook.Name = "HookPrompt"
 	hook.ActionText = "Hook tow truck"
 	hook.ObjectText = `Heavy Haul: {spec.DisplayName}`
 	hook.HoldDuration = HeavyHauls.HOOK_HOLD_SECONDS
-	hook.MaxActivationDistance = HeavyHauls.PROMPT_DISTANCE + spec.Size.Z / 2
+	hook.MaxActivationDistance = HeavyHauls.PROMPT_DISTANCE
 	hook.RequiresLineOfSight = false
 	hook.KeyboardKeyCode = Enum.KeyCode.E
-	hook.Parent = body
+	hook.Parent = towPoint
 
 	local secure = Instance.new("ProximityPrompt")
 	secure.Name = "SecurePrompt"
 	secure.ActionText = "Secure chains"
 	secure.ObjectText = "Both players hold together"
 	secure.HoldDuration = HeavyHauls.SECURE_HOLD_SECONDS
-	secure.MaxActivationDistance = HeavyHauls.PROMPT_DISTANCE + spec.Size.Z / 2
+	secure.MaxActivationDistance = HeavyHauls.PROMPT_DISTANCE
 	secure.RequiresLineOfSight = false
 	secure.KeyboardKeyCode = Enum.KeyCode.F
 	secure.UIOffset = Vector2.new(0, 80) -- so the two prompts don't overlap
-	secure.Parent = body
+	secure.Parent = towPoint
 
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "HeavyHaulMarker"
@@ -357,7 +405,7 @@ local function buildModel(home: CFrame): (Model, BasePart, TextLabel)
 	marker.TextScaled = true
 	marker.Parent = billboard
 
-	return model, body, marker
+	return model, body, marker, towPoint
 end
 
 local function spawnHaul()
@@ -381,7 +429,7 @@ local function spawnHaul()
 		folder.Name = "HeavyHauls"
 		folder.Parent = Workspace
 	end
-	local model, body, marker = buildModel(top)
+	local model, body, marker, towPoint = buildModel(top)
 	model.Parent = folder
 
 	local current: Active = {
@@ -390,15 +438,17 @@ local function spawnHaul()
 		Model = model,
 		Body = body,
 		Marker = marker,
+		TowPoint = towPoint,
 		Home = top,
 		ZoneName = zoneNameOf(point),
-		PausedSince = nil,
+		AwaySince = nil,
 		Seen = {},
 	}
 	active = current
+	registerTow(current)
 
-	local hookPrompt = body:FindFirstChild("HookPrompt") :: ProximityPrompt
-	local securePrompt = body:FindFirstChild("SecurePrompt") :: ProximityPrompt
+	local hookPrompt = towPoint:FindFirstChild("HookPrompt") :: ProximityPrompt
+	local securePrompt = towPoint:FindFirstChild("SecurePrompt") :: ProximityPrompt
 	hookPrompt.Triggered:Connect(function(player)
 		if active == current then
 			onHook(player)
@@ -436,9 +486,25 @@ local function onSpawnTimer()
 	end
 end
 
-local function step(dt: number)
+-- Runs every CHECK_INTERVAL: delivery, a lost destination, and the abandon timer.
+local function checkTow()
 	local current = active
-	if not current or current.Haul.Phase ~= "Towing" then
+	if not current then
+		return
+	end
+	if current.Haul.Phase == "Waiting" then
+		local away = (current.Body.Position - current.Home.Position).Magnitude > 10
+		if away and #current.Haul.Hooks == 0 then
+			current.AwaySince = current.AwaySince or os.clock()
+			if os.clock() - (current.AwaySince :: number) > HeavyHauls.ABANDON_SECONDS then
+				resetToHome(current, "")
+			end
+		else
+			current.AwaySince = nil
+		end
+		return
+	end
+	if current.Haul.Phase ~= "Towing" then
 		return
 	end
 	local destination = HeavyHaulRules.Destination(current.Haul)
@@ -447,43 +513,44 @@ local function step(dt: number)
 		resetToHome(current, "The garage owner left: the haul went back")
 		return
 	end
-
 	local busPosition = current.Body.Position
-	local distances: { [number]: number? } = {}
-	for _, userId in current.Haul.Hooks do
-		local player = Players:GetPlayerByUserId(userId)
-		local root = player and rootOf(player)
-		distances[userId] = if root then (root.Position - busPosition).Magnitude else nil
-	end
-
-	if not HeavyHaulRules.EscortOk(current.Haul, distances) then
-		if current.PausedSince == nil then
-			current.PausedSince = os.clock()
-			broadcast()
-		elseif os.clock() - current.PausedSince > HeavyHauls.ABANDON_SECONDS then
-			resetToHome(current, "The haul was left behind and went back to the yard")
-		end
+	if current.Body.Position.Y < -60 then
+		resetToHome(current, "The haul fell off the world and went back to the yard")
 		return
 	end
-	if current.PausedSince ~= nil then
-		current.PausedSince = nil
-		broadcast()
-	end
-
-	local flatTarget = Vector3.new(plot.Position.X, busPosition.Y, plot.Position.Z)
-	local offset = flatTarget - busPosition
-	if offset.Magnitude <= HeavyHauls.ARRIVE_DISTANCE then
+	local flat = Vector3.new(plot.Position.X - busPosition.X, 0, plot.Position.Z - busPosition.Z)
+	if flat.Magnitude <= HeavyHauls.ARRIVE_DISTANCE then
 		deliver(current)
 		broadcast()
 		return
 	end
-	local direction = offset.Unit
-	local nextPosition = busPosition + direction * math.min(HeavyHauls.TOW_SPEED * dt, offset.Magnitude)
-	current.Model:PivotTo(CFrame.lookAt(nextPosition, nextPosition + direction))
-	if os.clock() - lastMoveBroadcast > 1 then -- HUD distance stays roughly right while it rolls
+	if os.clock() - lastMoveBroadcast > 1 then -- HUD distance stays roughly right while it moves
 		lastMoveBroadcast = os.clock()
 		broadcast()
 	end
+end
+
+-- Section 6.2: the tow needs both trucks. If one unhitches (H, truck put back, left the game),
+-- the other is unhitched too and the bus waits where it is for both to hook up again.
+local function onUnhitched(player: Player, body: BasePart)
+	local current = active
+	if not current or current.Body ~= body or current.Haul.Phase ~= "Towing" then
+		return
+	end
+	if not HeavyHaulRules.IsHooked(current.Haul, player.UserId) then
+		return
+	end
+	local hooks = table.clone(current.Haul.Hooks)
+	HeavyHaulRules.BackToWaiting(current.Haul)
+	for _, userId in hooks do
+		local other = Players:GetPlayerByUserId(userId)
+		if other then
+			TowService.Unhitch(other)
+			ClientStateService.Toast(other, "A tow truck came off: both hook up and secure the chains again")
+		end
+	end
+	park(current)
+	broadcast()
 end
 
 local function checkSeen()
@@ -491,16 +558,13 @@ local function checkSeen()
 	if not current then
 		return
 	end
-	-- GUESS: before securing, a hooked player who walks away (or dies) is unhooked again
+	-- GUESS: before securing, a hooked truck that drives off (or is put back) is unhooked again
 	if current.Haul.Phase == "Waiting" then
 		for _, userId in table.clone(current.Haul.Hooks) do
 			local player = Players:GetPlayerByUserId(userId)
-			local root = player and rootOf(player)
-			if
-				player and (not root or (root.Position - current.Body.Position).Magnitude > HeavyHauls.ESCORT_RADIUS)
-			then
+			if player and TowService.HitchDistance(player, current.Body) > HeavyHauls.UNHOOK_DISTANCE then
 				HeavyHaulRules.Unhook(current.Haul, userId)
-				ClientStateService.Toast(player, "You walked away: tow truck unhooked")
+				ClientStateService.Toast(player, "Your tow truck moved away: unhooked")
 				broadcast()
 			end
 		end
@@ -528,8 +592,18 @@ local function onPlayerRemoving(player: Player)
 		return
 	end
 	if current.Haul.Phase == "Towing" then
-		HeavyHaulRules.Unhook(current.Haul, player.UserId)
-		resetToHome(current, `{player.DisplayName} left: the haul went back to the yard`)
+		-- TowService unhitches their truck too; onUnhitched would also catch it
+		local hooks = table.clone(current.Haul.Hooks)
+		HeavyHaulRules.BackToWaiting(current.Haul)
+		for _, userId in hooks do
+			local other = Players:GetPlayerByUserId(userId)
+			if other and other ~= player then
+				TowService.Unhitch(other)
+				ClientStateService.Toast(other, `{player.DisplayName} left: find a new partner to tow it`)
+			end
+		end
+		park(current)
+		broadcast()
 	elseif current.Haul.Phase == "Waiting" then
 		HeavyHaulRules.Unhook(current.Haul, player.UserId)
 		broadcast()
@@ -548,7 +622,13 @@ function HeavyHaulService.Start()
 		return HeavyHaulService.GetStatus()
 	end
 	Players.PlayerRemoving:Connect(onPlayerRemoving)
-	RunService.Heartbeat:Connect(step)
+	TowService.OnUnhitched(onUnhitched)
+	task.spawn(function()
+		while true do
+			task.wait(HeavyHauls.CHECK_INTERVAL)
+			checkTow()
+		end
+	end)
 
 	task.spawn(function()
 		local firstDelay = if RunService:IsStudio()

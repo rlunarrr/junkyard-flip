@@ -27,6 +27,27 @@ export type Referral = {
 	Done: boolean,
 }
 
+-- Robux purchase counters (DataSchema.CountPurchase), for the "share of players who buy" metric
+export type PurchaseStats = {
+	Count: number,
+	RobuxSpent: number,
+	FirstAt: number, -- os.time(), 0 = never bought
+	LastAt: number,
+	ByProduct: { [string]: number }, -- [product key] = times bought
+}
+
+-- Lifetime counters (DataService and AnalyticsService keep them)
+export type PlayerStats = {
+	FirstJoinAt: number, -- os.time() of the first session
+	LastJoinAt: number,
+	Sessions: number,
+	PlaySeconds: number,
+	VehiclesSold: number,
+	InvitesSent: number,
+	HaulsDelivered: number,
+	LegendariesFound: number,
+}
+
 export type PlayerData = {
 	DataVersion: number,
 	Cash: number,
@@ -41,9 +62,12 @@ export type PlayerData = {
 	KeptVehicles: { [string]: any },
 	Repairs: { [string]: number },
 	Collection: { [string]: boolean },
-	Passes: { [string]: boolean },
-	PurchaseIds: { string },
+	Passes: { [string]: boolean }, -- cache of owned game passes; ShopService re-checks on join
+	PurchaseIds: { string }, -- newest processed receipt ids (DataSchema.MAX_PURCHASE_IDS)
 	StarterPackBought: boolean,
+	Cosmetics: { [string]: boolean }, -- [cosmetic id] = owned (Robux paints, wraps, horns)
+	RedeemedCodes: { [string]: boolean }, -- [CODE] = used (shop Codes tab)
+	Purchases: PurchaseStats,
 	Tickets: { GoldenPile: number, BarnFindKey: number },
 	ReferralRewardsThisWeek: number, -- inviter rewards given this week (section 6.3 cap)
 	ReferralWeekStart: number, -- week index (Lib/Referral.WeekIndex) the count above belongs to
@@ -51,7 +75,8 @@ export type PlayerData = {
 	Vouchers: { [string]: number }, -- [voucher id] = uses left (invitee: Flatbed 50% off)
 	RebirthCount: number,
 	Settings: { Music: number, Sfx: number },
-	Onboarding: { GuaranteedSearchesLeft: number },
+	Onboarding: { GuaranteedSearchesLeft: number, FunnelDone: { [string]: boolean } }, -- Onboarding funnel steps already logged
+	Stats: PlayerStats,
 }
 
 export type PriceBreakdown = {
@@ -60,6 +85,7 @@ export type PriceBreakdown = {
 	SetBonus: number,
 	Demand: number,
 	CrewBoost: number,
+	Paid: number, -- Robux sell bonus: Cash Rush x VIP Lot, 1 - 2 (ShopRules.PaidSellMultiplier)
 	Total: number,
 	Complete: boolean,
 	MissingSockets: { string },
@@ -109,6 +135,16 @@ export type ClientState = {
 	GoldenPileTickets: number,
 	GoldenPileArmed: boolean, -- the next pile search uses a ticket
 	FlatbedVoucher: boolean, -- invitee reward still unused
+	Shop: ClientShop,
+}
+
+-- Shop screen state (section 12). Cash Rush is server-wide: Workspace attributes, not here.
+export type ClientShop = {
+	Passes: { [string]: boolean }, -- every pass the player has, bundle contents included
+	OwnedPaints: { [string]: boolean }, -- premium paints (Config/Shop.PremiumPaints)
+	StarterPackVisible: boolean, -- not bought and inside the first 24 hours
+	FirstSaleDone: boolean, -- the Starter Pack card never pops up before the first sale
+	DataSafe: boolean, -- false: profile is in read-only fallback, purchases are blocked
 }
 
 -- Crew Boost for the HUD badge and crew panel (section 6.1, 10.3)
@@ -127,7 +163,6 @@ export type HaulStatus = {
 	Hooked: { string }, -- display names in hook order
 	HooksNeeded: number,
 	Destination: string?, -- display name of the garage owner
-	Paused: boolean?, -- towing, but a hooked player is too far away
 }
 
 -- Drag strip messages to the racer (DragStripService -> DriveController)

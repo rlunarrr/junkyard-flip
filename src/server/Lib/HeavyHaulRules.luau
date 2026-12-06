@@ -123,19 +123,25 @@ function HeavyHaulRules.Destination(haul: Haul): number?
 	return haul.Hooks[1]
 end
 
--- Towing only moves while every hooked player is close enough. distances[i] is nil if a player
--- has left or has no character.
-function HeavyHaulRules.EscortOk(haul: Haul, distances: { [number]: number? }): boolean
+-- Towing goes on only while every hooked player's truck is still hitched (TowService.GetHitched).
+function HeavyHaulRules.AllHitched(haul: Haul, hitched: { number }): boolean
 	if #haul.Hooks < HeavyHaulRules.HooksNeeded(haul) then
 		return false
 	end
 	for _, userId in haul.Hooks do
-		local distance = distances[userId]
-		if distance == nil or distance > HeavyHauls.ESCORT_RADIUS then
+		if not table.find(hitched, userId) then
 			return false
 		end
 	end
 	return true
+end
+
+-- A tow that lost a truck goes back to hooking up, where the bus stands now.
+function HeavyHaulRules.BackToWaiting(haul: Haul)
+	haul.Phase = "Waiting"
+	haul.Hooks = {}
+	haul.Holding = {}
+	haul.Finished = {}
 end
 
 function HeavyHaulRules.BumpRarity(rarity: number, steps: number): number

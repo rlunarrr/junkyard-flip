@@ -25,6 +25,7 @@ local EVENTS = {
 	HeavyHaul_Status = "HeavyHaul_Status", -- (status: HaulStatus) to ALL, whenever the haul changes
 	HeavyHaul_Announced = "HeavyHaul_Announced", -- (typeName: string, zoneName: string) to ALL, fixed chat template
 	Build_StateChanged = "Build_StateChanged", -- (state: BuildRules.BuildState) to the plot owner only
+	Shop_CashRushStarted = "Shop_CashRushStarted", -- (buyerName: string, secondsLeft: number) to ALL, fixed chat template
 }
 
 -- Client -> server requests. Every handler validates its arguments (section 13).
@@ -56,6 +57,11 @@ local FUNCTIONS = {
 	Build_Fill = "Build_Fill", -- (pieceId, x1, z1, x2, z2) -> (ok, message?) floor fill
 	Build_Undo = "Build_Undo", -- () -> (ok, message?)
 	Build_Redo = "Build_Redo", -- () -> (ok, message?)
+	-- Shop (section 12). The server prompts the purchase; only ProcessReceipt grants products.
+	Shop_Prompt = "Shop_Prompt", -- (kind: "Pass" | "Product", key: string) -> (ok, message?)
+	Shop_RedeemCode = "Shop_RedeemCode", -- (code: string) -> (ok, message?)
+	Shop_ApplyPaint = "Shop_ApplyPaint", -- (lift: string, paintId: string) -> (ok, message?) owned premium paint
+	Shop_Track = "Shop_Track", -- (step: "OpenedShop" | "ViewedProduct", key: string?) -> (ok) Shop funnel analytics
 }
 
 local Remotes = {

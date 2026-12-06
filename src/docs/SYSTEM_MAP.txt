@@ -19,13 +19,23 @@ PROJECT SETUP  (doc: section 2)
   Tooling:     rokit.toml, wally.toml, selene.toml, stylua.toml, .luaurc (strict)
   Studio:      ReplicatedStorage/Remotes (runtime)
 
-DATA  (doc: section 3, Saving)
-  What:        Player profiles with ProfileStore: session lock, auto-save, template, migrations
-  Server:      src/server/Services/DataService.luau
-  Config:      src/shared/Config/Game.luau  (SAVING_ENABLED = false -> ProfileStore Mock store)
-  Types:       src/shared/Types.luau (PlayerData)
+DATA  (doc: section 3, Saving; 12.2 receipts)
+  What:        Live saving with ProfileStore: session lock, auto-save, save on leave/shutdown.
+               Every load runs DataSchema: Migrate (refuses newer data) -> Reconcile -> Repair.
+               Load timeout -> "couldn't load" screen + kick, nothing written. Lifetime Stats.
+               Developer product receipts granted once and confirmed saved (ProcessPurchase).
+  Server:      src/server/Services/DataService.luau, src/server/Lib/DataSchema.luau (pure: template,
+               VERSION, migrations, repair, receipt log)
+  Client:      src/client/Controllers/DataStatusController.luau (loading / failed cover)
+  Config:      src/shared/Config/Game.luau  (SAVING_ENABLED, PROFILE_STORE_NAME, USE_MOCK_STORE_IN_STUDIO,
+               DATA_LOAD_TIMEOUT)
+  Types:       src/shared/Types.luau (PlayerData, PlayerStats, PurchaseStats)
   Package:     ServerStorage/ServerPackages/ProfileStore  (wally: lm-loleris/profilestore)
-  API:         DataService.Get, OnLoaded, OnChanged, MarkChanged
+  API:         DataService.Get, WaitForProfile, IsDataSafe, IsMock, OnLoaded, OnChanged, MarkChanged,
+               OnDataEvent, ProcessPurchase, SaveNow, GetPlaySeconds, SendMessage, OnMessage
+  Studio:      Player attribute DataStatus (Loading | Ready | Failed); DataStore PlayerData_v1
+  Tests:       Tests/DataTests (Studio + offline), tools/offline/DataServiceOffline.luau (fake ProfileStore)
+  Docs:        docs/LIVE_SAVING_AND_ANALYTICS.md (Studio settings, test steps, erasure: tools/erase_player.py)
 
 ECONOMY  (doc: section 3, Economy rules)
   What:        The ONLY place cash changes; logs AnalyticsService economy events
@@ -165,12 +175,17 @@ REVEAL EFFECTS  (doc: section 11.1, 6.5 Legendary find)
   Remotes:     Scavenge_PartRevealed, Scavenge_LegendaryAnnounced
   Studio:      Workspace/ClientEffects (client-only parts)
 
-ANALYTICS / PLAYTEST TIMER  (doc: section 15.1; Investment, Prototype go criteria)
-  What:        Wrapper for all analytics. Economy events; Onboarding funnel steps 1-6
-               (Joined, FirstPileSearched, FirstPartFitted, FirstVehicleSold, FirstUpgrade,
-               Played10Min). Each step also prints "[Playtest] <name>: <step> at <n> s" to Output.
+ANALYTICS / PLAYTEST TIMER  (doc: section 15.1; Launch plan, Numbers to watch)
+  What:        Wrapper for all analytics, with a per-minute budget. Onboarding funnel 1-7 (new players,
+               each step once ever, saved in Onboarding.FunnelDone), Shop funnel, CrewHaul funnel,
+               Garage progression, economy events (field: vehicle class), custom events (InviteSent,
+               JoinSource, VehicleSold, LegendaryFound, HeavyHaulDelivered, RobuxPurchase,
+               FirstPurchase, RebirthDone, TradeCompleted, DataLoadFailed, DataRepaired).
+               Steps also print "[Playtest] <name>: <step> at <n> s" to Output.
   Server:      src/server/Services/AnalyticsService.luau
-  Used by:     EconomyService, ScavengeService, VehicleService, GarageService
+  Used by:     EconomyService, ScavengeService, VehicleService, GarageService, ReferralService,
+               HeavyHaulService, ShopService (Shop funnel steps 1-3), DataService events
+  Docs:        docs/LIVE_SAVING_AND_ANALYTICS.md (metric -> dashboard table)
 
 CASH FEEDBACK  (doc: section 10.1 Motion, 4.4 step 2)
   What:        Cash counts up instead of jumping; "+$N" floats up on every cash gain
@@ -276,22 +291,26 @@ CREW BOOST  (doc: section 6.1)
 
 HEAVY HAULS  (doc: section 6.2)
   What:        2-player towing of a heavy wreck every 10 minutes (bus in v1, any 2 tow trucks).
-               Hook tow truck (E) -> both hold Secure chains (F) together within 20 studs ->
-               bus goes to the first hooker's garage -> each player gets 5-8 parts, one rarity up
+               Back your tow truck's hitch to the bus's front TowPoint, Hook tow truck (E) -> both
+               hold Secure chains (F) together within 20 studs -> both trucks hitched (TowService)
+               -> pull it to the first hooker's garage -> each player gets 5-8 parts, one rarity up
   Server:      src/server/Services/HeavyHaulService.luau,
-               src/server/Lib/HeavyHaulRules.luau (pure: hooks, securing, escort, loot),
+               src/server/Lib/HeavyHaulRules.luau (pure: hooks, securing, both-hitched check, loot),
                src/server/Graybox/HeavyHaulWorld.luau (fallback spawn points)
+  Uses:        TowService (Register, HitchDistance, Hitch, Unhitch, OnUnhitched, Unregister)
   Client:      src/client/Controllers/HeavyHaulController.luau (chat announcement, HUD card)
-  Config:      src/shared/Config/HeavyHauls.luau   (spawn interval, securing, towing, loot odds)
+  Config:      src/shared/Config/HeavyHauls.luau   (spawn interval, securing, loot odds),
+               Config/Towing (Kinds.bus Mass, HITCH_DISTANCE)
   Remotes:     HeavyHaul_Status, HeavyHaul_Announced (server -> all), HeavyHaul_RequestStatus.
                Hooking/securing are server-side ProximityPrompt events (no client remote),
                instead of the plan's HeavyHaul_SecureChains / HeavyHaul_Deliver remotes.
   Studio:      Workspace/Zones/*/HeavyHaulSpawnPoints  (tag: HeavyHaulSpawn; bus sits on top,
                facing LookVector). Live haul: Workspace/HeavyHauls/HeavyHaul_Bus
+               (Body/TowPoint attachment holds HookPrompt and SecurePrompt; tag Towable)
   UI:          Workspace/HeavyHauls/HeavyHaul_Bus/Body/HeavyHaulMarker (world marker),
                PlayerGui/CrewHUD/HeavyHaulCard
   Analytics:   CrewHaul funnel, HeavyHaulDelivered; cash source HeavyHaulScrap (storage full)
-  Subsystems:  Spawning, Chain securing, Towing (STAND-IN escort until drivable tow trucks),
+  Subsystems:  Spawning, Chain securing, Towing (two real tow trucks via TowService),
                Loot roll, World marker
 
 INVITE REWARDS  (doc: section 6.3)
@@ -350,7 +369,46 @@ TESTS  (doc: section 15.2)
                src/server/Tests/MapTests.luau (roads connected, grades, plots, drag strip flat, spawn)
                (all run on Play in Studio)
 
+SHOP / MONETIZATION  (doc: section 12, 10.3 Shop, 15.1 Shop funnel; business plan "Monetization")
+  What:        Robux shop. Passes: Bigger Garage (+1 lift above the level cap), Auto-Search Drone
+               (1 pile roll / 90 s), VIP Lot (sold cars shown by spawn, [VIP] chat tag, +10% sell),
+               Garage Bundle (all three + Black Gold paint). Products: Starter Pack (once, first
+               24 h), Cash Rush (2x sell prices for the whole server, 15 min, adds time when
+               stacked), premium paints. Codes tab (one use per player). Paid sell bonus capped 2x.
+  Shared:      src/shared/Config/Shop.luau (EVERY id, price, perk number, code, Studio flag)
+               src/shared/ShopRules.luau   (pure rules: passes incl. bundle, lift bonus, sell bonus,
+                                            Cash Rush time, Starter Pack window, grants, codes)
+               src/shared/Models/PaintFinish.luau (Neon/Foil finishes on Role=Paint parts)
+  Server:      src/server/Services/ShopService.luau (ProcessReceipt, pass checks, perks, prompts)
+               src/server/Graybox/ShopWorld.luau    (shop booth prompt, VIP Lot pads)
+  Client:      src/client/Controllers/ShopController.luau (shop panel, Starter Pack card, Cash Rush
+               banner + chat line, [VIP] chat tag via TextChatService.OnIncomingMessage, drones)
+  Hooks:       VehicleService.GetPrice (Paid multiplier), VehicleService.OnSold (VIP Lot),
+               BuildRules.LiftCap(level, extra) + VehicleService.ActiveLifts/BuildService (Bigger
+               Garage), ScavengeService.DroneSearch, Progression.CheckPaint (booth refuses premium)
+  Data:        PlayerData.Passes (cache, re-checked on join), Cosmetics (owned paints),
+               StarterPackBought, RedeemedCodes, PurchaseIds + Purchases (DataService owns these)
+  Remotes:     Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_Track, Shop_CashRushStarted (to all)
+  Studio:      Workspace attrs CashRushEndsAt (server time), CashRushBuyer; player attrs Pass_<Key>;
+               Workspace/Zones/Town/ShopStand/Booth/ShopPrompt; Workspace/Zones/Town/VipLot/Pad_N/VipCar;
+               Workspace/ClientEffects/Drone_<UserId>
+  UI:          PlayerGui/ShopGui/{ShopButton (until the HUD rail lands), ShopPanel, StarterOffer,
+               CashRushBanner}. Card buttons: BuyButton_<Key>
+  Tests:       src/server/Tests/ShopTests.luau (Studio, on Play)
+  Analytics:   Shop funnel (OpenedShop, ViewedProduct, PurchasePrompted, PurchaseGranted);
+               cash sources Shop_<ProductKey> (IAP), Code_<CODE>
+  Testing:     Config/Shop.STUDIO_FAKE_PURCHASES: in Studio, items whose id is 0 run a fake receipt
+               through the real grant code. STUDIO_OWNED_PASSES pretends you own passes.
+  SHOP_SETUP (Creator Dashboard > your experience > Monetization; paste each id into Config/Shop):
+    Passes (Monetization > Passes > Create a Pass, then set "Item for sale" and the price):
+      Bigger Garage 149, Auto-Search Drone 299, VIP Lot 499, Garage Bundle 1,299     -> Passes[n].Id
+    Developer products (Monetization > Developer Products > Create):
+      Starter Pack 99, Cash Rush 79                                                    -> Products[n].Id
+      Candy Apple 25, Midnight Purple 49, Pearl White 49, Chrome 99, Neon Lime 149,
+      Neon Pink 149                                                                    -> PremiumPaints[n].ProductId
+    Rust Orange and Black Gold are NOT products (Starter Pack / Bundle exclusives).
+
 NOT BUILT YET (version 1, after the prototype passes)
   Repair mini-game and long repairs (4.3), Build mode (5.3),
   drivable tow trucks (5.4), Map art pass and minimap fast travel (5.5, 9),
-  Crew Garage (6.4, month 2), Shop (12)
+  Crew Garage (6.4, month 2), Instant repair product (needs long repairs), wraps and horns

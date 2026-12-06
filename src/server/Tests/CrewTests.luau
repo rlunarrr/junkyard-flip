@@ -39,7 +39,7 @@ end
 
 local function makeData(): Types.PlayerData
 	return {
-		DataVersion = 1,
+		DataVersion = 2,
 		Cash = 0,
 		LifetimeEarned = 0,
 		GarageLevel = 1,
@@ -55,6 +55,9 @@ local function makeData(): Types.PlayerData
 		Passes = {},
 		PurchaseIds = {},
 		StarterPackBought = false,
+		Cosmetics = {},
+		RedeemedCodes = {},
+		Purchases = { Count = 0, RobuxSpent = 0, FirstAt = 0, LastAt = 0, ByProduct = {} },
 		Tickets = { GoldenPile = 0, BarnFindKey = 0 },
 		ReferralRewardsThisWeek = 0,
 		ReferralWeekStart = 0,
@@ -62,7 +65,17 @@ local function makeData(): Types.PlayerData
 		Vouchers = {},
 		RebirthCount = 0,
 		Settings = { Music = 0.6, Sfx = 0.8 },
-		Onboarding = { GuaranteedSearchesLeft = 0 },
+		Onboarding = { GuaranteedSearchesLeft = 0, FunnelDone = {} },
+		Stats = {
+			FirstJoinAt = 0,
+			LastJoinAt = 0,
+			Sessions = 0,
+			PlaySeconds = 0,
+			VehiclesSold = 0,
+			InvitesSent = 0,
+			HaulsDelivered = 0,
+			LegendariesFound = 0,
+		},
 	}
 end
 
@@ -220,10 +233,14 @@ local function testHeavyHaul()
 	check((HeavyHaulRules.TryHook(swap, 3, 1)), "after an unhook someone else can hook")
 	check(HeavyHaulRules.Destination(swap) == 2, "destination moves to the remaining first hooker")
 
-	-- Escort: both hooked players near the bus
-	check(HeavyHaulRules.EscortOk(haul, { [1] = 10, [2] = 30 }), "escort ok when both are close")
-	check(not HeavyHaulRules.EscortOk(haul, { [1] = 10, [2] = HeavyHauls.ESCORT_RADIUS + 1 }), "pauses when one is far")
-	check(not HeavyHaulRules.EscortOk(haul, { [1] = 10 }), "pauses when one has left")
+	-- Towing: both hooked trucks must stay hitched
+	check(HeavyHaulRules.AllHitched(haul, { 2, 1 }), "towing while both trucks are hitched")
+	check(not HeavyHaulRules.AllHitched(haul, { 1 }), "not towing when one truck unhitched")
+	check(not HeavyHaulRules.AllHitched(haul, { 1, 3 }), "a stranger's truck doesn't count")
+	check(not HeavyHaulRules.AllHitched(solo, { 1 }), "one hitched truck is never enough")
+	HeavyHaulRules.BackToWaiting(haul)
+	check(haul.Phase == "Waiting" and #haul.Hooks == 0, "a broken tow goes back to hooking up")
+	check((HeavyHaulRules.TryHook(haul, 1, 1)), "players can hook up again after a broken tow")
 
 	-- Loot: 5-8 parts, rarity one step better, only unlocked classes
 	local rng = Random.new(2026)

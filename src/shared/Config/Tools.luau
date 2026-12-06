@@ -5,12 +5,14 @@
             These are the extra cash sinks for garage levels 2-5 on top of upgrades and tow trucks.
   Doc:      Development guideline, section 3 (Economy rules: "sinks must match sources"),
             4.3 (Repair), 5.2 (repair bench Lv 2, paint booth Lv 4), 5.3 (Work pieces)
-  Uses:     nothing
+  Uses:     Config/Shop (premium paints)
   Used by:  Progression, UpgradeService, RepairService, GarageService, UIController
   Notes:    These are build pieces too (Config/Build, same id, price and level; BuildTests checks).
             Buying one here adds it to PlayerData.BuildInventory; it works once placed in build mode.
             Numbers marked GUESS are not in the plan or the sim. Tune them in playtests.
 ]]
+
+local Shop = require(script.Parent.Shop)
 
 export type Tool = {
 	Id: string, -- also the BuildInventory key
@@ -24,6 +26,9 @@ export type PaintColour = {
 	Id: string,
 	Name: string,
 	Color: Color3,
+	Material: Enum.Material?, -- premium finishes only
+	Reflectance: number?,
+	Premium: boolean?, -- Robux paint (Config/Shop): applied from the shop, never at the booth for cash
 }
 
 -- stylua: ignore
@@ -52,9 +57,21 @@ local PaintColours: { PaintColour } = {
 	{ Id = "white",  Name = "Snow White",   Color = Color3.fromRGB(240, 240, 240) },
 }
 
+-- Every paint a project can carry: cash colours plus premium (Robux) paints from Config/Shop,
+-- so the garage, drive and VIP Lot views can look any of them up by Project.Paint.
 local PaintById: { [string]: PaintColour } = {}
 for _, colour in PaintColours do
 	PaintById[colour.Id] = colour
+end
+for _, paint in Shop.PremiumPaints do
+	PaintById[paint.Id] = {
+		Id = paint.Id,
+		Name = paint.Name,
+		Color = paint.Color,
+		Material = paint.Material,
+		Reflectance = paint.Reflectance,
+		Premium = true,
+	}
 end
 
 return {
