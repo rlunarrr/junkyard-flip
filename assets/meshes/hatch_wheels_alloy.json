@@ -1,0 +1,180 @@
+{
+  "asset": "hatch_wheels_alloy",
+  "pivot": "hub centre, axle along X, outer face +X",
+  "triangles": 784,
+  "meshes": {
+    "Tyre": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.3,
+        2.9,
+        2.9
+      ],
+      "triangles": 256
+    },
+    "SidewallStripe": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.66,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.03,
+        2.48,
+        2.48
+      ],
+      "triangles": 128
+    },
+    "Rim_Barrel": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.145,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.89,
+        1.798,
+        1.798
+      ],
+      "triangles": 64
+    },
+    "Rim_Lip": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.65,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.14,
+        1.898,
+        1.898
+      ],
+      "triangles": 128
+    },
+    "Spokes": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.63,
+        0.054,
+        0.0
+      ],
+      "size": [
+        0.14,
+        1.631,
+        1.715
+      ],
+      "triangles": 60
+    },
+    "CentreCap": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.69,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.12,
+        0.449,
+        0.449
+      ],
+      "triangles": 44
+    },
+    "BrakeDisc": {
+      "role": "Plain",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.1,
+        1.438,
+        1.438
+      ],
+      "triangles": 60
+    },
+    "BrakeCaliper": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.38,
+        0.539,
+        -0.216
+      ],
+      "size": [
+        0.3,
+        0.5,
+        0.35
+      ],
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "socket": "Wheels",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_wheels_alloy.fbx"
+}

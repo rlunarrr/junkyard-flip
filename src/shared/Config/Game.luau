@@ -18,4 +18,12 @@ return {
 
 	-- Runs the loot-roll and price-formula checks (section 15.2) when you press Play in Studio.
 	RUN_TESTS_IN_STUDIO = true,
+
+	-- 3D models (src/shared/Models). MODEL_VIEWS swaps the graybox boxes on lifts, piles and
+	-- wrecks for the real models; USE_MESHES prefers the Blender meshes (loaded from
+	-- assets/mesh_manifest.json) over the part-built versions; SHOW_MODEL_GALLERY builds every
+	-- model in a showroom south of the map when you press Play in Studio (Workspace/ModelGallery).
+	MODEL_VIEWS = true,
+	USE_MESHES = true,
+	SHOW_MODEL_GALLERY = true,
 }

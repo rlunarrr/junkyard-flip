@@ -224,6 +224,35 @@ DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
                LightTree/Light_<lane>_<Amber1-3|Green|Red>, Leaderboard}
   UI:          PlayerGui/DriveHUD/DragPanel
 
+3D MODELS  (doc: sections 1 Quality standard, 4.2, 5.3, 8, 9.1, 9.2)
+  What:        Every game model, built two ways: detailed Blender meshes (preferred) and part-built
+               Luau versions (fallback, same pivots and sockets). One style kit for all of them.
+  Shared:      src/shared/Models/Kit.luau            (palette, brands, primitives, rarity look, weathering, weldTo)
+               src/shared/Models/VehicleLayouts.luau (THE CONTRACT: chassis space, wheels, seats, sockets)
+               src/shared/Models/CarBody.luau        (parametric car/truck body shells: Specs per model)
+               src/shared/Models/VehicleModels.luau  (car_hatch, car_pickup, bike_ebike, tow_rusty/flatbed/wrecker, wrecks)
+               src/shared/Models/PartModels.luau     (25 car parts + 12 e-bike parts; Catalogue = item id -> builder)
+               src/shared/Models/Assembler.luau      (body + fitted parts on sockets + ghosts on empty sockets)
+               src/shared/Models/PropModels.luau     (scrap piles, wrecks, crushed stack, tyres, drums, pallets)
+               src/shared/Models/PieceBuilders.luau  (36 garage build pieces) + Models/Pieces/<PieceId>.luau
+               src/shared/Models/MeshCache.luau      (builds a model from loaded Blender meshes)
+  Server:      src/server/Services/MeshLibraryService.luau (InsertService loads assetIds from the manifest)
+               src/server/Garage/ProjectCarView.luau  (project car + two-post lift on each garage lift pad)
+               src/server/Graybox/WorldDressing.luau  (piles/wrecks get a Visual model; yard set dressing)
+               src/server/Dev/ModelGallery.luau       (Studio-only showroom of every model)
+  Config:      src/shared/Config/Game.luau (MODEL_VIEWS, USE_MESHES, SHOW_MODEL_GALLERY)
+  Meshes:      tools/blender/*.py (build, export, render_preview, upload, manifest; see its README)
+               assets/meshes/*.fbx + .json, assets/previews/*.png, assets/mesh_assets.json,
+               assets/mesh_manifest.json -> ReplicatedStorage/MeshManifest (Rojo JSON module)
+  Studio:      ReplicatedStorage/MeshCache/<asset> (runtime), Workspace/ModelGallery (Studio),
+               Garage_<UserId>/LiftModel_N, ProjectCar_Lift_N/{Chassis,Shell,Parts,Interior}
+               Zones/Scrapyard/{ScrapPiles,Wrecks}/*/Visual, Zones/Scrapyard/Dressing
+  Pivots:      vehicles = chassis origin (between axles at axle height, forward -Z);
+               parts = mounting point (see PartModels header); props = ground centre;
+               build pieces = Root box centre (bottom on floor, front -Z, wall backs on +Z)
+  Roles:       attribute Role on parts: Paint, Metal, Trim (rarity colour), Brand, Glass, Light, Rubber;
+               build pieces also mark Paintable = true
+
 TESTS  (doc: section 15.2)
   What:        100,000 rarity rolls within 0.5 points of config; price formula known answers;
                progression rules (tuned costs, upgrade order, pickup unlock, tools, repair, paint,

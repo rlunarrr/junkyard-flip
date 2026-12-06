@@ -1,0 +1,138 @@
+{
+  "asset": "hatch_susp_coilovers",
+  "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+  "triangles": 792,
+  "meshes": {
+    "Damper_Body": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.481,
+        0.0
+      ],
+      "size": [
+        0.38,
+        0.962,
+        0.361
+      ],
+      "triangles": 36
+    },
+    "Damper_Rod": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.312,
+        0.0
+      ],
+      "size": [
+        0.15,
+        0.875,
+        0.15
+      ],
+      "triangles": 28
+    },
+    "SpringSeat": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.525,
+        0.0
+      ],
+      "size": [
+        0.95,
+        0.1,
+        0.926
+      ],
+      "triangles": 52
+    },
+    "Mounts": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.845,
+        0.0
+      ],
+      "size": [
+        0.95,
+        1.99,
+        0.926
+      ],
+      "triangles": 136
+    },
+    "Spring": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.102,
+        0.0
+      ],
+      "size": [
+        0.85,
+        1.085,
+        0.85
+      ],
+      "triangles": 388
+    },
+    "AdjustCollars": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.367,
+        0.0
+      ],
+      "size": [
+        0.6,
+        0.225,
+        0.571
+      ],
+      "triangles": 152
+    }
+  },
+  "extra": {
+    "socket": "Suspension",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_susp_coilovers.fbx"
+}

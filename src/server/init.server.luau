@@ -18,6 +18,8 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
 require(script.Graybox.GrayboxWorld).Build()
+local WorldDressing = require(script.Graybox.WorldDressing)
+WorldDressing.Dress()
 require(script.Graybox.DragStripWorld).Build() -- after GrayboxWorld: it places a car pad per garage plot
 
 local Services = script.Services
@@ -29,6 +31,7 @@ local ORDER = {
 	"InventoryService",
 	"VehicleService",
 	"ClientStateService",
+	"MeshLibraryService",
 	"GarageService",
 	"BuildService",
 	"UpgradeService",
@@ -56,6 +59,27 @@ for _, name in ORDER do
 end
 
 print(`[Server] Junkyard Flip {GameConfig.GAME_VERSION} started`)
+
+-- Re-dress the scrapyard (and rebuild the Studio gallery) when Blender meshes arrive.
+local showGallery = RunService:IsStudio() and GameConfig.SHOW_MODEL_GALLERY
+local ModelGallery = if showGallery then require(script.Dev.ModelGallery) :: any else nil
+if ModelGallery then
+	task.spawn(ModelGallery.Build)
+end
+local redressQueued = false
+loaded.MeshLibraryService.OnLoaded(function()
+	if redressQueued then
+		return
+	end
+	redressQueued = true
+	task.delay(2, function() -- batch: assets arrive one by one
+		redressQueued = false
+		WorldDressing.Dress()
+		if ModelGallery then
+			ModelGallery.Build()
+		end
+	end)
+end)
 
 if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
