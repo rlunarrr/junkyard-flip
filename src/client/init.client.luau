@@ -11,7 +11,8 @@
 local Controllers = script.Controllers
 local ORDER = {
 	"StateController",
-	"UIController",
+	"SoundController", -- before UIController: the UI plays clicks and stingers through it
+	"UIController", -- starts UI/Skin, which styles every ScreenGui made after it
 	"FXController",
 	"OnboardingController",
 	"DriveController",

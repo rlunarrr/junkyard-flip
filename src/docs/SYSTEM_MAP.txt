@@ -151,19 +151,72 @@ CLIENT STATE  (doc: section 2 rules, section 13)
   UI:          PlayerGui/HUD/Toast
 
 ONBOARDING  (doc: section 4.1 step 6, 10.3 Onboarding)
-  What:        Search -> Fit -> Sell hints until the first sale; yellow guide line and
-               "SEARCH HERE" marker on the nearest pile not searched in the last 90 s
+  What:        Search -> Fit -> Sell until the first sale, then (same session only) a bonus
+               first drive in the tow truck. One hint card worded for the device, an arrow + ring
+               on the button to press (Garage -> socket -> part, Garage -> SELL, Garage -> Drive
+               tab -> tow truck), animated yellow guide line and bouncing "SEARCH HERE" marker on
+               the nearest pile not searched in the last 90 s. Hidden in build mode.
   Server:      src/server/Services/ClientStateService.luau (computes ClientState.Onboarding)
-  Client:      src/client/Controllers/OnboardingController.luau
-  UI:          PlayerGui/OnboardingHint/HintLabel, PlayerGui/OnboardingMarker
+  Client:      src/client/Controllers/OnboardingController.luau (UIController.GetTarget gives targets)
+  UI:          PlayerGui/Onboarding/{HintCard, Pointer, Ring}, PlayerGui/OnboardingMarker
 
-REVEAL EFFECTS  (doc: section 11.1, 6.5 Legendary find)
-  What:        Rarity-coloured burst at the source (size and length by rarity), sparkles from
-               Mint, gold light beam for Legendary, Legendary chat announcement (fixed template)
-  Client:      src/client/Controllers/FXController.luau
+REVEAL EFFECTS  (doc: section 11.1, 11.3, 6.5 Legendary find)
+  What:        Dust puff on every find, rarity-coloured burst and sparks (size by rarity), ground
+               ring for Good, sparkles from Mint; Legendary adds a gold light beam, screen flash,
+               confetti and a small camera shake, plus the chat announcement (fixed template).
+               Small shake on Heavy Haul hook-up. Particles cut to a third on low graphics or
+               Settings > Reduce effects.
+  Client:      src/client/Controllers/FXController.luau, src/client/UI/Juice.luau
   Config:      Config/Rarities (Color, RevealSeconds)
-  Remotes:     Scavenge_PartRevealed, Scavenge_LegendaryAnnounced
-  Studio:      Workspace/ClientEffects (client-only parts)
+  Remotes:     Scavenge_PartRevealed, Scavenge_LegendaryAnnounced, HeavyHaul_Status
+  Studio:      Workspace/ClientEffects (client-only parts), Workspace/Terrain/FxBurst (particles),
+               PlayerGui/ScreenFlash
+
+UI KIT AND HUD  (doc: section 10.1-10.4, 11.3)
+  What:        House style for every screen (chunky toy look to match the models: navy panels,
+               dark outlines, hazard-yellow accent, buttons with a darker lip), press/hover motion,
+               click sounds, gamepad selection ring, platform scale (phones >= 0.85, TV 1.2-1.6).
+               UI/Skin restyles every ScreenGui automatically, including ones other controllers
+               make (maps the old graybox colours to the theme). New UI: use UI/Kit and UI/Theme.
+  Client:      src/client/UI/{Theme, Kit, Juice, Platform, Skin}.luau,
+               src/client/Controllers/UIController.luau (HUD, rail, sheets, picker, reveal, sell card,
+               toasts, settings, next goal)
+  API:         UIController.AddRailButton(id, label, icon, order, onActivated, accent?, key?),
+               OpenSheet/CloseSheet/IsSheetOpen, ShowToast, GetTarget (onboarding), Money
+  Layout:      Top left: CashPanel (+UpgradeButton under it), CrewBadge. Left rail: Garage 10,
+               Storage 20, Upgrades 30, Build 40, Shop 50, Invite 60, Settings 90. Right: Golden
+               Pile ticket, NextGoal card, driving actions (Flip/Hitch/Put away). Top centre stack:
+               toasts, HeavyHaulCard, CashRushBanner, DragPanel. Bottom centre: RevealCard,
+               SellCard (centre), onboarding HintCard, Speedo while driving. Right side sheets:
+               Garage (Parts/Drive tabs; Drive tab holds DriveHUD/VehicleCards), Storage, Upgrades,
+               Settings; PartPicker beside the Garage sheet. Touch: minimap moves to the top right,
+               rail stays out of the thumbstick zone.
+  Paths:       Everything is under PlayerGui/HUD/Root; a sheet is <Id>Sheet/Face/Body/... (e.g.
+               StorageSheet/Face/Body/StoragePanel). Older UI paths in this file name the old
+               element names, which are kept.
+  Controls:    G Garage, I Storage, U Upgrades, B Build, M Map. Gamepad: D-pad left focuses the
+               rail, D-pad moves, A presses, B closes the sheet / leaves menus / closes the map,
+               View toggles the map. Scrapping needs a second tap within 2.5 s.
+  Adopts:      CrewHUD/{CrewBadge, InviteButton (hidden: rail Invite), GoldenPileButton,
+               HeavyHaulCard}, DriveHUD/{VehicleCards, Speedo, Flip/Hitch/ReturnButton, DragPanel,
+               DriveToast}, BuildGui/BuildButton (hidden: rail Build), MapHUD/Minimap,
+               ShopGui/CashRushBanner. Renaming those breaks the layout, not the game.
+  Opt out:     Attribute SkinIgnore = true on a ScreenGui or GuiObject.
+
+AUDIO  (doc: section 11.1, 11.2)
+  What:        Every sound by slot name: UI clicks/swooshes, toasts, rummage loop while holding
+               Search, rarity reveal stingers, fit/remove/repair/scrap/paint, sale (pitch rises
+               with price), upgrade, drag strip beeps, Heavy Haul alert, engine loop while driving
+               (pitch follows speed), ambience by zone (scrapyard wind + distant crows/crane, garage
+               hum), music loop that ducks under legendary finds and records. Horn slots for the shop.
+  Client:      src/client/Controllers/SoundController.luau (Play, Loop, Duck, SetVolume)
+  Config:      src/shared/Config/Audio.luau (ids, fallbacks, volumes, search words, source of each)
+  Tool:        tools/studio/find_audio.luau (Studio command bar: searches the free Creator Store
+               library for every slot without an id and prints paste-ready ids)
+  Studio:      SoundService/JF_Sfx, JF_Music, JF_Ambience. In Studio, slots that fail to load are
+               printed once as "[Audio] ... could not load".
+  Settings:    Music / Sounds / Ambience volume and Reduce effects in the Settings sheet
+               (session only until saved settings exist).
 
 ANALYTICS / PLAYTEST TIMER  (doc: section 15.1; Investment, Prototype go criteria)
   What:        Wrapper for all analytics. Economy events; Onboarding funnel steps 1-6
