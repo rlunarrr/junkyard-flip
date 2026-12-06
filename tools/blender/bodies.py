@@ -25,19 +25,58 @@ def _dedupe(pts):
     return out
 
 
-def _arch_pts(a, ah, sill, top, n=10, grow=0.0):
-    hy = top - sill + grow
-    return [(a + (ah + grow) * math.cos(math.pi - math.pi * i / n),
-             sill + hy * math.sin(math.pi - math.pi * i / n)) for i in range(n + 1)]
+def _arch_pts(a, R, sill, n=12, grow=0.0):
+    """Round wheel-arch cut-out: circle of radius R round the axle (y=0), above the sill."""
+    r = R + grow
+    t0 = math.asin(max(-0.99, min(0.99, sill / r)))
+    a0, a1 = math.pi - t0, t0
+    return [(a + r * math.cos(a0 + (a1 - a0) * i / n), r * math.sin(a0 + (a1 - a0) * i / n))
+            for i in range(n + 1)]
 
 
-def _side_profile(z0, z1, sill, top, arches, ah, arch_top):
+def _side_profile(z0, z1, sill, top, arches, R):
     pts = [(z0, sill)]
     for a in sorted(arches):
-        if z0 - 0.01 <= a - ah and a + ah <= z1 + 0.01:
-            pts += _arch_pts(a, ah, sill, arch_top)
+        if z0 - 0.05 <= a - R and a + R <= z1 + 0.05:
+            arc = _arch_pts(a, R, sill)
+            z0 = min(z0, arc[0][0])
+            z1 = max(z1, arc[-1][0])
+            pts[0] = (z0, sill)
+            pts += arc
     pts += [(z1, sill), (z1, top), (z0, top)]
     return _dedupe(pts)
+
+
+def _arch_flare(A, a, R, sill, W, s, paint):
+    """Rounded flared lip round the arch on the outer skin."""
+    inner = _arch_pts(a, R, sill)
+    outer = _arch_pts(a, R, sill, grow=0.3)
+    band = outer + list(reversed(inner))
+    x0, x1 = (W - 0.12, W + 0.16) if s > 0 else (-(W + 0.16), -(W - 0.12))
+    A.prism("Body", band, x0, x1, paint, None, "Paint", bevel=0.06)
+
+
+def _bumper(A, mesh, W, z_face, depth, y0, y1, color, material, sign, n=6):
+    """Bumper that wraps round the corners: plan-view C shape with big corner radii."""
+    rc, t = 0.6, 0.38
+    pts_o, pts_i = [], []
+    for s in (1, -1):
+        cx, cz = s * (W + 0.05 - rc), z_face + sign * rc
+        rng = range(n + 1) if s > 0 else range(n + 1)
+        arc_o, arc_i = [], []
+        for k in rng:
+            ang = (math.pi / 2) * k / n
+            dx, dz = math.cos(ang), math.sin(ang)
+            arc_o.append((cx + s * rc * dx, cz - sign * rc * dz))
+            arc_i.append((cx + s * (rc - t) * dx, cz - sign * (rc - t) * dz))
+        if s > 0:
+            pts_o += [(W + 0.05, z_face + sign * depth)] + arc_o
+            pts_i += [(W + 0.05 - t, z_face + sign * depth)] + arc_i
+        else:
+            pts_o += list(reversed(arc_o)) + [(-(W + 0.05), z_face + sign * depth)]
+            pts_i += list(reversed(arc_i)) + [(-(W + 0.05 - t), z_face + sign * depth)]
+    poly = _dedupe(pts_o + list(reversed(pts_i)))
+    A.prism_xz(mesh, poly, y0, y1, color, material, "Metal", bevel=0.16)
 
 
 def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door=None,
@@ -53,12 +92,16 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
     sill, archTop, belt = spec["SillY"], spec["ArchTopY"], spec["BeltY"]
     fw, wb, wt, roof = spec["FirewallZ"], spec["WindshieldBottomZ"], spec["WindshieldTopZ"], spec["RoofY"]
     rear = spec["Rear"]
+    AR = layout["WheelRadius"] + 0.35  # round arch radius
+    A.bevel = 0.22
     cabBack = spec.get("CabBackZ", ra - ah)
     bodyEnd = cabBack if rear == "Frame" else tail
     smash = smash or set()
 
     def S(mesh, x0, x1, y0, y1, z0, z1, color, material=None, role=None):
-        A.span(mesh, O, x0, x1, y0, y1, z0, z1, color, material, role)
+        # hidden structure gets a small chamfer only
+        bev = 0 if mesh in ("Underbody", "Frame") else None
+        A.span(mesh, O, x0, x1, y0, y1, z0, z1, color, material, role, bevel=bev)
 
     def panel(x0, x1, y0, y1, z0, z1, mesh="Body"):
         if abs(z1 - z0) < 0.05 or abs(y1 - y0) < 0.05:
@@ -108,17 +151,17 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
     for s in (-1, 1):
         side = "L" if s < 0 else "R"
         xi, xo = (C, W) if s > 0 else (-W, -C)
-        A.prism("Body", _side_profile(nose, dF, sill, belt, [fa], ah, archTop), xi, xo, paint, None, "Paint")
+        A.prism("Body", _side_profile(nose, dF, sill, belt, [fa], AR), xi, xo, paint, None, "Paint")
         if rear == "Hatch":
-            A.prism("Body", _side_profile(dT, tail, sill, belt, [ra], ah, archTop), xi, xo, paint, None, "Paint")
+            A.prism("Body", _side_profile(dT, tail, sill, belt, [ra], AR), xi, xo, paint, None, "Paint")
             S("TailLights", s * (W - 1.1), s * (W - 0.25), belt - 1.0, belt - 0.4, tail, tail + 0.06, "TailLight", "Neon", "Light")
         elif rear == "Bed":
-            A.prism("Body", _side_profile(dT, cabBack, sill, belt, [], ah, archTop), xi, xo, paint, None, "Paint")
+            A.prism("Body", _side_profile(dT, cabBack, sill, belt, [], AR), xi, xo, paint, None, "Paint")
             ti, to = (W - THIN, W) if s > 0 else (-W, -(W - THIN))
-            A.prism("Body", _side_profile(cabBack, tail, sill, belt, [ra], ah, archTop), ti, to, paint, None, "Paint")
+            A.prism("Body", _side_profile(cabBack, tail, sill, belt, [ra], AR), ti, to, paint, None, "Paint")
             S("TailLights", s * (W - 0.05), s * (W + 0.02), belt - 1.4, belt - 0.45, tail - 0.3, tail + 0.03, "TailLight", "Neon", "Light")
         else:
-            A.prism("Body", _side_profile(dT, cabBack, sill, belt, [], ah, archTop), xi, xo, paint, None, "Paint")
+            A.prism("Body", _side_profile(dT, cabBack, sill, belt, [], AR), xi, xo, paint, None, "Paint")
             S("TailLights", s * (W - 1.2), s * (W - 0.5), sill + 0.15, sill + 0.65, tail, tail + 0.06, "TailLight", "Neon", "Light")
         # sill strip under the door
         panel(xi, xo, sill, sill + 0.06, dF, dT)
@@ -129,14 +172,9 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
             S(f"{d}_Handle", s * W, s * (W + 0.1), belt - R - 0.45, belt - R - 0.3, dT - 0.8, dT - 0.3, "Chrome", "Metal", "Metal")
             S(f"{d}_Mirror", s * (W - 0.1), s * (W + 0.45), belt + 0.15, belt + 0.65, dF + 0.25, dF + 0.6, "Black")
 
-        # rubber arch trims following the arch curve
-        arch_list = [fa] + ([ra] if rear != "Frame" else [])
-        for a in arch_list:
-            inner = _arch_pts(a, ah, sill, archTop, 10)
-            outer = _arch_pts(a, ah, sill, archTop, 10, grow=0.22)
-            band = outer + list(reversed(inner))
-            ax0, ax1 = (W - 0.05, W + 0.1) if s > 0 else (-(W + 0.1), -(W - 0.05))
-            A.prism("ArchTrims", band, ax0, ax1, "Rubber", None, "Rubber", bevel=0)
+        # flared lips round the round arches
+        for a in [fa] + ([ra] if rear != "Frame" else []):
+            _arch_flare(A, a, AR, sill, W, s, paint)
         S("SideSkirts", s * (W - 0.05), s * (W + 0.08), sill, sill + 0.3, fa + ah, min(ra - ah, bodyEnd), "SteelDark")
 
     # ---------------------------------------------------------------- front / rear details
@@ -150,8 +188,9 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
         A.cylinder("HeadLights", 0.12, 0.95, CF(x, belt - 0.75, nose - 0.08) @ AXIS_Z, "HeadLight", "Neon", "Light")
         S("Indicators", x - 0.3, x + 0.3, belt - 1.55, belt - 1.35, nose - 0.08, nose, "Indicator", "Neon", "Light")
     bc, bmat = spec["BumperColor"], spec["BumperMaterial"]
-    A.roundBox("Bumper_Front", (2 * W - 0.1, 0.85, 0.7), CF(0, sill + 0.35, nose - 0.25), bc, bmat, "Metal", 0.25)
-    A.roundBox("Bumper_Rear", (2 * W - 0.1, 0.85, 0.7), CF(0, sill + 0.35, tail + 0.25), bc, bmat, "Metal", 0.25)
+    bn = 6 if spec["LayoutId"] in ("car_hatch", "car_pickup") else 4
+    _bumper(A, "Bumper_Front", W, nose - 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, 1, bn)
+    _bumper(A, "Bumper_Rear", W, tail + 0.6, 1.4, sill - 0.08, sill + 0.78, bc, bmat, -1, bn)
     S("NumberPlates", -0.8, 0.8, sill + 0.15, sill + 0.6, tail + 0.6, tail + 0.65, "White")
     S("NumberPlates", -0.8, 0.8, sill + 0.15, sill + 0.6, nose - 0.65, nose - 0.6, "White")
 
@@ -160,8 +199,7 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
         hl = fw - (nose + 0.05)
         ang = math.radians(72) if hood_open else 0
         hinge = CF(0, belt, fw) @ Angles(ang, 0, 0)
-        A.box("Hood", (2 * (W - 0.3), 0.25, hl), hinge @ CF(0, 0.125, -hl / 2), paint, None, "Paint")
-        A.box("Hood", (0.5, 0.1, hl - 0.6), hinge @ CF(0, 0.29, -hl / 2), paint, None, "Paint")
+        A.pillow("Hood", (2 * (W - 0.3), 0.25, hl), hinge @ CF(0, 0.125, -hl / 2), paint, None, "Paint", crown=0.12, cuts=6, bevel=0.1)
         if hood_open:
             A.beam("Hood_PropRod", O, V(C - 0.3, belt, nose + 1), pos(hinge @ CF(C - 0.3, 0, -hl + 0.6)), 0.08, "Steel", "Metal", None, True)
         A.extra["Hood_hinge"] = [0, belt, fw]
@@ -204,15 +242,15 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
 
     roofEnd = spec["RoofEndZ"] if rear == "Hatch" else cabBack
     roofFront = wt - 0.15
-    A.roundBox("Body", (2 * (CH - 0.17) + 0.35, 0.35, roofEnd + 0.1 - roofFront), CF(0, roof + 0.175, (roofFront + roofEnd + 0.1) / 2), paint, None, "Paint", 0.17)
+    A.pillow("Body", (2 * (CH - 0.17) + 0.35, 0.35, roofEnd + 0.1 - roofFront), CF(0, roof + 0.175, (roofFront + roofEnd + 0.1) / 2), paint, None, "Paint", crown=0.15, cuts=6, bevel=0.16)
 
     # ---------------------------------------------------------------- interior
     if interior:
         S("Dashboard", -C, C, belt - 0.9, belt, fw + 0.2, wb + 1.0, "Interior")
         for seat, (sx, sy, sz) in layout["Seats"].items():
             base = CF(sx, sy, sz)
-            A.roundBox("Seats", (1.6, 0.45, 1.6), base @ CF(0, -0.1, 0), "Fabric", "Fabric", None, 0.2)
-            A.roundBox("Seats", (1.6, 2.0, 0.4), base @ CF(0, 0.95, 0.75) @ Angles(math.radians(-10), 0, 0), "Fabric", "Fabric", None, 0.18)
+            A.roundBox("Seats", (1.6, 0.45, 1.6), base @ CF(0, -0.1, 0), "Fabric", "Fabric", None, 0.16)
+            A.roundBox("Seats", (1.6, 2.0, 0.4), base @ CF(0, 0.95, 0.75) @ Angles(math.radians(-10), 0, 0), "Fabric", "Fabric", None, 0.16)
             A.box("Seats", (1.0, 0.55, 0.35), base @ CF(0, 2.25, 0.95), "Fabric", "Fabric")
             if seat == "Seat_Driver":
                 wcf = base @ CF(0, 1.55, -1.55) @ Angles(math.radians(-28), 0, 0)
@@ -221,7 +259,7 @@ def build_body(A, spec_id, color=None, hood_open=False, interior=True, lose_door
                 A.cylinder("SteeringWheel_Hub", 0.15, 0.35, wcf @ AXIS_Z, "SteelDark")
         if rear == "Hatch":
             bz = spec["DoorToZ"] + 0.9
-            A.roundBox("Seats", (2 * C - 0.4, 0.45, 1.3), CF(0, spec["CabinFloorY"] + 0.45, bz), "Fabric", "Fabric", None, 0.2)
+            A.roundBox("Seats", (2 * C - 0.4, 0.45, 1.3), CF(0, spec["CabinFloorY"] + 0.45, bz), "Fabric", "Fabric", None, 0.16)
             A.roundBox("Seats", (2 * C - 0.4, 1.8, 0.35), CF(0, spec["CabinFloorY"] + 1.5, bz + 0.75) @ Angles(math.radians(-12), 0, 0), "Fabric", "Fabric", None, 0.16)
 
     A.extra["layout"] = spec["LayoutId"]
@@ -283,8 +321,8 @@ def tow_flatbed_gear(A):
         A.box("Deck_Rails", (0.25, 0.35, dl), dcf @ CF(s * (W - 0.1), 0.25, 0), "Safety", "Metal", "Paint")
         for i in range(6):
             z = -dl / 2 + 0.6 + i * (dl - 1.2) / 5
-            A.box("Deck_RailStripes", (0.27, 0.37, 0.4), dcf @ CF(s * (W - 0.1), 0.25, z), "SafetyBlack")
-            A.box("TieDowns", (0.2, 0.15, 0.35), dcf @ CF(s * (W - 0.55), 0.2, z), "SteelDark", "Metal", "Metal")
+            A.box("Deck_RailStripes", (0.27, 0.37, 0.4), dcf @ CF(s * (W - 0.1), 0.25, z), "SafetyBlack", bevel=0)
+            A.box("TieDowns", (0.2, 0.15, 0.35), dcf @ CF(s * (W - 0.55), 0.2, z), "SteelDark", "Metal", "Metal", bevel=0)
         A.span("Deck_Supports", IDENTITY, s * 1.3, s * 2.0, spec["SillY"] + 0.9, deckY - 0.15, df + 0.5, db - 0.5, "SafetyBlack", "Metal", "Metal")
         A.span("Toolboxes", IDENTITY, s * 2.0, s * (W - 0.1), spec["SillY"] + 0.3, deckY - 0.2, cab + 0.6, rr_z - 2.4, "Steel", "DiamondPlate", "Metal")
     A.wedge("Deck_RampLip", (2 * W - 0.4, 0.3, 1.2), CF(0, deckY - 0.3, db + 0.6) @ Angles(0, math.pi, 0), "Steel", "DiamondPlate", "Metal")
@@ -356,21 +394,27 @@ def car_pickup():
 def tow_rusty():
     A = Asset("tow_rusty", PIVOT)
     A.weathering = (0.45, seeded(11))
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_rusty")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_rusty_gear(A)
     return A
 
 
 def tow_flatbed():
     A = Asset("tow_flatbed", PIVOT)
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_flatbed")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_flatbed_gear(A)
     return A
 
 
 def tow_wrecker():
     A = Asset("tow_wrecker", PIVOT)
+    A.segments = 2  # trucks carry tow gear too; 2-segment rounds on the shell
     build_body(A, "tow_wrecker")
+    A.segments = 1  # tow gear: single chamfers keep the truck under the 10k budget
     tow_wrecker_gear(A)
     return A
 

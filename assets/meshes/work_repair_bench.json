@@ -1,0 +1,270 @@
+{
+  "asset": "work_repair_bench",
+  "pivot": "bottom centre on the floor; Root box 8x4x3 centred at (0, 2.0, 0), front -Z",
+  "triangles": 812,
+  "textures": {
+    "ColorMap": "assets/textures/work_repair_bench_ColorMap.png",
+    "NormalMap": "assets/textures/work_repair_bench_NormalMap.png",
+    "RoughnessMap": "assets/textures/work_repair_bench_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/work_repair_bench_MetalnessMap.png"
+  },
+  "meshes": {
+    "Top": {
+      "role": "Plain",
+      "color": [
+        176,
+        124,
+        76
+      ],
+      "material": "Wood",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.175,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.35,
+        3.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Frame": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        2.125,
+        1.5,
+        0.0
+      ],
+      "size": [
+        3.35,
+        3.0,
+        2.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Shelf": {
+      "role": "Plain",
+      "color": [
+        128,
+        86,
+        54
+      ],
+      "material": "Wood",
+      "transparency": 0.0,
+      "center": [
+        2.125,
+        0.675,
+        0.0
+      ],
+      "size": [
+        3.35,
+        0.15,
+        2.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Drawers": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.75,
+        1.5,
+        -0.025
+      ],
+      "size": [
+        4.4,
+        3.0,
+        2.85
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Drawer_Gaps": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -1.75,
+        1.9,
+        -1.48
+      ],
+      "size": [
+        4.1,
+        2.1,
+        0.06
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "Drawer_Handles": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.8,
+        1.63,
+        -1.535
+      ],
+      "size": [
+        1.0,
+        2.16,
+        0.17
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Vice": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        2.9,
+        3.625,
+        -0.85
+      ],
+      "size": [
+        1.0,
+        0.55,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    },
+    "Vice_Jaw": {
+      "role": "Metal",
+      "color": [
+        104,
+        128,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        2.9,
+        3.725,
+        -1.375
+      ],
+      "size": [
+        0.9,
+        0.35,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Vice_Screw": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        2.9,
+        3.7,
+        -1.4
+      ],
+      "size": [
+        1.0,
+        0.14,
+        1.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 40
+    },
+    "Tools_Red": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.6,
+        3.53,
+        0.3
+      ],
+      "size": [
+        0.94,
+        0.35,
+        0.627
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Tools_Steel": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.205,
+        3.445,
+        -0.236
+      ],
+      "size": [
+        1.24,
+        0.21,
+        0.628
+      ],
+      "surfaceAppearance": true,
+      "triangles": 64
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        4,
+        3
+      ],
+      "center": [
+        0,
+        2.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/work_repair_bench.fbx"
+}

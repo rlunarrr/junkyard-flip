@@ -367,6 +367,18 @@ function Kit.forEachPart(model: Instance, callback: (BasePart) -> ())
 	end
 end
 
+-- Sets a part's colour; on textured meshes also tints the SurfaceAppearance (MeshPart.Color has
+-- no effect once a SurfaceAppearance is present; its ColorMap is near-white so Color multiplies it).
+function Kit.setColor(part: BasePart, color: Color3)
+	part.Color = color
+	local surface = part:FindFirstChildWhichIsA("SurfaceAppearance")
+	if surface then
+		pcall(function()
+			(surface :: any).Color = color
+		end)
+	end
+end
+
 function Kit.countParts(model: Instance): number
 	local count = 0
 	Kit.forEachPart(model, function()
@@ -379,7 +391,7 @@ end
 function Kit.paint(model: Instance, color: Color3)
 	Kit.forEachPart(model, function(part)
 		if part:GetAttribute("Role") == "Paint" then
-			part.Color = color
+			Kit.setColor(part, color)
 		end
 	end)
 end
@@ -395,19 +407,19 @@ function Kit.applyRarity(model: Model, rarityId: number)
 	Kit.forEachPart(model, function(part)
 		local role = part:GetAttribute("Role")
 		if role == "Trim" then
-			part.Color = rarity.Color
+			Kit.setColor(part, rarity.Color)
 			part.Material = if rarityId >= 4 then Enum.Material.Neon else Enum.Material.SmoothPlastic
 		elseif role == "Metal" then
 			if rarityId == 1 then
-				part.Color = part.Color:Lerp(Kit.Palette.Rust, 0.55)
+				Kit.setColor(part, part.Color:Lerp(Kit.Palette.Rust, 0.55))
 				part.Material = Enum.Material.CorrodedMetal
 			elseif rarityId == 5 then
-				part.Color = Kit.Palette.Chrome
+				Kit.setColor(part, Kit.Palette.Chrome)
 				part.Material = Enum.Material.Metal
 				part.Reflectance = 0.35
 			end
 		elseif role == "Brand" and rarityId == 1 then
-			part.Color = part.Color:Lerp(Kit.Palette.Rust, 0.35)
+			Kit.setColor(part, part.Color:Lerp(Kit.Palette.Rust, 0.35))
 		end
 	end)
 	local root = model.PrimaryPart
@@ -446,17 +458,17 @@ function Kit.weather(model: Instance, amount: number, seed: number?)
 		if role == "Paint" or role == "Metal" then
 			local roll = rng:NextNumber()
 			if roll < amount * 0.45 then
-				part.Color = (if rng:NextNumber() < 0.5 then Kit.Palette.Rust else Kit.Palette.RustDark)
+				Kit.setColor(part, (if rng:NextNumber() < 0.5 then Kit.Palette.Rust else Kit.Palette.RustDark))
 				part.Material = Enum.Material.CorrodedMetal
 			else
-				part.Color = part.Color:Lerp(Kit.Palette.Sand, amount * 0.35):Lerp(Kit.Palette.Rust, amount * 0.2)
+				Kit.setColor(part, part.Color:Lerp(Kit.Palette.Sand, amount * 0.35):Lerp(Kit.Palette.Rust, amount * 0.2))
 			end
 		elseif role == "Glass" then
 			part.Transparency = math.min(part.Transparency + 0.1, 0.8)
-			part.Color = part.Color:Lerp(Kit.Palette.Sand, 0.5)
+			Kit.setColor(part, part.Color:Lerp(Kit.Palette.Sand, 0.5))
 		elseif role == "Light" then
 			part.Material = Enum.Material.SmoothPlastic
-			part.Color = part.Color:Lerp(Kit.Palette.SteelDark, 0.5)
+			Kit.setColor(part, part.Color:Lerp(Kit.Palette.SteelDark, 0.5))
 		end
 	end)
 end

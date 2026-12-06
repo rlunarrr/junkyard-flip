@@ -10,6 +10,7 @@
 
 local Controllers = script.Controllers
 local ORDER = {
+	"DataStatusController", -- first: covers the screen until saved data has loaded
 	"StateController",
 	"UIController",
 	"FXController",
@@ -19,6 +20,7 @@ local ORDER = {
 	"HeavyHaulController", -- after CrewController: it adds its card to CrewHUD
 	"BuildController",
 	"MapController",
+	"ShopController", -- after UIController: adds its Shop button to the HUD rail
 }
 
 local loaded = {}

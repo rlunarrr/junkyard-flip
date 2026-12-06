@@ -1,7 +1,13 @@
 {
   "asset": "hatch_radiator_dented",
   "pivot": "bottom centre (mounting point), core faces -Z",
-  "triangles": 452,
+  "triangles": 772,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_radiator_dented_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_radiator_dented_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_radiator_dented_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_radiator_dented_MetalnessMap.png"
+  },
   "meshes": {
     "Tanks": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         1.8,
         0.48
       ],
-      "triangles": 232
+      "surfaceAppearance": true,
+      "triangles": 360
     },
     "Core": {
       "role": "Plain",
@@ -43,7 +50,8 @@
         1.24,
         0.38
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "SideBrackets": {
       "role": "Trim",
@@ -64,7 +72,8 @@
         1.8,
         0.5
       ],
-      "triangles": 88
+      "surfaceAppearance": false,
+      "triangles": 216
     },
     "Dent": {
       "role": "Plain",
@@ -85,6 +94,7 @@
         0.823,
         0.05
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "Cap": {
@@ -106,6 +116,7 @@
         0.12,
         0.333
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "Hoses": {
@@ -127,6 +138,7 @@
         1.728,
         1.151
       ],
+      "surfaceAppearance": true,
       "triangles": 40
     }
   },

@@ -1,7 +1,13 @@
 {
   "asset": "hatch_wheels_steel",
   "pivot": "hub centre, axle along X, outer face +X",
-  "triangles": 780,
+  "triangles": 1292,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_wheels_steel_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_wheels_steel_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_wheels_steel_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_wheels_steel_MetalnessMap.png"
+  },
   "meshes": {
     "Tyre": {
       "role": "Rubber",
@@ -18,11 +24,12 @@
         0.0
       ],
       "size": [
-        1.3,
+        1.36,
         2.9,
         2.9
       ],
-      "triangles": 256
+      "surfaceAppearance": true,
+      "triangles": 768
     },
     "SidewallStripe": {
       "role": "Trim",
@@ -43,6 +50,7 @@
         2.48,
         2.48
       ],
+      "surfaceAppearance": false,
       "triangles": 128
     },
     "Rim": {
@@ -64,6 +72,7 @@
         1.858,
         1.858
       ],
+      "surfaceAppearance": true,
       "triangles": 160
     },
     "Hubcap": {
@@ -85,6 +94,7 @@
         1.474,
         1.474
       ],
+      "surfaceAppearance": true,
       "triangles": 96
     },
     "Hubcap_Vents": {
@@ -106,6 +116,7 @@
         1.035,
         1.035
       ],
+      "surfaceAppearance": true,
       "triangles": 96
     },
     "Hubcap_Badge": {
@@ -127,6 +138,7 @@
         0.396,
         0.396
       ],
+      "surfaceAppearance": true,
       "triangles": 44
     }
   },
