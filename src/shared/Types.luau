@@ -20,6 +20,13 @@ export type Project = {
 	Paint: string?, -- Config/Tools paint colour id; cosmetic only
 }
 
+-- Set on the INVITEE's data (section 6.3). ReferredBy = 0 means not invited.
+export type Referral = {
+	ReferredBy: number,
+	PlaySeconds: number,
+	Done: boolean,
+}
+
 export type PlayerData = {
 	DataVersion: number,
 	Cash: number,
@@ -38,8 +45,10 @@ export type PlayerData = {
 	PurchaseIds: { string },
 	StarterPackBought: boolean,
 	Tickets: { GoldenPile: number, BarnFindKey: number },
-	ReferralRewardsThisWeek: number,
-	ReferralWeekStart: number,
+	ReferralRewardsThisWeek: number, -- inviter rewards given this week (section 6.3 cap)
+	ReferralWeekStart: number, -- week index (Lib/Referral.WeekIndex) the count above belongs to
+	Referral: Referral, -- this player's own invite, if they were invited
+	Vouchers: { [string]: number }, -- [voucher id] = uses left (invitee: Flatbed 50% off)
 	RebirthCount: number,
 	Settings: { Music: number, Sfx: number },
 	Onboarding: { GuaranteedSearchesLeft: number },
@@ -96,6 +105,29 @@ export type ClientState = {
 	Projects: { ClientProject },
 	Onboarding: string?, -- "Search" | "Fit" | "Sell" until the first sale, then nil
 	GameVersion: string,
+	Crew: ClientCrew,
+	GoldenPileTickets: number,
+	GoldenPileArmed: boolean, -- the next pile search uses a ticket
+	FlatbedVoucher: boolean, -- invitee reward still unused
+}
+
+-- Crew Boost for the HUD badge and crew panel (section 6.1, 10.3)
+export type ClientCrew = {
+	Boost: number, -- 1.0 - 1.4
+	NextFriendAdds: number, -- 0.1, or 0 at the cap
+	Friends: { { UserId: number, Name: string } }, -- Roblox friends in this server
+}
+
+-- Heavy Haul status, sent to every player (section 6.2: solo players see it too)
+export type HaulStatus = {
+	Active: boolean,
+	TypeName: string?,
+	Phase: string?, -- "Waiting" | "Towing"
+	Position: Vector3?,
+	Hooked: { string }, -- display names in hook order
+	HooksNeeded: number,
+	Destination: string?, -- display name of the garage owner
+	Paused: boolean?, -- towing, but a hooked player is too far away
 }
 
 -- Drag strip messages to the racer (DragStripService -> DriveController)

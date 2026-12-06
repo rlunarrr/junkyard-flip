@@ -29,9 +29,11 @@ Systems by keyword        Doc section   State    Details
   Drag strip ............ 4.5, 5.5      TEST     SYSTEM_MAP: DRAG STRIP (stage B)
   Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
   Open world map ........ 5.5, 9        TEST     SYSTEM_MAP: OPEN WORLD MAP (v1 layout, graybox art)
+  Crew Boost ............ 6.1           TEST     SYSTEM_MAP: CREW BOOST
+  Heavy Hauls ........... 6.2           TEST     SYSTEM_MAP: HEAVY HAULS (stand-in towing)
+  Invite rewards ........ 6.3           TEST     SYSTEM_MAP: INVITE REWARDS
+  Crew Garage ........... 6.4           LATER    (month 2, owner confirmed 2026-12-06)
   Build mode ............ 5.3           TEST     SYSTEM_MAP: BUILD MODE
-  Crew Boost ............ 6.1           LATER
-  Heavy Hauls ........... 6.2           LATER
 
 TEST = code complete, waiting for a Studio playtest before it counts as DONE.
 
@@ -62,6 +64,21 @@ Branch:      main
 2026-12-06  Project skeleton (doc 2)     rojo build OK, Studio sync tested by owner
 
 === [DECISIONS] ===
+2026-12-06  Crew co-op for v1 = Crew Boost, invites and the bus Heavy Haul only. Crew Garage stays
+            in month 2 as the plan says (owner chose this).
+2026-12-06  Heavy Haul towing is a STAND-IN: no drivable tow truck exists yet, so after the chains
+            are secured the bus rolls itself (12 studs/s) to the first hooker's garage while both
+            hooked players stay within 45 studs. Swap for real tow trucks when they exist.
+2026-12-06  Heavy Haul guesses (not in the plan): hook prompt toggles hook/unhook; walking 45+
+            studs away before securing unhooks you; an untouched bus moves to a new spot every
+            10 min; first bus 60 s after server start; loot = parts for the player's unlocked
+            classes (no bus project in v1); "one step better" = roll, then +1 rarity tier;
+            overflow parts when storage is full are scrapped for cash.
+2026-12-06  Invite guesses: only brand-new players count as invitees; weekly cap resets Monday
+            00:00 UTC; the voucher is one use. "Invited a friend" (onboarding step 7) is logged
+            when the invite prompt opens, because Roblox doesn't report whether it was sent.
+2026-12-06  Studio stand-ins (Config/Crew, Studio only): all test players count as friends;
+            Player2+ count as invited by Player1; the invite wait is 30 s instead of 10 min.
 2026-12-06  Garage Lv 3-5, Flatbed, Heavy wrecker and the pickup are in the graybox now, with the
             tuned sim costs. The plan lists the wrecker for month 3; it is buyable here because
             the sim counts it as the $25,000 sink between Lv 4 and Lv 5 (Config/Economy
@@ -159,6 +176,10 @@ Branch:      main
 2026-12-06  Open world map v1 (graybox): procedural terrain, roads and trails, town plots, spawn
             square, scrapyard, drag strip moved onto the map, locked Barn Country gate, petrol
             stations, minimap + full map. MapTests pass offline (Lune); not yet played in Studio.
+2026-12-06  Crew co-op: Crew Boost (CrewService), invite rewards (ReferralService, Golden Pile ticket,
+            Flatbed voucher, offline inviter via ProfileStore messages), bus Heavy Haul
+            (HeavyHaulService), HUD badge/invite/ticket/haul card, CrewTests. Tests pass under Lune;
+            luau-lsp strict clean for new files. Not yet played in Studio.
 2026-12-06  Build mode (5.3): Config/Build, BuildRules, BuildService, BuildController, PieceModels;
             lifts/bench/booth placeable, shelves add storage, BuildTests. Checked offline (luau CLI
             bundle incl. BuildService with fake services; luau-lsp strict). Not yet played in Studio.

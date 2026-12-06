@@ -6,8 +6,9 @@
             can be checked by watching a tester.
   Doc:      Development guideline, section 15.1 (Analytics events); Investment (Prototype go criteria)
   Uses:     Roblox AnalyticsService
-  Used by:  EconomyService, ScavengeService, VehicleService, GarageService
-  Analytics: Onboarding funnel steps 1-6 (step 7 "Invited a friend" ships with invites)
+  Used by:  EconomyService, ScavengeService, VehicleService, GarageService, ReferralService,
+            HeavyHaulService
+  Analytics: Onboarding funnel steps 1-7, CrewHaul funnel, custom InviteSent and HeavyHaulDelivered
 ]]
 
 local Players = game:GetService("Players")
@@ -24,6 +25,14 @@ local ONBOARDING_STEPS = {
 	FirstVehicleSold = 4,
 	FirstUpgrade = 5,
 	Played10Min = 6,
+	InvitedFriend = 7,
+}
+
+-- Section 15.1 CrewHaul funnel
+local CREW_HAUL_STEPS = {
+	HeavyHaulSeen = 1,
+	SecondPlayerJoined = 2,
+	HaulDelivered = 3,
 }
 
 type Session = { JoinedAt: number, Logged: { [string]: boolean } }
@@ -76,6 +85,32 @@ function AnalyticsService.Milestone(player: Player, name: string)
 	end
 	local seconds = math.floor(os.clock() - session.JoinedAt)
 	print(string.format("[Playtest] %s: %s at %d min %02d s", player.Name, name, seconds // 60, seconds % 60))
+end
+
+-- Onboarding step 7 plus the InviteSent custom event (section 15.1). Called when the invite
+-- prompt opens: Roblox doesn't tell the game whether an invite was actually sent.
+function AnalyticsService.InviteOpened(player: Player)
+	AnalyticsService.Onboarding(player, "InvitedFriend")
+	safe("InviteSent", function()
+		RobloxAnalytics:LogCustomEvent(player, "InviteSent", 1)
+	end)
+end
+
+-- CrewHaul funnel step for one player in one haul. haulId groups the steps of one haul.
+function AnalyticsService.CrewHaul(player: Player, haulId: string, stepName: string)
+	local step = CREW_HAUL_STEPS[stepName]
+	if not step then
+		return
+	end
+	print(`[Playtest] {player.Name}: CrewHaul {stepName}`)
+	safe("CrewHaul step", function()
+		RobloxAnalytics:LogFunnelStepEvent(player, "CrewHaul", haulId, step, stepName)
+	end)
+	if stepName == "HaulDelivered" then
+		safe("HeavyHaulDelivered", function()
+			RobloxAnalytics:LogCustomEvent(player, "HeavyHaulDelivered", 1)
+		end)
+	end
 end
 
 function AnalyticsService.Init() end

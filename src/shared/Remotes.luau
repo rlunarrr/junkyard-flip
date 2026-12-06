@@ -22,6 +22,8 @@ local EVENTS = {
 	Economy_CashEarned = "Economy_CashEarned", -- (amount: number, reason: string)
 	UI_Toast = "UI_Toast", -- (message: string)
 	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
+	HeavyHaul_Status = "HeavyHaul_Status", -- (status: HaulStatus) to ALL, whenever the haul changes
+	HeavyHaul_Announced = "HeavyHaul_Announced", -- (typeName: string, zoneName: string) to ALL, fixed chat template
 	Build_StateChanged = "Build_StateChanged", -- (state: BuildRules.BuildState) to the plot owner only
 }
 
@@ -40,6 +42,9 @@ local FUNCTIONS = {
 	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
 	Drive_Return = "Drive_Return", -- () -> (ok, message?)
 	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
+	Crew_InviteOpened = "Crew_InviteOpened", -- () -> (ok) analytics only: the invite prompt was opened
+	Scavenge_ArmGoldenPile = "Scavenge_ArmGoldenPile", -- (on: boolean) -> (ok, message?) use a ticket on the next pile
+	HeavyHaul_RequestStatus = "HeavyHaul_RequestStatus", -- () -> HaulStatus, for players who join mid-haul
 	-- Build mode (section 5.3). Positions are plot-local studs; the server re-checks every rule.
 	Build_RequestState = "Build_RequestState", -- () -> BuildState?
 	Build_Place = "Build_Place", -- (pieceId, x, y, z, r) -> (ok, message?)
