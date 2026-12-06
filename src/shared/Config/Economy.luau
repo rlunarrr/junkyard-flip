@@ -65,7 +65,7 @@ local Economy = {
 	SET_BONUS_MIN_PARTS = 4,
 	SET_BONUS_MULTIPLIER = 1.4,
 	DEMAND_DEFAULT = 1.0, -- demand board moves this 0.7-1.6 after launch
-	CREW_BOOST_PER_FRIEND = 0.1, -- Crew Boost ships in version 1, not graybox
+	CREW_BOOST_PER_FRIEND = 0.1, -- Crew Boost (section 6.1), applied via CrewService/EconomyService
 	CREW_BOOST_MAX = 1.4,
 	SCRAP_INCOMPLETE_FRACTION = 0.2, -- incomplete vehicle scraps for 20% of base
 	-- Scrapping a loose part pays item BaseValue x PartScore x this (starting value, not from the plan)

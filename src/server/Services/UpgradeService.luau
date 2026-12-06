@@ -5,7 +5,7 @@
             (repair bench, paint booth) and paint jobs on project cars. Rules live in
             Lib/Progression; this service checks them, spends through EconomyService and saves.
   Doc:      Development guideline, section 3 (Economy rules: sinks), 5.2, 5.3 (Work pieces), 5.4 (Tow trucks)
-  Uses:     DataService, EconomyService, VehicleService, AnalyticsService, Progression, RateLimiter,
+  Uses:     DataService, EconomyService, VehicleService, AnalyticsService, Progression, Referral, RateLimiter,
             Config/Economy, Config/Tools
   Used by:  nothing
   Remotes:  Upgrade_BuyTowTruck, Upgrade_BuyTool, Upgrade_PaintProject
@@ -22,6 +22,7 @@ local Tools = require(Shared.Config.Tools)
 local Remotes = require(Shared.Remotes)
 local Lib = script.Parent.Parent.Lib
 local Progression = require(Lib.Progression)
+local Referral = require(Lib.Referral)
 local RateLimiter = require(Lib.RateLimiter)
 
 local DataService = require(script.Parent.DataService)
@@ -40,9 +41,11 @@ function UpgradeService.BuyTowTruck(player: Player, tier: number): (boolean, str
 	if not truck then
 		return false, reason
 	end
-	if not EconomyService.TrySpend(player, truck.Cost, `TowTruck_{truck.Id}`) then
-		return false, `Need ${truck.Cost}`
+	local cost = Progression.TowTruckCost(data, truck) -- invite voucher: Flatbed 50% off
+	if not EconomyService.TrySpend(player, cost, `TowTruck_{truck.Id}`) then
+		return false, `Need ${cost}`
 	end
+	Referral.UseVoucherFor(data, truck.Id)
 	data.TowTruckTier = truck.Tier
 	VehicleService.EnsureProjects(player) -- a Flatbed can turn empty lifts into pickup projects
 	DataService.MarkChanged(player)
