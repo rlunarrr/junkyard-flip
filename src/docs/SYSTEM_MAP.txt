@@ -224,6 +224,54 @@ DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
                LightTree/Light_<lane>_<Amber1-3|Green|Red>, Leaderboard}
   UI:          PlayerGui/DriveHUD/DragPanel
 
+CREW BOOST  (doc: section 6.1)
+  What:        +10% sale price per Roblox friend in the server, max x1.4 ("Crew x1.2" badge).
+               Friend checks cached per pair on join (IsFriendsWithAsync is a web call)
+  Server:      src/server/Services/CrewService.luau, src/server/Lib/CrewBoost.luau (pure maths)
+               Applied ONLY in EconomyService.GetCrewBoost -> PriceFormula
+  Client:      src/client/Controllers/CrewController.luau
+  Config:      Config/Economy (CREW_BOOST_PER_FRIEND, CREW_BOOST_MAX),
+               Config/Crew (STUDIO_TREAT_ALL_AS_FRIENDS: Studio test players count as friends)
+  UI:          PlayerGui/CrewHUD/CrewBadge (opens the invite prompt when you have no friends here)
+  Not yet:     Crew Garage (6.4, month 2): shared plot, Owner/Member roles, crew panel
+
+HEAVY HAULS  (doc: section 6.2)
+  What:        2-player towing of a heavy wreck every 10 minutes (bus in v1, any 2 tow trucks).
+               Hook tow truck (E) -> both hold Secure chains (F) together within 20 studs ->
+               bus goes to the first hooker's garage -> each player gets 5-8 parts, one rarity up
+  Server:      src/server/Services/HeavyHaulService.luau,
+               src/server/Lib/HeavyHaulRules.luau (pure: hooks, securing, escort, loot),
+               src/server/Graybox/HeavyHaulWorld.luau (fallback spawn points)
+  Client:      src/client/Controllers/HeavyHaulController.luau (chat announcement, HUD card)
+  Config:      src/shared/Config/HeavyHauls.luau   (spawn interval, securing, towing, loot odds)
+  Remotes:     HeavyHaul_Status, HeavyHaul_Announced (server -> all), HeavyHaul_RequestStatus.
+               Hooking/securing are server-side ProximityPrompt events (no client remote),
+               instead of the plan's HeavyHaul_SecureChains / HeavyHaul_Deliver remotes.
+  Studio:      Workspace/Zones/*/HeavyHaulSpawnPoints  (tag: HeavyHaulSpawn; bus sits on top,
+               facing LookVector). Live haul: Workspace/HeavyHauls/HeavyHaul_Bus
+  UI:          Workspace/HeavyHauls/HeavyHaul_Bus/Body/HeavyHaulMarker (world marker),
+               PlayerGui/CrewHUD/HeavyHaulCard
+  Analytics:   CrewHaul funnel, HeavyHaulDelivered; cash source HeavyHaulScrap (storage full)
+  Subsystems:  Spawning, Chain securing, Towing (STAND-IN escort until drivable tow trucks),
+               Loot roll, World marker
+
+INVITE REWARDS  (doc: section 6.3)
+  What:        Invite button -> SocialService invite prompt. GetJoinData().ReferredByPlayerId on
+               join; after 10 min of play the new player gets 50% off the Flatbed and the inviter
+               a Golden Pile ticket (max 3 a week). Once per invitee (DataStore ledger); offline
+               inviters get theirs by ProfileStore message on their next join
+  Server:      src/server/Services/ReferralService.luau, src/server/Lib/Referral.luau (pure rules),
+               DataService.SendMessage / OnMessage, ScavengeService (Golden Pile ticket use)
+  Client:      src/client/Controllers/CrewController.luau
+  Config:      src/shared/Config/Crew.luau (STUDIO_SIMULATE_REFERRAL, STUDIO_REWARD_AFTER_SECONDS)
+  Remotes:     Crew_InviteOpened (analytics), Scavenge_ArmGoldenPile
+  Data:        PlayerData.Referral (invitee), Vouchers, Tickets.GoldenPile,
+               ReferralRewardsThisWeek / ReferralWeekStart (inviter)
+  Studio:      DataStore ReferralRewards_v1 (key Invitee_<userId>), only when SAVING_ENABLED
+  UI:          PlayerGui/CrewHUD/InviteButton, PlayerGui/CrewHUD/GoldenPileButton
+  Creator Hub: Engagement > Referral Rewards banner (manual step, section 6.3 step 7)
+  Analytics:   Onboarding step 7 InvitedFriend, custom InviteSent
+
 3D MODELS  (doc: sections 1 Quality standard, 4.2, 5.3, 8, 9.1, 9.2)
   What:        Every game model, built two ways: detailed Blender meshes (preferred) and part-built
                Luau versions (fallback, same pivots and sockets). One style kit for all of them.
@@ -258,10 +306,11 @@ TESTS  (doc: section 15.2)
                progression rules (tuned costs, upgrade order, pickup unlock, tools, repair, paint,
                Upgrades panel states, 24-part catalogue)
   Server:      src/server/Tests/LootAndPriceTests.luau, src/server/Tests/ProgressionTests.luau,
-               src/server/Tests/DrivingTests.luau (stats, gearbox, drag times, drag run state machine)
+               src/server/Tests/DrivingTests.luau (stats, gearbox, drag times, drag run state machine),
+               src/server/Tests/CrewTests.luau (Crew Boost, invite rules, Heavy Haul rules and loot)
                (all run on Play in Studio)
 
 NOT BUILT YET (version 1, after the prototype passes)
   Repair mini-game and long repairs (4.3), Build mode (5.3),
   drivable tow trucks (5.4), Map (5.5),
-  Crew Boost (6.1), Heavy Hauls (6.2), Invites (6.3), Shop (12), Analytics funnels (15.1)
+  Crew Garage (6.4, month 2), Shop (12)
