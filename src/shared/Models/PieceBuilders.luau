@@ -106,6 +106,7 @@ local function hazardStripes(ctx: Ctx, x0: number, x1: number, y0: number, y1: n
 end
 
 local Builders: { [string]: Builder } = {}
+local decorateMesh: (ctx: Ctx, id: string) -> ()
 
 ------------------------------------------------------------------------------------ structure
 local function plainWall(ctx: Ctx, color: Color3, material: Enum.Material)
@@ -639,6 +640,42 @@ end
 
 ------------------------------------------------------------------------------------ factory
 
+-- Mesh pieces arrive without lights or text: add them to Light-role meshes and SignFace meshes.
+local SIGN_TEXT: { [string]: { string } } = {
+	neon_sign = { "GARAGE", "Bangers" },
+	sign_post = { "JUNKYARD FLIP\nGARAGE", "FredokaOne" },
+	work_paint_booth = { "PAINT", "FredokaOne" },
+	gate_16 = { "KEEP CLEAR", "FredokaOne" },
+	poster = { "VORTEX\nRACING OIL", "Bangers" },
+	vending = { "COLD DRINKS", "FredokaOne" },
+}
+local SPOT_LIGHTS = { lamp_floor = true, spotlight = true, sign_post = true }
+
+decorateMesh = function(ctx: Ctx, id: string)
+	for _, part in ctx.model:GetChildren() do
+		if not part:IsA("BasePart") then
+			continue
+		end
+		if part:GetAttribute("Role") == "Light" and not part:FindFirstChildWhichIsA("Light") then
+			if SPOT_LIGHTS[id] then
+				light(part, "Spot", P.WorkLight, 24, 2, Enum.NormalId.Front)
+			elseif id == "tube_light" then
+				light(part, "Surface", Color3.fromRGB(240, 240, 255), 16, 1.5, Enum.NormalId.Bottom)
+			elseif part.Size.Magnitude > 1.5 then
+				light(part, "Point", part.Color, 8, 0.8)
+			end
+		end
+		local text = SIGN_TEXT[id]
+		if text and string.find(part.Name, "SignFace") then
+			local color = if id == "neon_sign" then Color3.fromRGB(255, 60, 160) elseif id == "gate_16" then P.TailLight else P.Safety
+			if id == "poster" then
+				color = P.Black
+			end
+			signText(part, Enum.NormalId.Front, text[1], color, (Enum.Font :: any)[text[2]])
+		end
+	end
+end
+
 local function fallbackBox(ctx: Ctx)
 	S(ctx, "Block", -ctx.hx, ctx.hx, 0, ctx.Y, -ctx.hz, ctx.hz, ctx.color or P.Concrete, M.SmoothPlastic, "Paint")
 end
@@ -666,6 +703,7 @@ function PieceBuilders.build(def: PieceDef): Model
 			end
 		end
 		mesh:Destroy()
+		decorateMesh(ctx, def.Id)
 	else
 		local builder = Builders[def.Id] or fallbackBox
 		builder(ctx)
