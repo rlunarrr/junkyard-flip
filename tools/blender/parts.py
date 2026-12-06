@@ -119,13 +119,13 @@ def wheel(A, p, layout):
     A.lathe("Tyre", [
         (rim_r + 0.02, -face + 0.06), (tr - 0.25, -face), (tr - 0.06, -face + 0.12), (tr, -face + 0.3),
         (tr, face - 0.3), (tr - 0.06, face - 0.12), (tr - 0.25, face), (rim_r + 0.02, face - 0.06),
-    ], IDENTITY, "Rubber", None, "Rubber", segs=16, closed=True)
+    ], IDENTITY, "Rubber", None, "Rubber", segs=12 if style == "Offroad" else 16, closed=True)
     if style == "Offroad":
-        for i in range(16):
-            a = i / 16 * 2 * math.pi
+        for i in range(12):
+            a = i / 12 * 2 * math.pi
             off = w * 0.22 if i % 2 == 0 else -w * 0.22
-            A.box("Tyre_Tread", (w * 0.5, 0.24, 0.55), Angles(a, 0, 0) @ CF(off, tr + 0.02, 0), "Rubber", None, "Rubber")
-    A.ring("SidewallStripe", CF(face + 0.01, 0, 0), 2 * tr - 0.42, 0.1, 0.03, 16, "Steel", None, "Trim")
+            A.box("Tyre_Tread", (w * 0.5, 0.24, 0.7), Angles(a, 0, 0) @ CF(off, tr + 0.02, 0), "Rubber", None, "Rubber", bevel=0)
+    A.ring("SidewallStripe", CF(face + 0.01, 0, 0), 2 * tr - 0.42, 0.1, 0.03, 12 if style == "Offroad" else 16, "Steel", None, "Trim")
     rimD = 2 * r * 0.62
     if style == "Steel":
         A.lathe("Rim", [(0, -0.25), (rimD / 2 + 0.03, -0.25), (rimD / 2 + 0.03, face - 0.05),
@@ -151,12 +151,12 @@ def wheel(A, p, layout):
     else:  # SteelWork
         A.lathe("Rim", [(0, -0.25), (rimD / 2 + 0.03, -0.25), (rimD / 2 + 0.03, face - 0.02),
                         (0, face - 0.02)], IDENTITY, "White", "Metal", "Metal", segs=16)
-        for i in range(6):
-            a = i / 6 * 2 * math.pi
-            A.cylinder("Rim_Holes", 0.04, rimD * 0.16, CF(face, 0, 0) @ Angles(a, 0, 0) @ CF(0, rimD * 0.32, 0), "Black", segs=8)
+        for i in range(5):
+            a = i / 5 * 2 * math.pi
+            A.cylinder("Rim_Holes", 0.04, rimD * 0.16, CF(face, 0, 0) @ Angles(a, 0, 0) @ CF(0, rimD * 0.32, 0), "Black", segs=6)
         A.cylinder("Hub", 0.3, rimD * 0.35, CF(face + 0.1, 0, 0), brand, "Metal", "Brand", segs=12)
-        for i in range(6):
-            a = i / 6 * 2 * math.pi
+        for i in range(5):
+            a = i / 5 * 2 * math.pi
             A.cylinder("LugNuts", 0.12, 0.12, CF(face + 0.26, 0, 0) @ Angles(a, 0, 0) @ CF(0, rimD * 0.12, 0), "Chrome", "Metal", "Metal", segs=6)
 
 

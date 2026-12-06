@@ -39,6 +39,48 @@
     "revisionId": "1",
     "uploadedAt": "2026-12-06T14:50:15+00:00"
   },
+  "car_pickup": {
+    "assetId": "73101500853884",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_car_pickup",
+    "fbx": "assets/meshes/car_pickup.fbx",
+    "meshes": [
+      "ArchTrims",
+      "BedFloor",
+      "Body",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Dashboard",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Glass_Back",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "TailLights",
+      "Tailgate",
+      "Tailgate_Handle",
+      "Underbody"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:53:22+00:00"
+  },
   "hatch_engine_i3": {
     "assetId": "96632658825181",
     "assetType": "Model",
@@ -259,5 +301,240 @@
     "moderationState": "Approved",
     "revisionId": "1",
     "uploadedAt": "2026-12-06T14:50:29+00:00"
+  },
+  "pickup_engine_v6": {
+    "assetId": "104678839571069",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_engine_v6",
+    "fbx": "assets/meshes/pickup_engine_v6.fbx",
+    "meshes": [
+      "AirCleaner",
+      "AirCleaner_Nut",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "ExhaustHeaders",
+      "IntakeManifold",
+      "OilPan",
+      "PlugBoots",
+      "TrimBands",
+      "ValveCovers"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:53:32+00:00"
+  },
+  "pickup_engine_v8": {
+    "assetId": "128632912575411",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_engine_v8",
+    "fbx": "assets/meshes/pickup_engine_v8.fbx",
+    "meshes": [
+      "AirCleaner",
+      "AirCleaner_Nut",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "ExhaustHeaders",
+      "IntakeManifold",
+      "OilPan",
+      "PlugBoots",
+      "TrimBands",
+      "ValveCovers"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:53:41+00:00"
+  },
+  "pickup_exhaust_single": {
+    "assetId": "89970402020793",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_exhaust_single",
+    "fbx": "assets/meshes/pickup_exhaust_single.fbx",
+    "meshes": [
+      "Catalyst",
+      "Hanger",
+      "MufflerBand",
+      "Muffler_Label",
+      "Pipes",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:53:51+00:00"
+  },
+  "pickup_exhaust_stack": {
+    "assetId": "127591495613643",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_exhaust_stack",
+    "fbx": "assets/meshes/pickup_exhaust_stack.fbx",
+    "meshes": [
+      "Muffler_Label",
+      "Pipes",
+      "TipTrim",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:53:57+00:00"
+  },
+  "pickup_gearbox_5spd": {
+    "assetId": "77673549627350",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_gearbox_5spd",
+    "fbx": "assets/meshes/pickup_gearbox_5spd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "ShiftLever",
+      "ShifterBoot",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:54:06+00:00"
+  },
+  "pickup_gearbox_auto": {
+    "assetId": "117021937232422",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_gearbox_auto",
+    "fbx": "assets/meshes/pickup_gearbox_auto.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "CoolerLines",
+      "FluidPan",
+      "Solenoid",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:54:12+00:00"
+  },
+  "pickup_radiator_hd": {
+    "assetId": "132487489887547",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_radiator_hd",
+    "fbx": "assets/meshes/pickup_radiator_hd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Cap",
+      "Core",
+      "FanBlades",
+      "FanShroud",
+      "Hoses",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:54:22+00:00"
+  },
+  "pickup_radiator_stock": {
+    "assetId": "104942283979967",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_radiator_stock",
+    "fbx": "assets/meshes/pickup_radiator_stock.fbx",
+    "meshes": [
+      "Cap",
+      "Core",
+      "FanBlades",
+      "FanShroud",
+      "Hoses",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:54:37+00:00"
+  },
+  "pickup_susp_leaf": {
+    "assetId": "137873414148557",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_susp_leaf",
+    "fbx": "assets/meshes/pickup_susp_leaf.fbx",
+    "meshes": [
+      "ClampPlate",
+      "Leaves",
+      "Leaves_Top",
+      "Spacer",
+      "UBolts"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:54:59+00:00"
+  },
+  "pickup_susp_liftkit": {
+    "assetId": "126342548326773",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_susp_liftkit",
+    "fbx": "assets/meshes/pickup_susp_liftkit.fbx",
+    "meshes": [
+      "Damper_Body",
+      "Damper_Rod",
+      "LiftBlock",
+      "Mounts",
+      "Reservoir",
+      "ReservoirHose",
+      "Spring",
+      "SpringSeat"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:55:05+00:00"
+  },
+  "pickup_towhitch": {
+    "assetId": "135186628176251",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_towhitch",
+    "fbx": "assets/meshes/pickup_towhitch.fbx",
+    "meshes": [
+      "Cover",
+      "Drawbar",
+      "Receiver",
+      "TrimPin"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:55:15+00:00"
+  },
+  "pickup_wheels_offroad": {
+    "assetId": "99921682694592",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_wheels_offroad",
+    "fbx": "assets/meshes/pickup_wheels_offroad.fbx",
+    "meshes": [
+      "Hub",
+      "LugNuts",
+      "Rim",
+      "Rim_Holes",
+      "SidewallStripe",
+      "Tyre",
+      "Tyre_Tread"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:55:38+00:00"
+  },
+  "pickup_wheels_steel": {
+    "assetId": "114156524038631",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pickup_wheels_steel",
+    "fbx": "assets/meshes/pickup_wheels_steel.fbx",
+    "meshes": [
+      "Hub",
+      "LugNuts",
+      "Rim",
+      "Rim_Holes",
+      "SidewallStripe",
+      "Tyre"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:55:53+00:00"
   }
 }

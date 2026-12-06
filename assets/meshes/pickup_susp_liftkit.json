@@ -1,0 +1,180 @@
+{
+  "asset": "pickup_susp_liftkit",
+  "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+  "triangles": 668,
+  "meshes": {
+    "Damper_Body": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.715,
+        0.0
+      ],
+      "size": [
+        0.38,
+        1.43,
+        0.361
+      ],
+      "triangles": 36
+    },
+    "Damper_Rod": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.95,
+        0.0
+      ],
+      "size": [
+        0.15,
+        1.3,
+        0.15
+      ],
+      "triangles": 28
+    },
+    "SpringSeat": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.78,
+        0.0
+      ],
+      "size": [
+        0.95,
+        0.1,
+        0.926
+      ],
+      "triangles": 52
+    },
+    "Mounts": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.27,
+        0.0
+      ],
+      "size": [
+        0.95,
+        2.84,
+        0.926
+      ],
+      "triangles": 136
+    },
+    "Spring": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.638,
+        0.0
+      ],
+      "size": [
+        1.0,
+        1.612,
+        1.0
+      ],
+      "triangles": 324
+    },
+    "LiftBlock": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.9,
+        0.0
+      ],
+      "size": [
+        0.8,
+        0.45,
+        0.8
+      ],
+      "triangles": 44
+    },
+    "Reservoir": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.4,
+        1.56,
+        0.25
+      ],
+      "size": [
+        0.3,
+        0.8,
+        0.3
+      ],
+      "triangles": 28
+    },
+    "ReservoirHose": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.25,
+        0.91,
+        0.175
+      ],
+      "size": [
+        0.353,
+        0.323,
+        0.223
+      ],
+      "triangles": 20
+    }
+  },
+  "extra": {
+    "socket": "Suspension",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_susp_liftkit.fbx"
+}

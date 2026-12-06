@@ -1,0 +1,159 @@
+{
+  "asset": "pickup_gearbox_5spd",
+  "pivot": "bottom centre (mounting point), front of the part faces -Z",
+  "triangles": 564,
+  "meshes": {
+    "Case": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.862,
+        -0.029
+      ],
+      "size": [
+        1.626,
+        1.667,
+        2.142
+      ],
+      "triangles": 308
+    },
+    "TrimRing": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.863,
+        -1.05
+      ],
+      "size": [
+        1.682,
+        1.725,
+        0.08
+      ],
+      "triangles": 52
+    },
+    "Case_Ribs": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.632,
+        0.575
+      ],
+      "size": [
+        1.15,
+        1.035,
+        0.547
+      ],
+      "triangles": 36
+    },
+    "TailShaft": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.632,
+        1.2
+      ],
+      "size": [
+        0.403,
+        0.403,
+        0.5
+      ],
+      "triangles": 28
+    },
+    "BrandPlate": {
+      "role": "Brand",
+      "color": [
+        70,
+        72,
+        80
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.563,
+        0.69,
+        0.632
+      ],
+      "size": [
+        0.06,
+        0.403,
+        0.92
+      ],
+      "triangles": 12
+    },
+    "ShifterBoot": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.534,
+        0.659
+      ],
+      "size": [
+        0.4,
+        1.083,
+        0.433
+      ],
+      "triangles": 108
+    },
+    "ShiftLever": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.517,
+        0.625
+      ],
+      "size": [
+        0.104,
+        0.864,
+        0.219
+      ],
+      "triangles": 20
+    }
+  },
+  "extra": {
+    "socket": "Gearbox",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_gearbox_5spd.fbx"
+}

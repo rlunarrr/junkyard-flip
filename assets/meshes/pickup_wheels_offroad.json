@@ -1,0 +1,159 @@
+{
+  "asset": "pickup_wheels_offroad",
+  "pivot": "hub centre, axle along X, outer face +X",
+  "triangles": 788,
+  "meshes": {
+    "Tyre": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.6,
+        3.3,
+        3.3
+      ],
+      "triangles": 192
+    },
+    "Tyre_Tread": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.504,
+        3.58,
+        3.58
+      ],
+      "triangles": 144
+    },
+    "SidewallStripe": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.81,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.03,
+        2.88,
+        2.88
+      ],
+      "triangles": 96
+    },
+    "Rim": {
+      "role": "Metal",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.265,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.03,
+        2.23,
+        2.23
+      ],
+      "triangles": 64
+    },
+    "Rim_Holes": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.8,
+        0.074,
+        0.0
+      ],
+      "size": [
+        0.05,
+        1.588,
+        1.651
+      ],
+      "triangles": 100
+    },
+    "Hub": {
+      "role": "Brand",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.9,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.3,
+        0.76,
+        0.76
+      ],
+      "triangles": 92
+    },
+    "LugNuts": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.06,
+        0.027,
+        0.0
+      ],
+      "size": [
+        0.12,
+        0.586,
+        0.609
+      ],
+      "triangles": 100
+    }
+  },
+  "extra": {
+    "socket": "Wheels",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_wheels_offroad.fbx"
+}

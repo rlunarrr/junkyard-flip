@@ -1,0 +1,243 @@
+{
+  "asset": "pickup_engine_v8",
+  "pivot": "bottom centre (mounting point), front of the part faces -Z",
+  "triangles": 1096,
+  "meshes": {
+    "OilPan": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "size": [
+        2.0,
+        0.4,
+        2.6
+      ],
+      "triangles": 44
+    },
+    "Block": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.091,
+        0.0
+      ],
+      "size": [
+        2.789,
+        1.382,
+        3.2
+      ],
+      "triangles": 196
+    },
+    "ValveCovers": {
+      "role": "Brand",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.633,
+        0.0
+      ],
+      "size": [
+        3.014,
+        0.662,
+        2.9
+      ],
+      "triangles": 88
+    },
+    "TrimBands": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.535,
+        0.0
+      ],
+      "size": [
+        2.937,
+        0.646,
+        3.1
+      ],
+      "triangles": 24
+    },
+    "ExhaustHeaders": {
+      "role": "Metal",
+      "color": [
+        196,
+        120,
+        80
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.595,
+        0.0
+      ],
+      "size": [
+        3.916,
+        1.21,
+        2.63
+      ],
+      "triangles": 216
+    },
+    "PlugBoots": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.275,
+        0.0
+      ],
+      "size": [
+        3.275,
+        0.32,
+        2.556
+      ],
+      "triangles": 160
+    },
+    "IntakeManifold": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.233,
+        -0.275
+      ],
+      "size": [
+        1.156,
+        0.815,
+        3.15
+      ],
+      "triangles": 72
+    },
+    "AirCleaner": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.84,
+        0.0
+      ],
+      "size": [
+        1.7,
+        0.35,
+        1.7
+      ],
+      "triangles": 124
+    },
+    "AirCleaner_Nut": {
+      "role": "Brand",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.09,
+        0.0
+      ],
+      "size": [
+        0.25,
+        0.2,
+        0.217
+      ],
+      "triangles": 20
+    },
+    "CrankPulley": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.6,
+        -1.68
+      ],
+      "size": [
+        0.808,
+        0.85,
+        0.15
+      ],
+      "triangles": 76
+    },
+    "Alternator": {
+      "role": "Metal",
+      "color": [
+        190,
+        196,
+        204
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.088,
+        1.44,
+        -1.35
+      ],
+      "size": [
+        0.666,
+        0.7,
+        0.55
+      ],
+      "triangles": 76
+    }
+  },
+  "extra": {
+    "socket": "Engine",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_engine_v8.fbx"
+}
