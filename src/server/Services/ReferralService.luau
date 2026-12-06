@@ -48,6 +48,7 @@ end
 
 -- Section 6.3 step 5: atomically claims the invitee. Returns true only the first time ever.
 local function claimInvitee(inviteeId: number, inviterId: number): boolean
+	-- (recursive once, below, when Studio has no DataStore access)
 	if not ledgerStore then
 		if memoryLedger[inviteeId] then
 			return false
@@ -68,6 +69,11 @@ local function claimInvitee(inviteeId: number, inviterId: number): boolean
 	end)
 	if not ok then
 		warn(`[ReferralService] ledger write failed for {inviteeId}: {err}`)
+		if isStudio then
+			-- Studio without API access: fall back to the in-memory ledger so invites can be tested
+			ledgerStore = nil
+			return claimInvitee(inviteeId, inviterId)
+		end
 		return false -- try again on the next tick
 	end
 	return claimed
@@ -153,7 +159,7 @@ local function onLoaded(player: Player)
 end
 
 function ReferralService.Init()
-	if GameConfig.SAVING_ENABLED then
+	if GameConfig.SAVING_ENABLED and not DataService.IsMock() then
 		local ok, store = pcall(function()
 			return DataStoreService:GetDataStore(Crew.REWARD_LEDGER_STORE)
 		end)

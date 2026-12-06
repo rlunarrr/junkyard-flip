@@ -49,7 +49,7 @@ local function makeData(
 		BuildRules.Add(layout, { Id = id, X = index * 30, Y = 0, Z = 0, R = 0, T = 0, Paid = 0 })
 	end
 	return {
-		DataVersion = 1,
+		DataVersion = 2,
 		Cash = 0,
 		LifetimeEarned = 0,
 		GarageLevel = garageLevel,
@@ -65,6 +65,9 @@ local function makeData(
 		Passes = {},
 		PurchaseIds = {},
 		StarterPackBought = false,
+		Cosmetics = {},
+		RedeemedCodes = {},
+		Purchases = { Count = 0, RobuxSpent = 0, FirstAt = 0, LastAt = 0, ByProduct = {} },
 		Tickets = { GoldenPile = 0, BarnFindKey = 0 },
 		ReferralRewardsThisWeek = 0,
 		ReferralWeekStart = 0,
@@ -72,7 +75,17 @@ local function makeData(
 		Vouchers = {},
 		RebirthCount = 0,
 		Settings = { Music = 0.6, Sfx = 0.8 },
-		Onboarding = { GuaranteedSearchesLeft = 0 },
+		Onboarding = { GuaranteedSearchesLeft = 0, FunnelDone = {} },
+		Stats = {
+			FirstJoinAt = 0,
+			LastJoinAt = 0,
+			Sessions = 0,
+			PlaySeconds = 0,
+			VehiclesSold = 0,
+			InvitesSent = 0,
+			HaulsDelivered = 0,
+			LegendariesFound = 0,
+		},
 	}
 end
 

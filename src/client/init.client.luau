@@ -10,6 +10,7 @@
 
 local Controllers = script.Controllers
 local ORDER = {
+	"DataStatusController", -- first: covers the screen until saved data has loaded
 	"StateController",
 	"UIController",
 	"FXController",

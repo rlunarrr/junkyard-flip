@@ -7,7 +7,7 @@
   Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Graybox/TowWorld,
             Services/*,
             Tests/LootAndPriceTests, Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests,
-            Tests/CrewTests, Tests/MapTests
+            Tests/CrewTests, Tests/MapTests, Tests/DataTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -96,4 +96,5 @@ if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.CrewTests) :: any)
 	task.spawn(require(script.Tests.BuildTests) :: any)
 	task.spawn(require(script.Tests.MapTests) :: any)
+	task.spawn(require(script.Tests.DataTests) :: any)
 end
