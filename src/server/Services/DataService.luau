@@ -5,7 +5,7 @@
             Owns the data template and migrations. Other services read data through
             DataService.Get(player) and call DataService.MarkChanged(player) after editing it.
   Doc:      Development guideline, section 3 (Saving, Player data shape)
-  Uses:     ProfileStore (Wally: ServerStorage/ServerPackages), Config/Game, Config/Economy
+  Uses:     ProfileStore (Wally: ServerStorage/ServerPackages), Config/Game, Config/Economy, BuildRules
   Used by:  Every other service; ClientStateService listens to OnChanged; ReferralService uses
             SendMessage/OnMessage for offline inviter rewards (section 6.3 step 6)
   Notes:    While Config/Game.SAVING_ENABLED is false it uses ProfileStore's Mock store
@@ -27,6 +27,7 @@ local ProfileStore = require(profileStoreModule :: ModuleScript) :: any
 local GameConfig = require(ReplicatedStorage.Shared.Config.Game)
 local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 local Types = require(ReplicatedStorage.Shared.Types)
+local BuildRules = require(ReplicatedStorage.Shared.BuildRules)
 
 local CURRENT_DATA_VERSION = 1
 
@@ -96,6 +97,12 @@ local function onPlayerAdded(player: Player)
 	profile:AddUserId(player.UserId) -- GDPR
 	profile:Reconcile() -- fills fields added to TEMPLATE since this profile was made
 	migrate(profile.Data)
+	-- A garage with no layout yet gets the starter layout (one lift) before any service sees it,
+	-- so the first project and the 60-second first sale work without opening build mode.
+	if not BuildRules.GetLayout(profile.Data.Plot) then
+		profile.Data.Plot.ActiveLayout = 1
+		profile.Data.Plot.Layouts = { BuildRules.StarterLayout(os.time()) }
+	end
 
 	profile.OnSessionEnd:Connect(function()
 		profiles[player] = nil

@@ -24,6 +24,7 @@ local EVENTS = {
 	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
 	HeavyHaul_Status = "HeavyHaul_Status", -- (status: HaulStatus) to ALL, whenever the haul changes
 	HeavyHaul_Announced = "HeavyHaul_Announced", -- (typeName: string, zoneName: string) to ALL, fixed chat template
+	Build_StateChanged = "Build_StateChanged", -- (state: BuildRules.BuildState) to the plot owner only
 }
 
 -- Client -> server requests. Every handler validates its arguments (section 13).
@@ -44,6 +45,15 @@ local FUNCTIONS = {
 	Crew_InviteOpened = "Crew_InviteOpened", -- () -> (ok) analytics only: the invite prompt was opened
 	Scavenge_ArmGoldenPile = "Scavenge_ArmGoldenPile", -- (on: boolean) -> (ok, message?) use a ticket on the next pile
 	HeavyHaul_RequestStatus = "HeavyHaul_RequestStatus", -- () -> HaulStatus, for players who join mid-haul
+	-- Build mode (section 5.3). Positions are plot-local studs; the server re-checks every rule.
+	Build_RequestState = "Build_RequestState", -- () -> BuildState?
+	Build_Place = "Build_Place", -- (pieceId, x, y, z, r) -> (ok, message?)
+	Build_Move = "Build_Move", -- (uid, x, y, z, r) -> (ok, message?) move and/or rotate
+	Build_Paint = "Build_Paint", -- (uid, colourId?, materialId?) -> (ok, message?)
+	Build_Delete = "Build_Delete", -- (uid) -> (ok, message?) refunds 100% within 60 s, then 50%
+	Build_Fill = "Build_Fill", -- (pieceId, x1, z1, x2, z2) -> (ok, message?) floor fill
+	Build_Undo = "Build_Undo", -- () -> (ok, message?)
+	Build_Redo = "Build_Redo", -- () -> (ok, message?)
 }
 
 local Remotes = {
