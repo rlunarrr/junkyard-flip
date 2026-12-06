@@ -25,7 +25,8 @@ local ProjectCarView = {}
 local LIFT_SIZE = Vector3.new(12, 9, 18)
 local RAISE = 1.2 -- the car sits this far above wheels-on-floor, held by the lift arms
 
--- Adds the lift piece on top of the graybox lift pad. `top` is the pad's top-centre CFrame.
+-- Graybox only: adds the lift piece on a lift pad (build mode places its own lift pieces).
+-- `top` is the pad's top-centre CFrame.
 function ProjectCarView.AddLift(parent: Instance, name: string, top: CFrame): Model
 	local lift = LiftPiece({ Id = "lift_2post", Size = LIFT_SIZE }) :: Model
 	lift.Name = name
@@ -53,6 +54,10 @@ end
 function ProjectCarView.Refresh(holder: Model, top: CFrame, project: Types.Project?, data: Types.PlayerData, visible: boolean, force: boolean?)
 	local sig = signature(project, data, visible)
 	if not force and holder:GetAttribute("ViewSignature") == sig then
+		-- same look: just follow the lift (players can move lifts in build mode)
+		if sig ~= "hidden" and holder.WorldPivot ~= top then
+			holder:PivotTo(top)
+		end
 		return
 	end
 	holder:SetAttribute("ViewSignature", sig)
@@ -94,6 +99,8 @@ function ProjectCarView.Refresh(holder: Model, top: CFrame, project: Types.Proje
 		child.Parent = holder
 	end
 	model:Destroy()
+	-- holder pivot = lift floor centre, so later calls can move the whole car with the lift
+	holder.WorldPivot = top
 end
 
 return ProjectCarView
