@@ -486,7 +486,7 @@ local function updateBanner(banner: TextLabel)
 		local buyer = Workspace:GetAttribute("CashRushBuyer")
 		banner.Text = string.format(
 			"💸 CASH RUSH 2x  %d:%02d%s",
-			left // 60,
+			math.floor(left / 60),
 			math.floor(left % 60),
 			if typeof(buyer) == "string" then `  thanks {buyer}!` else ""
 		)
