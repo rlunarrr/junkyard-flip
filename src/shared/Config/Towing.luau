@@ -28,6 +28,9 @@ return {
 	-- Wrecks you can tow home whole (section 5.4: towing whole vehicles home). Delivering one to
 	-- your garage turns an EMPTY lift into that vehicle with some parts already fitted. GUESS.
 	WRECK_SPAWN_WEIGHTS = { car_hatch = 3, car_pickup = 1 } :: { [string]: number },
+	-- Where towable wrecks spawn (map x/z; height comes from the ground). Inside the scrapyard
+	-- (Config/Map.SCRAPYARD_CENTER -820, 0), clear of the search area, landmarks and haul spots.
+	WRECK_SPOTS = { { x = -830, z = -75 }, { x = -830, z = 85 } },
 	WRECK_RESPAWN_SECONDS = 120,
 	WRECK_ABANDON_SECONDS = 90, -- left unhitched this long away from its spot = goes back
 	WRECK_PARTS_MIN = 2,

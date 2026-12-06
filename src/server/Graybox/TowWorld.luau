@@ -5,22 +5,21 @@
             yet. Once you place markers by hand (any part tagged TowWreckSpawn, front facing -Z),
             this module does nothing.
   Doc:      Development guideline, section 5.4 (Tow trucks), 9 (block out first)
-  Uses:     CollectionService tag TowWreckSpawn
+  Uses:     Config/Towing (WRECK_SPOTS), Map/MapHeight; CollectionService tag TowWreckSpawn
   Used by:  Server bootstrap (after GrayboxWorld)
   Studio:   Workspace/Zones/Scrapyard/TowWreckSpawns/TowWreckSpawn_NN (tag: TowWreckSpawn)
 ]]
 
 local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
+
+local Towing = require(ReplicatedStorage.Shared.Config.Towing)
+local MapHeight = require(ReplicatedStorage.Shared.Map.MapHeight)
 
 local TowWorld = {}
 
 local TAG = "TowWreckSpawn"
--- Graybox scrapyard is centred on (-100, 0, 0); these sit clear of the piles and strip-only wrecks.
-local SPOTS = {
-	Vector3.new(-210, 0, 100),
-	Vector3.new(-90, 0, 110),
-}
 
 function TowWorld.Build()
 	if #CollectionService:GetTagged(TAG) > 0 then
@@ -31,7 +30,8 @@ function TowWorld.Build()
 	local folder = Instance.new("Folder")
 	folder.Name = "TowWreckSpawns"
 	folder.Parent = parent
-	for index, position in SPOTS do
+	for index, spot in Towing.WRECK_SPOTS do
+		local position = Vector3.new(spot.x, MapHeight.Ground(spot.x, spot.z), spot.z)
 		local marker = Instance.new("Part")
 		marker.Name = string.format("TowWreckSpawn_%02d", index)
 		marker.Anchored = true

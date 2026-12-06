@@ -13,7 +13,6 @@ Last updated: 2026-12-06   Game version: 0.1.0-graybox
 
 Systems by keyword        Doc section   State    Details
   Project setup ......... 2             DONE     SYSTEM_MAP: PROJECT SETUP
-  Graybox world ......... Investment    TEST     SYSTEM_MAP: GRAYBOX WORLD
   Data saving ........... 3             TEST     SYSTEM_MAP: DATA  (Mock store in graybox)
   Economy ............... 3             TEST     SYSTEM_MAP: ECONOMY
   Price formula ......... 3             TEST     SYSTEM_MAP: PRICE FORMULA
@@ -29,14 +28,12 @@ Systems by keyword        Doc section   State    Details
   Driving and stats ..... 4.5           TEST     SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
   Drag strip ............ 4.5, 5.5      TEST     SYSTEM_MAP: DRAG STRIP (stage B)
   Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
-  Build mode ............ 5.3           LATER    (after prototype passes)
+  Open world map ........ 5.5, 9        TEST     SYSTEM_MAP: OPEN WORLD MAP (v1 layout, graybox art)
   Crew Boost ............ 6.1           TEST     SYSTEM_MAP: CREW BOOST
   Heavy Hauls ........... 6.2           TEST     SYSTEM_MAP: HEAVY HAULS (stand-in towing)
   Invite rewards ........ 6.3           TEST     SYSTEM_MAP: INVITE REWARDS
   Crew Garage ........... 6.4           LATER    (month 2, owner confirmed 2026-12-06)
   Build mode ............ 5.3           TEST     SYSTEM_MAP: BUILD MODE
-  Crew Boost ............ 6.1           LATER
-  Heavy Hauls ........... 6.2           LATER
 
 TEST = code complete, waiting for a Studio playtest before it counts as DONE.
 
@@ -125,6 +122,20 @@ Branch:      main
             DragSim time. Session-only bests (no saving in graybox).
 2026-12-06  Started stage B before the 5-player go gate, on the owner's "keep pushing".
 
+2026-12-06  Map v1 is generated in code (terrain + parts) because Rojo can't sync Terrain. One shared
+            height function (Map/MapHeight) feeds the terrain, part placement and the tests. Bake the
+            terrain into the place before publishing so live servers don't spend seconds on it.
+2026-12-06  Map layout: 4,096-stud square, highway ring at +-1,600 (rounded, 40 wide), town in the
+            middle (3 x 3 grid, 320 pitch, 8 plots + spawn square), scrapyard west of the spawn so
+            the spawn faces its "SCRAP HERE" gate, drag strip in the north running west, Barn
+            Country fenced in the south-east as "coming soon", 3 dirt trails, mountains outside the
+            ring. Every road is graded under 8% (trails 20%), checked by MapTests.
+2026-12-06  Scrapyard keeps 6 piles + 2 wrecks (stage A counts) because the economy sim and the
+            playtest were tuned on that; respawn timers are per player, so more piles = faster cash.
+2026-12-06  Barn Country unlock price ($10,000) is a placeholder; the gate stays closed in v1.
+2026-12-06  Road surfaces are terrain (Asphalt/Ground), not parts: cheap with streaming and no seams.
+            Painted lines are thin non-colliding parts. Wheel friction ignores the ground material
+            for now (ChassisBuilder's FrictionWeight 100), so off-road grip isn't felt yet.
 2026-12-06  Build mode: every piece is placed by the player, including lifts, the repair bench and the
             paint booth; the fixed 5-lift pad is gone. New profiles get one starter lift (a normal
             piece they can move) so the first project and the 60 s first sale still work.
@@ -162,6 +173,9 @@ Branch:      main
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Open world map v1 (graybox): procedural terrain, roads and trails, town plots, spawn
+            square, scrapyard, drag strip moved onto the map, locked Barn Country gate, petrol
+            stations, minimap + full map. MapTests pass offline (Lune); not yet played in Studio.
 2026-12-06  Crew co-op: Crew Boost (CrewService), invite rewards (ReferralService, Golden Pile ticket,
             Flatbed voucher, offline inviter via ProfileStore messages), bus Heavy Haul
             (HeavyHaulService), HUD badge/invite/ticket/haul card, CrewTests. Tests pass under Lune;

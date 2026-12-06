@@ -12,7 +12,7 @@
             Also spawns the player's tow truck (section 5.4) on the same chassis, with fixed stats.
   Remotes:  Drive_Spawn, Drive_SpawnTruck, Drive_Return, Drive_Flip
   Studio:   Workspace/Vehicles/Car_<UserId>; spawn pads are parts tagged DriveSpawn with a
-            PlotName attribute (built by Graybox/DragStripWorld)
+            PlotName attribute (built by World/ZoneBuilder)
 ]]
 
 local CollectionService = game:GetService("CollectionService")

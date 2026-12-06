@@ -7,7 +7,7 @@
             dressing (tyre stacks, crushed-car stack, drums, pallets) around the yard.
   Doc:      Development guideline, section 9.1 (Scrapyard), section 9 method step 3 (dress areas)
   Uses:     Models/PropModels, Config/Game (MODEL_VIEWS)
-  Used by:  Server bootstrap (after GrayboxWorld.Build), re-run when meshes load
+  Used by:  Server bootstrap (after World/MapBuilder.Build), re-run when meshes load
   Studio:   Workspace/Zones/Scrapyard/{ScrapPiles,Wrecks}/*/Visual, Workspace/Zones/Scrapyard/Dressing
 ]]
 
