@@ -1,7 +1,7 @@
 {
   "asset": "work_repair_bench",
   "pivot": "bottom centre on the floor; Root box 8x4x3 centred at (0, 2.0, 0), front -Z",
-  "triangles": 1580,
+  "triangles": 812,
   "textures": {
     "ColorMap": "assets/textures/work_repair_bench_ColorMap.png",
     "NormalMap": "assets/textures/work_repair_bench_NormalMap.png",
@@ -29,7 +29,7 @@
         3.0
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Frame": {
       "role": "Metal",
@@ -51,7 +51,7 @@
         2.7
       ],
       "surfaceAppearance": true,
-      "triangles": 432
+      "triangles": 176
     },
     "Shelf": {
       "role": "Plain",
@@ -73,7 +73,7 @@
         2.6
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Drawers": {
       "role": "Plain",
@@ -95,7 +95,7 @@
         2.85
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Drawer_Gaps": {
       "role": "Plain",
@@ -161,7 +161,7 @@
         0.9
       ],
       "surfaceAppearance": true,
-      "triangles": 216
+      "triangles": 88
     },
     "Vice_Jaw": {
       "role": "Metal",
@@ -183,7 +183,7 @@
         0.35
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Vice_Screw": {
       "role": "Metal",
@@ -227,7 +227,7 @@
         0.627
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Tools_Steel": {
       "role": "Metal",
@@ -249,7 +249,7 @@
         0.628
       ],
       "surfaceAppearance": true,
-      "triangles": 128
+      "triangles": 64
     }
   },
   "extra": {

@@ -4,6 +4,7 @@
 
 Shape (sorted keys, 2-space indent), synced into the game as ReplicatedStorage.MeshManifest:
 { "<asset>": { "assetId": "<id or ''>", "pivot": "<text>",
+               "textures": { "ColorMap" | "NormalMap" | "RoughnessMap" | "MetalnessMap": "<image id>" },
                "meshes": { "<Mesh>": { "role", "color" [r,g,b], "material", "transparency",
                                        "center" [x,y,z], "size" [x,y,z], "surfaceAppearance" bool } } } }
 "surfaceAppearance": true means the MeshPart gets a SurfaceAppearance built from the asset's

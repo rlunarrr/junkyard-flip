@@ -1,7 +1,7 @@
 {
   "asset": "work_paint_booth",
   "pivot": "bottom centre on the floor; Root box 14x10x22 centred at (0, 5.0, 0), front -Z",
-  "triangles": 1924,
+  "triangles": 972,
   "textures": {
     "ColorMap": "assets/textures/work_paint_booth_ColorMap.png",
     "NormalMap": "assets/textures/work_paint_booth_NormalMap.png",
@@ -29,7 +29,7 @@
         22.0
       ],
       "surfaceAppearance": true,
-      "triangles": 648
+      "triangles": 264
     },
     "Walls": {
       "role": "Plain",
@@ -51,7 +51,7 @@
         21.85
       ],
       "surfaceAppearance": true,
-      "triangles": 324
+      "triangles": 132
     },
     "Windows": {
       "role": "Glass",
@@ -139,7 +139,7 @@
         22.0
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Roof_Plenum": {
       "role": "Metal",
@@ -161,7 +161,7 @@
         16.0
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "CeilingLights": {
       "role": "Light",
@@ -183,7 +183,7 @@
         19.0
       ],
       "surfaceAppearance": false,
-      "triangles": 216
+      "triangles": 88
     },
     "Header": {
       "role": "Metal",
@@ -205,7 +205,7 @@
         0.3
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Header_Sign": {
       "role": "Plain",
@@ -271,7 +271,7 @@
         0.4
       ],
       "surfaceAppearance": true,
-      "triangles": 164
+      "triangles": 108
     },
     "Hose": {
       "role": "Plain",

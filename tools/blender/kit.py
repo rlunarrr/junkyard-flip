@@ -208,6 +208,7 @@ class Asset:
         self.order = []
         self.bevel = BEVEL
         self.segments = 3            # bevel segments: rounded, not chamfered
+        self.small_segments = 2      # segments for small bevels (< 0.15 stud)
         self.weathering = None       # (amount, rng)
         self.extra = {}              # extra info for the per-asset json (hinges, root box...)
         self.root = Matrix.Identity(4)  # applied to every primitive (e.g. a bike lying on its side)
@@ -272,7 +273,7 @@ class Asset:
         w =self.bevel if bevel is None else bevel
         if w and w > 0:
             if segments is None:
-                segments = 1 if w < 0.04 else 2 if w < 0.15 else self.segments
+                segments = 1 if w < 0.04 else self.small_segments if w < 0.15 else self.segments
             edges = set()
             for f in faces:
                 for e in f.edges:

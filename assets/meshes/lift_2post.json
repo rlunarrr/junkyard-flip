@@ -1,7 +1,7 @@
 {
   "asset": "lift_2post",
   "pivot": "bottom centre on the floor; Root box 12x9x18 centred at (0, 4.5, 0), front -Z",
-  "triangles": 2248,
+  "triangles": 1192,
   "textures": {
     "ColorMap": "assets/textures/lift_2post_ColorMap.png",
     "NormalMap": "assets/textures/lift_2post_NormalMap.png",
@@ -29,7 +29,7 @@
         2.2
       ],
       "surfaceAppearance": true,
-      "triangles": 216
+      "triangles": 88
     },
     "Posts": {
       "role": "Metal",
@@ -51,7 +51,7 @@
         1.15
       ],
       "surfaceAppearance": true,
-      "triangles": 432
+      "triangles": 176
     },
     "Carriages": {
       "role": "Metal",
@@ -73,7 +73,7 @@
         1.2
       ],
       "surfaceAppearance": true,
-      "triangles": 216
+      "triangles": 88
     },
     "Arms": {
       "role": "Metal",
@@ -90,12 +90,12 @@
         0.0
       ],
       "size": [
-        9.607,
+        9.577,
         0.35,
-        7.307
+        7.277
       ],
       "surfaceAppearance": true,
-      "triangles": 432
+      "triangles": 176
     },
     "ArmPads": {
       "role": "Rubber",
@@ -117,7 +117,7 @@
         7.961
       ],
       "surfaceAppearance": true,
-      "triangles": 464
+      "triangles": 304
     },
     "SafetyStripes": {
       "role": "Plain",
@@ -161,7 +161,7 @@
         0.8
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "Hoses": {
       "role": "Plain",
@@ -205,7 +205,7 @@
         0.7
       ],
       "surfaceAppearance": true,
-      "triangles": 108
+      "triangles": 44
     },
     "ControlButtons": {
       "role": "Light",

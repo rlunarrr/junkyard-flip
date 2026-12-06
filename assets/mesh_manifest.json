@@ -1,6 +1,6 @@
 {
   "ScrapPile_Large": {
-    "assetId": "",
+    "assetId": "116390966375587",
     "meshes": {
       "Drums_FadedBlue": {
         "center": [
@@ -193,10 +193,15 @@
       }
     },
     "pivot": "bottom centre on the ground; footprint 14x14, height 6",
-    "textures": {}
+    "textures": {
+      "ColorMap": "99818651722306",
+      "MetalnessMap": "84125673953062",
+      "NormalMap": "138865717456187",
+      "RoughnessMap": "116398493352286"
+    }
   },
   "ScrapPile_Medium": {
-    "assetId": "",
+    "assetId": "95768188306085",
     "meshes": {
       "Drums_FadedBlue": {
         "center": [
@@ -431,10 +436,15 @@
       }
     },
     "pivot": "bottom centre on the ground; footprint 10x10, height 4",
-    "textures": {}
+    "textures": {
+      "ColorMap": "103179716521757",
+      "MetalnessMap": "120273606390280",
+      "NormalMap": "73937331509168",
+      "RoughnessMap": "76940216271440"
+    }
   },
   "ScrapPile_Small": {
-    "assetId": "",
+    "assetId": "109083224870826",
     "meshes": {
       "Drums_Rust": {
         "center": [
@@ -585,36 +595,221 @@
       }
     },
     "pivot": "bottom centre on the ground; footprint 7x7, height 3",
-    "textures": {}
+    "textures": {
+      "ColorMap": "79192828338332",
+      "MetalnessMap": "71304577373472",
+      "NormalMap": "71607903732657",
+      "RoughnessMap": "127965945962674"
+    }
   },
-  "Wreck_bus": {
-    "assetId": "",
+  "Wreck_bike": {
+    "assetId": "116268181935768",
     "meshes": {
-      "ArchTrims": {
+      "Chainring": {
         "center": [
-          0.0,
-          2.425,
-          -0.5
+          1.35,
+          1.38,
+          0.35
         ],
         "color": [
-          36,
-          36,
-          40
+          171,
+          96,
+          56
         ],
-        "material": "SmoothPlastic",
-        "role": "Rubber",
+        "material": "CorrodedMetal",
+        "role": "Metal",
         "size": [
-          9.2,
-          0.25,
-          27.8
+          0.9,
+          0.06,
+          0.877
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
       },
+      "Cockpit": {
+        "center": [
+          0.313,
+          0.868,
+          -0.821
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          3.189,
+          0.596,
+          2.448
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Cockpit_C786c60": {
+        "center": [
+          0.013,
+          1.08,
+          -0.461
+        ],
+        "color": [
+          120,
+          108,
+          96
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          2.687,
+          2.0,
+          3.139
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Decal": {
+        "center": [
+          0.475,
+          1.08,
+          -0.98
+        ],
+        "color": [
+          244,
+          204,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Brand",
+        "size": [
+          0.643,
+          0.4,
+          0.828
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Fork": {
+        "center": [
+          0.55,
+          1.08,
+          -1.925
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          1.016,
+          0.722,
+          0.887
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame": {
+        "center": [
+          0.431,
+          1.08,
+          0.344
+        ],
+        "color": [
+          96,
+          156,
+          132
+        ],
+        "material": "Metal",
+        "role": "Paint",
+        "size": [
+          2.155,
+          0.706,
+          4.02
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame_Rust": {
+        "center": [
+          0.191,
+          1.08,
+          -0.479
+        ],
+        "color": [
+          171,
+          96,
+          56
+        ],
+        "material": "CorrodedMetal",
+        "role": "Paint",
+        "size": [
+          2.381,
+          0.36,
+          3.089
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Grips": {
+        "center": [
+          0.215,
+          1.08,
+          -0.26
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          3.45,
+          2.1,
+          3.62
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "TrimBand": {
+        "center": [
+          -0.3,
+          1.08,
+          0.8
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "SmoothPlastic",
+        "role": "Trim",
+        "size": [
+          0.191,
+          0.42,
+          0.416
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the ground; e-bike frame lying on its left side, front -Z",
+    "textures": {
+      "ColorMap": "130963271687748",
+      "MetalnessMap": "135083399247242",
+      "NormalMap": "128836039515933",
+      "RoughnessMap": "140650126049652"
+    }
+  },
+  "Wreck_bus": {
+    "assetId": "115183167383828",
+    "meshes": {
       "Body": {
         "center": [
           0.0,
-          2.75,
+          3.05,
           0.0
         ],
         "color": [
@@ -626,8 +821,8 @@
         "role": "Paint",
         "size": [
           9.0,
-          7.3,
-          36.0
+          7.9,
+          36.8
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -635,7 +830,7 @@
       "Body_Ccc9c48": {
         "center": [
           0.0,
-          3.05,
+          2.75,
           0.0
         ],
         "color": [
@@ -646,8 +841,8 @@
         "material": "SmoothPlastic",
         "role": "Paint",
         "size": [
-          9.0,
-          7.9,
+          9.32,
+          7.3,
           36.8
         ],
         "surfaceAppearance": true,
@@ -657,7 +852,7 @@
         "center": [
           0.0,
           2.75,
-          0.7
+          -0.5
         ],
         "color": [
           171,
@@ -667,9 +862,9 @@
         "material": "CorrodedMetal",
         "role": "Paint",
         "size": [
-          9.0,
+          9.32,
           7.3,
-          35.4
+          28.197
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -699,7 +894,7 @@
         "center": [
           0.0,
           -0.6,
-          0.0
+          -18.6
         ],
         "color": [
           84,
@@ -711,7 +906,28 @@
         "size": [
           9.2,
           0.8,
-          37.8
+          0.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Bumpers_RustDark": {
+        "center": [
+          0.0,
+          -0.6,
+          18.6
+        ],
+        "color": [
+          118,
+          64,
+          40
+        ],
+        "material": "CorrodedMetal",
+        "role": "Metal",
+        "size": [
+          9.2,
+          0.8,
+          0.6
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -783,7 +999,7 @@
         "center": [
           -3.4,
           -0.25,
-          -0.5
+          -12.0
         ],
         "color": [
           120,
@@ -795,28 +1011,28 @@
         "size": [
           1.3,
           1.476,
-          24.8
+          1.8
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
       },
-      "Rims_RustDark": {
+      "Rims_Rust": {
         "center": [
-          3.4,
+          0.0,
           -0.25,
-          -12.0
+          -0.5
         ],
         "color": [
-          118,
-          64,
-          40
+          171,
+          96,
+          56
         ],
         "material": "CorrodedMetal",
         "role": "Metal",
         "size": [
-          1.3,
+          8.1,
           1.476,
-          1.8
+          24.8
         ],
         "surfaceAppearance": true,
         "transparency": 0.0
@@ -891,11 +1107,11 @@
           0.0
         ],
         "color": [
-          118,
-          64,
-          40
+          108,
+          84,
+          72
         ],
-        "material": "CorrodedMetal",
+        "material": "Metal",
         "role": "Metal",
         "size": [
           8.3,
@@ -907,10 +1123,15 @@
       }
     },
     "pivot": "chassis origin at axle height (wheel radius 1.9, ground y=-1.9), forward -Z; 36 long",
-    "textures": {}
+    "textures": {
+      "ColorMap": "83248699581396",
+      "MetalnessMap": "113248821580050",
+      "NormalMap": "121827404190832",
+      "RoughnessMap": "117989573183749"
+    }
   },
   "Wreck_car_hatch": {
-    "assetId": "",
+    "assetId": "134668682460961",
     "meshes": {
       "Body": {
         "center": [
@@ -1418,10 +1639,15 @@
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius (wreck: weathered, no interior)",
-    "textures": {}
+    "textures": {
+      "ColorMap": "118547553030146",
+      "MetalnessMap": "100815671949768",
+      "NormalMap": "76772463279920",
+      "RoughnessMap": "127804355523869"
+    }
   },
   "Wreck_car_pickup": {
-    "assetId": "",
+    "assetId": "73109883530754",
     "meshes": {
       "BedFloor": {
         "center": [
@@ -1971,7 +2197,12 @@
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius (wreck: weathered, no interior)",
-    "textures": {}
+    "textures": {
+      "ColorMap": "140653556183072",
+      "MetalnessMap": "128858580055164",
+      "NormalMap": "133617400273178",
+      "RoughnessMap": "121968245634066"
+    }
   },
   "car_hatch": {
     "assetId": "89058490667517",
@@ -5228,6 +5459,291 @@
       "RoughnessMap": "112192076753315"
     }
   },
+  "lift_2post": {
+    "assetId": "86639389999384",
+    "meshes": {
+      "ArmPads": {
+        "center": [
+          0.0,
+          1.18,
+          0.0
+        ],
+        "color": [
+          36,
+          36,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Rubber",
+        "size": [
+          6.0,
+          0.25,
+          7.961
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Arms": {
+        "center": [
+          0.0,
+          0.9,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          9.577,
+          0.35,
+          7.277
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "BasePlates": {
+        "center": [
+          0.0,
+          0.075,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          11.7,
+          0.15,
+          2.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Carriages": {
+        "center": [
+          0.0,
+          1.4,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          10.2,
+          1.6,
+          1.2
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "ControlBox": {
+        "center": [
+          5.925,
+          3.7,
+          -0.1
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          0.15,
+          1.4,
+          0.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "ControlButtons": {
+        "center": [
+          6.04,
+          4.025,
+          -0.125
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          0.08,
+          0.25,
+          0.35
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "FloorHazard_Black": {
+        "center": [
+          1.0,
+          0.015,
+          0.0
+        ],
+        "color": [
+          34,
+          34,
+          38
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          6.9,
+          0.05,
+          17.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "FloorHazard_Yellow": {
+        "center": [
+          0.0,
+          0.015,
+          0.0
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          6.9,
+          0.05,
+          17.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "FloorLines": {
+        "center": [
+          0.0,
+          0.015,
+          0.0
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          7.8,
+          0.05,
+          17.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Hoses": {
+        "center": [
+          0.0,
+          8.5,
+          0.45
+        ],
+        "color": [
+          40,
+          40,
+          44
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          10.8,
+          0.12,
+          0.104
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "OverheadBeam": {
+        "center": [
+          0.0,
+          8.65,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          11.7,
+          0.7,
+          0.8
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Posts": {
+        "center": [
+          0.0,
+          4.225,
+          0.075
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          11.7,
+          8.15,
+          1.15
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "SafetyStripes": {
+        "center": [
+          0.0,
+          4.225,
+          0.0
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          11.9,
+          8.15,
+          1.04
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the floor; Root box 12x9x18 centred at (0, 4.5, 0), front -Z",
+    "textures": {
+      "ColorMap": "133976506523906",
+      "MetalnessMap": "125227292967439",
+      "NormalMap": "81863334233766",
+      "RoughnessMap": "125886650247177"
+    }
+  },
   "pickup_engine_v6": {
     "assetId": "136169648699778",
     "meshes": {
@@ -7317,7 +7833,7 @@
     }
   },
   "tow_flatbed": {
-    "assetId": "",
+    "assetId": "78396304109558",
     "meshes": {
       "Body": {
         "center": [
@@ -8266,10 +8782,15 @@
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-    "textures": {}
+    "textures": {
+      "ColorMap": "77511283158837",
+      "MetalnessMap": "136697455114080",
+      "NormalMap": "91056526653014",
+      "RoughnessMap": "139804609150925"
+    }
   },
   "tow_rusty": {
-    "assetId": "",
+    "assetId": "93904425262433",
     "meshes": {
       "Beacon": {
         "center": [
@@ -9176,10 +9697,15 @@
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-    "textures": {}
+    "textures": {
+      "ColorMap": "96620587378717",
+      "MetalnessMap": "82046116277281",
+      "NormalMap": "105708469873577",
+      "RoughnessMap": "114319328312766"
+    }
   },
   "tow_wrecker": {
-    "assetId": "",
+    "assetId": "78057609990582",
     "meshes": {
       "Body": {
         "center": [
@@ -10191,6 +10717,539 @@
       }
     },
     "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-    "textures": {}
+    "textures": {
+      "ColorMap": "102021063633686",
+      "MetalnessMap": "86849966153652",
+      "NormalMap": "115007698060056",
+      "RoughnessMap": "118839883154337"
+    }
+  },
+  "work_paint_booth": {
+    "assetId": "129589656296360",
+    "meshes": {
+      "CeilingLights": {
+        "center": [
+          0.0,
+          9.325,
+          0.0
+        ],
+        "color": [
+          255,
+          244,
+          220
+        ],
+        "material": "Neon",
+        "role": "Light",
+        "size": [
+          8.0,
+          0.15,
+          19.0
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.0
+      },
+      "Filters": {
+        "center": [
+          0.0,
+          2.0,
+          10.76
+        ],
+        "color": [
+          163,
+          162,
+          158
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          12.2,
+          2.8,
+          0.12
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "FloorGrate": {
+        "center": [
+          0.0,
+          0.05,
+          0.0
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "DiamondPlate",
+        "role": "Metal",
+        "size": [
+          13.4,
+          0.1,
+          21.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame": {
+        "center": [
+          0.0,
+          5.0,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          14.0,
+          10.0,
+          22.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Header": {
+        "center": [
+          0.0,
+          9.0,
+          -10.85
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          14.0,
+          0.8,
+          0.3
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Header_Sign": {
+        "center": [
+          0.0,
+          9.0,
+          -11.025
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          6.0,
+          0.5,
+          0.05
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Hose": {
+        "center": [
+          5.15,
+          2.4,
+          9.85
+        ],
+        "color": [
+          40,
+          40,
+          44
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          1.409,
+          2.866,
+          1.409
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "HoseReel": {
+        "center": [
+          5.8,
+          4.5,
+          10.5
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          1.365,
+          1.4,
+          0.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Roof": {
+        "center": [
+          0.0,
+          9.6,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          14.0,
+          0.4,
+          22.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Roof_Plenum": {
+        "center": [
+          0.0,
+          9.9,
+          0.0
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          10.0,
+          0.2,
+          16.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Stripes": {
+        "center": [
+          0.0,
+          1.65,
+          0.0
+        ],
+        "color": [
+          242,
+          196,
+          40
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          14.06,
+          0.5,
+          21.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Walls": {
+        "center": [
+          0.0,
+          4.7,
+          0.025
+        ],
+        "color": [
+          242,
+          242,
+          240
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          13.9,
+          9.4,
+          21.85
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Windows": {
+        "center": [
+          0.0,
+          4.6,
+          0.0
+        ],
+        "color": [
+          150,
+          196,
+          220
+        ],
+        "material": "Glass",
+        "role": "Glass",
+        "size": [
+          14.04,
+          2.8,
+          16.0
+        ],
+        "surfaceAppearance": false,
+        "transparency": 0.45
+      }
+    },
+    "pivot": "bottom centre on the floor; Root box 14x10x22 centred at (0, 5.0, 0), front -Z",
+    "textures": {
+      "ColorMap": "79652876511210",
+      "MetalnessMap": "92275548160340",
+      "NormalMap": "129536636760341",
+      "RoughnessMap": "117400656041868"
+    }
+  },
+  "work_repair_bench": {
+    "assetId": "93575539947804",
+    "meshes": {
+      "Drawer_Gaps": {
+        "center": [
+          -1.75,
+          1.9,
+          -1.48
+        ],
+        "color": [
+          28,
+          28,
+          32
+        ],
+        "material": "SmoothPlastic",
+        "role": "Plain",
+        "size": [
+          4.1,
+          2.1,
+          0.06
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drawer_Handles": {
+        "center": [
+          -1.8,
+          1.63,
+          -1.535
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.0,
+          2.16,
+          0.17
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Drawers": {
+        "center": [
+          -1.75,
+          1.5,
+          -0.025
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          4.4,
+          3.0,
+          2.85
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Frame": {
+        "center": [
+          2.125,
+          1.5,
+          0.0
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          3.35,
+          3.0,
+          2.7
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Shelf": {
+        "center": [
+          2.125,
+          0.675,
+          0.0
+        ],
+        "color": [
+          128,
+          86,
+          54
+        ],
+        "material": "Wood",
+        "role": "Plain",
+        "size": [
+          3.35,
+          0.15,
+          2.6
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tools_Red": {
+        "center": [
+          -1.6,
+          3.53,
+          0.3
+        ],
+        "color": [
+          206,
+          50,
+          46
+        ],
+        "material": "Metal",
+        "role": "Plain",
+        "size": [
+          0.94,
+          0.35,
+          0.627
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Tools_Steel": {
+        "center": [
+          0.205,
+          3.445,
+          -0.236
+        ],
+        "color": [
+          150,
+          155,
+          162
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.24,
+          0.21,
+          0.628
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Top": {
+        "center": [
+          0.0,
+          3.175,
+          0.0
+        ],
+        "color": [
+          176,
+          124,
+          76
+        ],
+        "material": "Wood",
+        "role": "Plain",
+        "size": [
+          8.0,
+          0.35,
+          3.0
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Vice": {
+        "center": [
+          2.9,
+          3.625,
+          -0.85
+        ],
+        "color": [
+          78,
+          82,
+          90
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.0,
+          0.55,
+          0.9
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Vice_Jaw": {
+        "center": [
+          2.9,
+          3.725,
+          -1.375
+        ],
+        "color": [
+          104,
+          128,
+          160
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          0.9,
+          0.35,
+          0.35
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      },
+      "Vice_Screw": {
+        "center": [
+          2.9,
+          3.7,
+          -1.4
+        ],
+        "color": [
+          222,
+          226,
+          232
+        ],
+        "material": "Metal",
+        "role": "Metal",
+        "size": [
+          1.0,
+          0.14,
+          1.4
+        ],
+        "surfaceAppearance": true,
+        "transparency": 0.0
+      }
+    },
+    "pivot": "bottom centre on the floor; Root box 8x4x3 centred at (0, 2.0, 0), front -Z",
+    "textures": {
+      "ColorMap": "115589102732334",
+      "MetalnessMap": "85723103434819",
+      "NormalMap": "138097722141945",
+      "RoughnessMap": "82685106582321"
+    }
   }
 }

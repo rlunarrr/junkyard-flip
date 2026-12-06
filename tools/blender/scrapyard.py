@@ -4,7 +4,7 @@ import math
 
 from mathutils import Matrix
 
-from bodies import _side_profile
+from bodies import _arch_flare, _side_profile
 from kit import AXIS_Y, AXIS_Z, CF, IDENTITY, V, Angles, Asset, seeded
 from parts import bike_frame
 
@@ -84,7 +84,7 @@ def wreck_bus():
         A.span("Body", IDENTITY, xi, xo, belt, win_top, -L, -L + 1.0, paint, None, "Paint")
         A.span("Stripes", IDENTITY, s * (W - 0.02), s * (W + 0.03), belt - 0.6, belt - 0.3, -L + 0.3, L - 0.3, "Black")
         for a in (fa, ra):
-            A.span("ArchTrims", IDENTITY, s * (W - 0.05), s * (W + 0.1), at - 0.1, at + 0.15, a - ah, a + ah, "Rubber", None, "Rubber")
+            _arch_flare(A, a, 1.9 + 0.4, sill, W, s, paint)
     A.span("Underbody", IDENTITY, -C, C, sill, 0.4, -L, L, "Underbody", "Metal", "Metal")
     A.span("Body", IDENTITY, -W, W, sill, win_top, -L - 0.4, -L, paint, None, "Paint")
     A.span("Body", IDENTITY, -W, W, sill, win_top, L, L + 0.4, paint, None, "Paint")
