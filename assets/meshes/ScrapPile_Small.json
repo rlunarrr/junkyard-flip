@@ -1,0 +1,175 @@
+{
+  "asset": "ScrapPile_Small",
+  "pivot": "bottom centre on the ground; footprint 7x7, height 3",
+  "triangles": 616,
+  "textures": {
+    "ColorMap": "assets/textures/ScrapPile_Small_ColorMap.png",
+    "NormalMap": "assets/textures/ScrapPile_Small_NormalMap.png",
+    "RoughnessMap": "assets/textures/ScrapPile_Small_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/ScrapPile_Small_MetalnessMap.png"
+  },
+  "meshes": {
+    "Mound": {
+      "role": "Plain",
+      "color": [
+        120,
+        92,
+        66
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.825,
+        0.0
+      ],
+      "size": [
+        6.44,
+        1.65,
+        6.44
+      ],
+      "surfaceAppearance": true,
+      "triangles": 96
+    },
+    "Tyres": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.316,
+        1.775,
+        0.104
+      ],
+      "size": [
+        3.745,
+        1.181,
+        2.718
+      ],
+      "surfaceAppearance": true,
+      "triangles": 192
+    },
+    "Panels_RustDark": {
+      "role": "Plain",
+      "color": [
+        118,
+        64,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.384,
+        1.653,
+        -0.726
+      ],
+      "size": [
+        4.612,
+        1.49,
+        4.294
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    },
+    "Drums_Rust": {
+      "role": "Plain",
+      "color": [
+        171,
+        96,
+        56
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.585,
+        1.247,
+        2.429
+      ],
+      "size": [
+        1.666,
+        0.962,
+        1.448
+      ],
+      "surfaceAppearance": true,
+      "triangles": 92
+    },
+    "Pipes_Rust": {
+      "role": "Plain",
+      "color": [
+        171,
+        96,
+        56
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.663,
+        1.898,
+        -0.159
+      ],
+      "size": [
+        3.036,
+        0.331,
+        1.009
+      ],
+      "surfaceAppearance": true,
+      "triangles": 28
+    },
+    "Drums_ToolRed": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.789,
+        1.674,
+        0.938
+      ],
+      "size": [
+        0.962,
+        1.558,
+        1.187
+      ],
+      "surfaceAppearance": true,
+      "triangles": 92
+    },
+    "Pipes_CopperPipe": {
+      "role": "Plain",
+      "color": [
+        196,
+        120,
+        80
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.068,
+        1.948,
+        0.099
+      ],
+      "size": [
+        3.485,
+        0.32,
+        1.303
+      ],
+      "surfaceAppearance": true,
+      "triangles": 28
+    }
+  },
+  "extra": {
+    "footprint": [
+      7,
+      3,
+      7
+    ]
+  },
+  "fbx": "assets/meshes/ScrapPile_Small.fbx"
+}

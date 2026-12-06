@@ -4,7 +4,7 @@ import math
 
 from mathutils import Matrix
 
-from bodies import _side_profile
+from bodies import _arch_flare, _side_profile
 from kit import AXIS_Y, AXIS_Z, CF, IDENTITY, V, Angles, Asset, seeded
 from parts import bike_frame
 
@@ -15,6 +15,7 @@ PILE_SIZES = {"ScrapPile_Small": (7, 3, 7, 8, 101), "ScrapPile_Medium": (10, 4, 
 def scrap_pile(name):
     W, H, D, n, seed = PILE_SIZES[name]
     A = Asset(name, f"bottom centre on the ground; footprint {W}x{D}, height {H}")
+    A.segments = 2
     rng = seeded(seed)
     rx, rz, mh = W / 2 * 0.92, D / 2 * 0.92, H * 0.55
     dome = [(0, 0), (1, 0), (0.88, 0.3), (0.65, 0.62), (0.35, 0.88), (0, 1)]
@@ -41,7 +42,7 @@ def scrap_pile(name):
         elif kind == "panel":
             col = rng.choice(["Rust", "FadedBlue", "Olive", "RustDark", "car_pickup"])
             cf = CF(x, min(y + 0.3, H - 0.6), z) @ Angles(0, yaw, 0) @ Angles(tilt, 0, rng.uniform(-0.9, 0.9))
-            A.box(f"Panels_{col}", (2.6 * k, 0.15, 1.7 * k), cf, col)
+            A.box(f"Panels_{col}", (2.6 * k, 0.15, 1.7 * k), cf, col, bevel=0.035)
         elif kind == "drum":
             col = rng.choice(["Rust", "ToolRed", "FadedBlue", "Safety"])
             lying = rng.random() < 0.5
@@ -50,7 +51,7 @@ def scrap_pile(name):
                 cf = CF(x, min(y + d / 2 - 0.1, H - d / 2), z) @ Angles(0, yaw, 0)
             else:
                 cf = CF(x, min(y + h / 2 - 0.2, H - h / 2), z) @ Angles(tilt * 0.4, yaw, 0) @ AXIS_Y
-            A.cylinder(f"Drums_{col}", h, d, cf, col, "Metal", segs=10)
+            A.cylinder(f"Drums_{col}", h, d, cf, col, "Metal", segs=12, bevel=0.035)
         else:
             col = rng.choice(["SteelDark", "Rust", "CopperPipe"])
             ln = rng.uniform(3.0, 4.5) * k
@@ -70,7 +71,7 @@ def wreck_bus():
     fa, ra, ah, at = -12.0, 11.0, 2.4, 2.4
     for s in (-1, 1):
         xi, xo = (C, W) if s > 0 else (-W, -C)
-        A.prism("Body", _side_profile(-L, L, sill, belt, [fa, ra], ah, at), xi, xo, paint, None, "Paint")
+        A.prism("Body", _side_profile(-L, L, sill, belt, [fa, ra], 1.9 + 0.4), xi, xo, paint, None, "Paint")
         # window band: pillars, some glass, black seal strip
         z = -L + 1.0
         while z < L - 1.0:
@@ -83,7 +84,7 @@ def wreck_bus():
         A.span("Body", IDENTITY, xi, xo, belt, win_top, -L, -L + 1.0, paint, None, "Paint")
         A.span("Stripes", IDENTITY, s * (W - 0.02), s * (W + 0.03), belt - 0.6, belt - 0.3, -L + 0.3, L - 0.3, "Black")
         for a in (fa, ra):
-            A.span("ArchTrims", IDENTITY, s * (W - 0.05), s * (W + 0.1), at - 0.1, at + 0.15, a - ah, a + ah, "Rubber", None, "Rubber")
+            _arch_flare(A, a, 1.9 + 0.4, sill, W, s, paint)
     A.span("Underbody", IDENTITY, -C, C, sill, 0.4, -L, L, "Underbody", "Metal", "Metal")
     A.span("Body", IDENTITY, -W, W, sill, win_top, -L - 0.4, -L, paint, None, "Paint")
     A.span("Body", IDENTITY, -W, W, sill, win_top, L, L + 0.4, paint, None, "Paint")

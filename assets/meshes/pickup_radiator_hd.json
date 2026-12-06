@@ -1,0 +1,194 @@
+{
+  "asset": "pickup_radiator_hd",
+  "pivot": "bottom centre (mounting point), core faces -Z",
+  "triangles": 984,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_radiator_hd_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_radiator_hd_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_radiator_hd_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_radiator_hd_MetalnessMap.png"
+  },
+  "meshes": {
+    "Tanks": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "size": [
+        3.9,
+        2.2,
+        0.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 384
+    },
+    "Core": {
+      "role": "Plain",
+      "color": [
+        52,
+        54,
+        60
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "size": [
+        3.66,
+        1.64,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "SideBrackets": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.1,
+        0.0
+      ],
+      "size": [
+        3.94,
+        2.2,
+        0.62
+      ],
+      "surfaceAppearance": false,
+      "triangles": 216
+    },
+    "Cap": {
+      "role": "Brand",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        1.248,
+        2.26,
+        0.0
+      ],
+      "size": [
+        0.35,
+        0.12,
+        0.333
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "Hoses": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.004,
+        1.125,
+        0.75
+      ],
+      "size": [
+        2.548,
+        2.129,
+        1.162
+      ],
+      "surfaceAppearance": true,
+      "triangles": 40
+    },
+    "FanShroud": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.1,
+        0.45
+      ],
+      "size": [
+        1.804,
+        1.804,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 128
+    },
+    "FanBlades": {
+      "role": "Brand",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.131,
+        0.55
+      ],
+      "size": [
+        1.567,
+        1.49,
+        0.163
+      ],
+      "surfaceAppearance": true,
+      "triangles": 60
+    },
+    "BrandPlate": {
+      "role": "Brand",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.06,
+        -0.33
+      ],
+      "size": [
+        0.9,
+        0.18,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "socket": "Radiator",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_radiator_hd.fbx"
+}

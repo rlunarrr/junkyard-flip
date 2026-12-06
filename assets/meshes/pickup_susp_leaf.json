@@ -1,0 +1,128 @@
+{
+  "asset": "pickup_susp_leaf",
+  "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+  "triangles": 620,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_susp_leaf_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_susp_leaf_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_susp_leaf_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_susp_leaf_MetalnessMap.png"
+  },
+  "meshes": {
+    "Leaves_Top": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.898,
+        0.0
+      ],
+      "size": [
+        0.55,
+        1.716,
+        3.85
+      ],
+      "surfaceAppearance": true,
+      "triangles": 288
+    },
+    "Leaves": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        -0.16,
+        0.0
+      ],
+      "size": [
+        0.55,
+        0.38,
+        3.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "ClampPlate": {
+      "role": "Brand",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.22,
+        0.0
+      ],
+      "size": [
+        0.7,
+        0.12,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Spacer": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.43,
+        0.0
+      ],
+      "size": [
+        0.6,
+        0.3,
+        0.6
+      ],
+      "surfaceAppearance": false,
+      "triangles": 108
+    },
+    "UBolts": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "size": [
+        0.72,
+        0.9,
+        0.68
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    }
+  },
+  "extra": {
+    "socket": "Suspension",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_susp_leaf.fbx"
+}

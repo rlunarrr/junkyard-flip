@@ -1,74 +1,70 @@
 # Blender mesh pipeline
 
-Scripted, reproducible meshes for Junkyard Flip. Every asset is built from code
-(no hand-edited .blend files), exported to `assets/meshes/`, previewed to
-`assets/previews/` and uploaded to Roblox with Open Cloud.
+Scripted, reproducible meshes for Junkyard Flip. Every asset is built from code, gets a
+baked PBR texture set, is exported to `assets/meshes/`, previewed to `assets/previews/`,
+uploaded to Roblox with Open Cloud and listed in `assets/mesh_manifest.json`
+(synced into the game as `ReplicatedStorage.MeshManifest`).
+
+## Files
+
+| file | what it does |
+|------|--------------|
+| `kit.py` | Python mirror of `src/shared/Models/Kit.luau`: Roblox-space CFrames (`CF`, `Angles`, `lookAt`, `AXIS_*`) and primitives (`box`, `span`, `wedge`, `cylinder`, `ball`, `beam`, `roundBox`, `ring`, `coil`, `lathe`, `prism`, `prism_xz`, `pillow`). Every call names its mesh; one mesh = one colour + Roblox material + role. Rounded 3-segment bevels, weighted normals. |
+| `layouts.py` | Copies of `VehicleLayouts.luau` / `CarBody.luau` numbers (keep in sync by hand). |
+| `bodies.py` | Car bodies (port of `CarBody.luau`): round wheel-arch cut-outs with flared lips, wrap-around bumpers, domed hood/roof; tow-truck gear; car wrecks. |
+| `parts.py` | Part models (port of `PartModels.luau`) and the catalogue of item ids. |
+| `scrapyard.py`, `garage.py` | Scrap piles, bus and bike wrecks; garage pieces (build-mode Root box contract). |
+| `registry.py` | Every asset name (= game model id) and its group (`base`, `a`..`e`). |
+| `bake.py` | Procedural PBR surfaces and baking of one atlas per asset. |
+| `pipeline.py` | build -> bake -> export FBX + json -> Eevee previews. |
+| `upload.py` | Uploads texture PNGs (Image) and the FBX (Model) via Open Cloud, then rewrites the manifest. |
+| `manifest.py` | Writes `assets/mesh_manifest.json` from `assets/meshes/*.json` + `assets/mesh_assets.json`. |
 
 ## Conventions
 
-- 1 Blender unit = 1 Roblox stud.
-- Build scripts write coordinates in **Roblox / chassis space**: +X right,
-  +Y up, forward **-Z**. `common.rb()` converts to Blender (Z-up); the FBX
-  export (`axis_forward=-Z`, `axis_up=Y`, baked space transform) turns it back,
-  so the numbers in the scripts are the numbers you get in Roblox.
-- Chunky toy look: Bevel modifier (0.04-0.07 stud, angle-limited, 1 segment) +
-  Weighted Normal; no textures. Palette lives in `common.PALETTE`.
-- A Roblox MeshPart has one colour, so assets are split into one mesh per
-  colour where it matters (wheel: Tire/Rim/Hubcap; engine: Block/ValveCover/
-  Intake/AirFilter). Mixed-colour meshes (e.g. `Lights`, the bumpers in
-  `Body`) also carry per-corner vertex colours (`Col`).
-- Each export writes `assets/meshes/<asset>.json`: per mesh triangle count,
-  pivot, bounds and size in studs. If Roblox's importer rescales the FBX, set
-  `MeshPart.Size` from that `size` and place it by `pivot`.
+- 1 Blender unit = 1 stud. Code is written in Roblox space (+X right, +Y up, forward -Z);
+  the FBX export converts back, so numbers in the scripts are the numbers in Roblox.
+- Each mesh's origin is its bounding-box centre and its transforms are baked, so every
+  MeshPart only needs a position (`center` in the manifest, relative to the asset pivot).
+- Roles: Paint, Metal, Trim, Brand, Rubber, Glass, Light, Plain (see `Kit.luau`).
+- Budgets: vehicle body <= 10,000 triangles, parts and wheels <= 1,500, props <= 1,500.
 
-## Assets
+## Textures
 
-| asset       | script               | meshes                                   | pivot |
-|-------------|----------------------|------------------------------------------|-------|
-| `hatchback` | `build_hatchback.py` | Body, Hood, Door_L, Door_R, Glass, Lights | Body at chassis origin; Hood at hinge (0, 2.3, -2.9); doors at front hinge (+-3.5, 1.0, -2.9) |
-| `wheel`     | `build_wheel.py`     | Tire, Rim, Hubcap                        | hub centre, outer face +X |
-| `engine_i3` | `build_engine_i3.py` | Engine_Block, Engine_ValveCover, Engine_Intake, Engine_AirFilter | bottom centre |
+One atlas per asset: `ColorMap` (sRGB), `NormalMap` (OpenGL tangent space),
+`RoughnessMap`, `MetalnessMap`; 1024 px for bodies/props, 512 px for parts, saved to
+`assets/textures/<asset>_<Map>.png`. ColorMaps are near-neutral (white with grime, chips
+and wear) so `SurfaceAppearance.Color` = the mesh colour supplies the hue and paint jobs /
+rarity tints keep working. Trim, Light and Glass meshes are untextured.
 
-## Running (PowerShell, from the repo root)
+In game: build one SurfaceAppearance per asset with
+`AssetService:CreateSurfaceAppearanceAsync` from the four image ids in the manifest, clone it
+into every MeshPart whose entry has `"surfaceAppearance": true`, set `.Color` to its `color`.
+The FBX also embeds the textures, but Open Cloud does not document whether they survive.
+
+## Running (PowerShell, repo root)
 
 ```powershell
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 ```
 
-Build one asset and print triangle counts (optionally save a .blend to inspect):
+Build, bake, export and render (asset names, `group:base|a|b|c|d|e`, or `all`):
 
 ```powershell
-& $blender --background --factory-startup --python tools/blender/build_hatchback.py
+& $blender --background --factory-startup --python tools/blender/pipeline.py -- car_hatch group:a
 ```
+
+Faster iterations: add `--no-bake` (flat colours) and/or `--no-render`.
+
+Upload (needs `ROBLOX_API_KEY` in your user environment with the Assets API Read + Write
+permission; plain Python 3):
 
 ```powershell
-& $blender --background --factory-startup --python tools/blender/build_hatchback.py -- "$env:TEMP\hatchback.blend"
+python tools/blender/upload.py assets/meshes/car_hatch.fbx assets/meshes/hatch_wheels_steel.fbx
 ```
 
-Export FBX + manifest (all assets, or name some after `--`):
+Rewrite the manifest only:
 
 ```powershell
-& $blender --background --factory-startup --python tools/blender/export.py -- hatchback wheel engine_i3
+python tools/blender/manifest.py
 ```
-
-Render 3/4 front and rear previews (1024x768, Workbench):
-
-```powershell
-& $blender --background --factory-startup --python tools/blender/render_preview.py -- hatchback
-```
-
-Upload one FBX as a Roblox Model (needs `ROBLOX_API_KEY` in your user env,
-with the Assets API Read + Write permission; plain Python 3, no packages):
-
-```powershell
-python tools/blender/upload.py assets/meshes/wheel.fbx
-```
-
-The asset id is recorded in `assets/mesh_assets.json`.
-
-## Adding an asset
-
-1. Copy a `build_*.py`, build with `MeshBuilder` (`box`, `prism`, `beam`,
-   `lathe`, `cylinder`), return the objects from `build()`.
-2. Register it in `ASSETS` in `export.py`.
-3. Export, render, check the triangle budget in the printed report.

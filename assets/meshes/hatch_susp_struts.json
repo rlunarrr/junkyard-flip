@@ -1,7 +1,13 @@
 {
   "asset": "hatch_susp_struts",
   "pivot": "lower mount at hub height (inboard), strut grows up +Y",
-  "triangles": 576,
+  "triangles": 688,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_susp_struts_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_susp_struts_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_susp_struts_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_susp_struts_MetalnessMap.png"
+  },
   "meshes": {
     "Damper_Body": {
       "role": "Metal",
@@ -22,6 +28,7 @@
         1.155,
         0.361
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "Damper_Rod": {
@@ -43,6 +50,7 @@
         1.05,
         0.15
       ],
+      "surfaceAppearance": true,
       "triangles": 28
     },
     "SpringSeat": {
@@ -64,7 +72,8 @@
         0.1,
         0.926
       ],
-      "triangles": 52
+      "surfaceAppearance": false,
+      "triangles": 108
     },
     "Mounts": {
       "role": "Metal",
@@ -85,7 +94,8 @@
         2.34,
         0.926
       ],
-      "triangles": 136
+      "surfaceAppearance": true,
+      "triangles": 192
     },
     "Spring": {
       "role": "Brand",
@@ -106,6 +116,7 @@
         1.302,
         0.85
       ],
+      "surfaceAppearance": true,
       "triangles": 324
     }
   },

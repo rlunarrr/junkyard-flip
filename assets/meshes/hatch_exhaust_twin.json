@@ -1,7 +1,13 @@
 {
   "asset": "hatch_exhaust_twin",
   "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
-  "triangles": 404,
+  "triangles": 500,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_exhaust_twin_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_exhaust_twin_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_exhaust_twin_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_exhaust_twin_MetalnessMap.png"
+  },
   "meshes": {
     "Pipes": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         0.725,
         9.68
       ],
-      "triangles": 248
+      "surfaceAppearance": true,
+      "triangles": 344
     },
     "RearBox_Label": {
       "role": "Brand",
@@ -43,6 +50,7 @@
         0.3,
         0.05
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "Tips": {
@@ -64,6 +72,7 @@
         0.48,
         0.55
       ],
+      "surfaceAppearance": true,
       "triangles": 72
     },
     "TipTrim": {
@@ -85,6 +94,7 @@
         0.52,
         0.06
       ],
+      "surfaceAppearance": false,
       "triangles": 72
     }
   },

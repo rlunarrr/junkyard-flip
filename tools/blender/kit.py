@@ -49,7 +49,7 @@ ROLES = {"Paint", "Metal", "Trim", "Brand", "Rubber", "Glass", "Light", "Plain"}
 MATERIALS = {"SmoothPlastic", "Metal", "DiamondPlate", "Glass", "Neon", "Fabric", "Wood",
              "CorrodedMetal", "ForceField", "Concrete", "Plastic"}
 
-BEVEL = 0.08          # default edge bevel (studs)
+BEVEL = 0.12          # default edge bevel (studs); bodies use more
 BEVEL_ANGLE = math.radians(50)  # only edges sharper than this are bevelled
 
 
@@ -186,7 +186,7 @@ def _lathe_geo(profile, segs, closed=False):
 
 
 def _cyl_segs(d):
-    return max(8, min(16, int(d * 5 + 6) // 2 * 2))
+    return max(10, min(24, int(d * 6 + 8) // 2 * 2))
 
 
 # --------------------------------------------------------------------------- asset
@@ -207,6 +207,8 @@ class Asset:
         self.buckets = {}
         self.order = []
         self.bevel = BEVEL
+        self.segments = 3            # bevel segments: rounded, not chamfered
+        self.small_segments = 2      # segments for small bevels (< 0.15 stud)
         self.weathering = None       # (amount, rng)
         self.extra = {}              # extra info for the per-asset json (hinges, root box...)
         self.root = Matrix.Identity(4)  # applied to every primitive (e.g. a bike lying on its side)
@@ -255,7 +257,7 @@ class Asset:
             return lerp_color(color, "SteelDark", 0.5), "SmoothPlastic"
         return color, material
 
-    def _add(self, mesh, color, material, role, vs, fs, cf, bevel=None, segments=1):
+    def _add(self, mesh, color, material, role, vs, fs, cf, bevel=None, segments=None):
         b = self._bucket(mesh, color, material, role)
         bm = b.bm
         cf = self.root @ cf
@@ -270,6 +272,8 @@ class Asset:
         bm.normal_update()
         w =self.bevel if bevel is None else bevel
         if w and w > 0:
+            if segments is None:
+                segments = 1 if w < 0.04 else self.small_segments if w < 0.15 else self.segments
             edges = set()
             for f in faces:
                 for e in f.edges:
@@ -282,9 +286,9 @@ class Asset:
 
     def _bev(self, *dims):
         m = min(abs(d) for d in dims)
-        if m < 0.12:
+        if m < 0.1:
             return 0
-        return min(self.bevel, m * 0.25)
+        return min(self.bevel, m * 0.3)
 
     # ------------------------------------------------------------------ primitives
     def box(self, mesh, size, cf, color, material=None, role=None, bevel=None):
@@ -305,7 +309,7 @@ class Asset:
         fs = [(0, 1, 2, 3), (3, 2, 5, 4), (0, 4, 5, 1), (0, 3, 4), (1, 5, 2)]
         self._add(mesh, color, material, role, vs, fs, cf, self._bev(2 * hx, 2 * hy, 2 * hz) * 0.6)
 
-    def cylinder(self, mesh, length, diameter, cf, color, material=None, role=None, segs=None):
+    def cylinder(self, mesh, length, diameter, cf, color, material=None, role=None, segs=None, bevel=None):
         r, h = max(diameter, 0.05) / 2, max(length, 0.05) / 2
         vs, fs = _lathe_geo([(0, -h), (r, -h), (r, h), (0, h)], segs or _cyl_segs(diameter))
         # replace fans with ngon caps (fewer, cleaner bevels)
@@ -317,11 +321,12 @@ class Asset:
             fs.append((k, k2, n + k2, n + k))
         # small round parts read fine without a bevel and it would double their triangles
         self._add(mesh, color, material, role, vs, fs, cf,
-                  self._bev(length, diameter) if diameter >= 0.6 else 0)
+                  bevel if bevel is not None else
+                  min(self._bev(length, diameter), diameter * 0.12) if diameter >= 0.6 else 0)
 
     def ball(self, mesh, diameter, cf, color, material=None, role=None):
         r = diameter / 2
-        rings, segs = 5, 8
+        rings, segs = 8, 12
         prof = [(r * math.sin(math.pi * i / rings), -r * math.cos(math.pi * i / rings))
                 for i in range(rings + 1)]
         prof[0] = (0, -r)
@@ -329,7 +334,7 @@ class Asset:
         vs, fs = _lathe_geo(prof, segs)
         self._add(mesh, color, material, role, vs, fs, cf, 0)
 
-    def lathe(self, mesh, profile, cf, color, material=None, role=None, segs=16, closed=False, bevel=0):
+    def lathe(self, mesh, profile, cf, color, material=None, role=None, segs=24, closed=False, bevel=0):
         vs, fs = _lathe_geo(profile, segs, closed)
         self._add(mesh, color, material, role, vs, fs, cf, bevel)
 
@@ -341,6 +346,41 @@ class Asset:
         vs, fs = _prism_geo(poly_xy, z0, z1, "xy")
         self._add(mesh, color, material, role, vs, fs, cf, self.bevel if bevel is None else bevel)
 
+    def prism_xz(self, mesh, poly_xz, y0, y1, color, material=None, role=None, cf=IDENTITY, bevel=None):
+        """Extrude a plan-view (x, z) polygon from y0 to y1."""
+        n = len(poly_xz)
+        vs = [V(x, y, z) for y in (y0, y1) for x, z in poly_xz]
+        fs = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+        for i in range(n):
+            j = (i + 1) % n
+            fs.append((i, j, n + j, n + i))
+        self._add(mesh, color, material, role, vs, fs, cf, self.bevel if bevel is None else bevel)
+
+    def pillow(self, mesh, size, cf, color, material=None, role=None, crown=0.08, cuts=6, bevel=None):
+        """Box whose top face is subdivided and domed by `crown` (hoods, roofs)."""
+        sx, sy, sz = size
+        nx, nz = cuts, cuts
+        vs, idx = [], {}
+        for i in range(nx + 1):
+            for j in range(nz + 1):
+                u, v = i / nx * 2 - 1, j / nz * 2 - 1
+                idx[(i, j)] = len(vs)
+                vs.append(V(u * sx / 2, sy / 2 + crown * (1 - u * u) * (1 - v * v), v * sz / 2))
+        fs = [(idx[(i, j)], idx[(i, j + 1)], idx[(i + 1, j + 1)], idx[(i + 1, j)])
+              for i in range(nx) for j in range(nz)]
+        per = ([(i, 0) for i in range(nx)] + [(nx, j) for j in range(nz)] +
+               [(i, nz) for i in range(nx, 0, -1)] + [(0, j) for j in range(nz, 0, -1)])
+        bot = {}
+        for (i, j) in per:
+            bot[(i, j)] = len(vs)
+            vs.append(V(vs[idx[(i, j)]].x, -sy / 2, vs[idx[(i, j)]].z))
+        fs.append(tuple(bot[p] for p in reversed(per)))
+        for k in range(len(per)):
+            a, b = per[k], per[(k + 1) % len(per)]
+            fs.append((idx[a], idx[b], bot[b], bot[a]))
+        self._add(mesh, color, material, role, vs, fs, cf,
+                  self._bev(sx, sy, sz) if bevel is None else bevel)
+
     def beam(self, mesh, origin, p0, p1, thickness, color, material=None, role=None, round_=False):
         p0, p1 = Vector(p0), Vector(p1)
         length = (p1 - p0).length
@@ -348,7 +388,7 @@ class Asset:
         look = lookAt(mid, p1) if length > 1e-4 else CF(mid)
         if round_:
             self.cylinder(mesh, length, thickness, origin @ look @ AXIS_Z, color, material, role,
-                          segs=6 if thickness < 0.32 else 8 if thickness < 0.5 else None)
+                          segs=6 if thickness < 0.3 else 8 if thickness < 0.5 else None)
         else:
             self.box(mesh, (thickness, thickness, length), origin @ look, color, material, role)
 
@@ -356,8 +396,7 @@ class Asset:
         sx, sy, sz = size
         r = min(radius if radius is not None else 0.2, sy / 2 - 0.01, sz / 2 - 0.01, sx / 2 - 0.01)
         vs, fs = _box_geo(sx, sy, sz)
-        self._add(mesh, color, material, role, vs, fs, cf, max(r, 0) * 0.85,
-                  segments=2 if r >= 0.15 else 1)
+        self._add(mesh, color, material, role, vs, fs, cf, max(r, 0) * 0.85)
 
     def ring(self, mesh, cf, outer, band, width, count, color, material=None, role=None):
         ro = outer / 2

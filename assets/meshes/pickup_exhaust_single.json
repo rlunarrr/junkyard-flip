@@ -1,0 +1,150 @@
+{
+  "asset": "pickup_exhaust_single",
+  "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+  "triangles": 476,
+  "textures": {
+    "ColorMap": "assets/textures/pickup_exhaust_single_ColorMap.png",
+    "NormalMap": "assets/textures/pickup_exhaust_single_NormalMap.png",
+    "RoughnessMap": "assets/textures/pickup_exhaust_single_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pickup_exhaust_single_MetalnessMap.png"
+  },
+  "meshes": {
+    "Pipes": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.652,
+        0.08,
+        -5.824
+      ],
+      "size": [
+        2.205,
+        0.66,
+        11.735
+      ],
+      "surfaceAppearance": true,
+      "triangles": 256
+    },
+    "Catalyst": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.96,
+        0.2,
+        -8.738
+      ],
+      "size": [
+        0.523,
+        0.55,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "Muffler_Label": {
+      "role": "Brand",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.46,
+        0.05,
+        -4.66
+      ],
+      "size": [
+        0.05,
+        0.3,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "MufflerBand": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.05,
+        -4.16
+      ],
+      "size": [
+        0.95,
+        0.95,
+        0.1
+      ],
+      "surfaceAppearance": false,
+      "triangles": 92
+    },
+    "Tips": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.342,
+        0.36,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "Hanger": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.3,
+        -3.46
+      ],
+      "size": [
+        0.12,
+        0.3,
+        0.12
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "socket": "Exhaust",
+    "vehicle": "car_pickup"
+  },
+  "fbx": "assets/meshes/pickup_exhaust_single.fbx"
+}
