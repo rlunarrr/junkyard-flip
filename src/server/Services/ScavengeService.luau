@@ -185,6 +185,7 @@ local function onSearch(player: Player, source: BasePart)
 			if part.Rarity == legendaryId then
 				-- Fixed template, no player-written text (section 6.5)
 				announced:FireAllClients(player.DisplayName, part.ItemId)
+				AnalyticsService.LegendaryFound(player, part.ItemId, if isWreck then "Wreck" else "Pile")
 			end
 		end
 	end

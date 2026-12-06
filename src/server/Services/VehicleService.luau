@@ -260,7 +260,7 @@ function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 		task.spawn(callback, player, sold, price)
 	end
 	VehicleService.EnsureProjects(player)
-	AnalyticsService.Onboarding(player, "FirstVehicleSold")
+	AnalyticsService.VehicleSold(player, project.VehicleId, price.Total)
 	return true, `Sold for ${price.Total}`
 end
 

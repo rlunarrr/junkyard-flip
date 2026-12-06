@@ -119,7 +119,7 @@ local function grantPass(player: Player, pass: Shop.Pass)
 	end
 	data.Passes[pass.Key] = true
 	applyPerks(player, data)
-	AnalyticsService.Shop(player, "PurchaseGranted")
+	AnalyticsService.Shop(player, "PurchaseGranted", pass.Key) -- passes skip ProcessPurchase, so log here
 	ClientStateService.Toast(player, `{pass.Name} unlocked! {pass.Benefit}`)
 end
 
@@ -145,7 +145,7 @@ local function grantProduct(player: Player, product: Shop.Product): (Types.Playe
 		local grant = ShopRules.PlanGrant(product.Key, data.Cosmetics)
 		assert(grant, `No grant for product {product.Key}`)
 		if grant.Cash > 0 then
-			EconomyService.AddCash(player, grant.Cash, `Robux_{product.Key}`)
+			EconomyService.AddCash(player, grant.Cash, `Shop_{product.Key}`) -- "Shop_" = logged as IAP
 		end
 		if grant.GoldenPile > 0 then
 			data.Tickets.GoldenPile += grant.GoldenPile
@@ -204,7 +204,7 @@ function ShopService.Prompt(player: Player, kind: string, key: string): (boolean
 		if ShopRules.HasPass(data.Passes, pass.Key) then -- owned, or included in the bundle
 			return false, "You already have this"
 		end
-		AnalyticsService.Shop(player, "PurchasePrompted")
+		AnalyticsService.Shop(player, "PurchasePrompted", pass.Key)
 		if pass.Id == 0 then
 			if fakePurchasesOn() then
 				grantPass(player, pass) -- Studio stand-in for PromptGamePassPurchaseFinished
@@ -227,7 +227,7 @@ function ShopService.Prompt(player: Player, kind: string, key: string): (boolean
 		elseif product.Kind == "Paint" and product.PaintId and data.Cosmetics[product.PaintId] then
 			return false, "You already own this paint"
 		end
-		AnalyticsService.Shop(player, "PurchasePrompted")
+		AnalyticsService.Shop(player, "PurchasePrompted", product.Key)
 		if product.Id == 0 then
 			if fakePurchasesOn() then
 				-- Studio stand-in for a receipt: same handler path, fake PurchaseId
@@ -449,11 +449,11 @@ function ShopService.Start()
 		end
 		return ShopService.ApplyPaint(player, lift, paintId)
 	end)
-	bindRemote(Remotes.Functions.Shop_Track, function(player, step)
-		if typeof(step) ~= "string" or not TRACK_STEPS[step] then
+	bindRemote(Remotes.Functions.Shop_Track, function(player, step, key)
+		if typeof(step) ~= "string" or not TRACK_STEPS[step] or (key ~= nil and (typeof(key) ~= "string" or #key > 40)) then
 			return false, "Bad request"
 		end
-		AnalyticsService.Shop(player, step)
+		AnalyticsService.Shop(player, step, key)
 		return true
 	end)
 end

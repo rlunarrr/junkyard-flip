@@ -27,6 +27,27 @@ export type Referral = {
 	Done: boolean,
 }
 
+-- Robux purchase counters (DataSchema.CountPurchase), for the "share of players who buy" metric
+export type PurchaseStats = {
+	Count: number,
+	RobuxSpent: number,
+	FirstAt: number, -- os.time(), 0 = never bought
+	LastAt: number,
+	ByProduct: { [string]: number }, -- [product key] = times bought
+}
+
+-- Lifetime counters (DataService and AnalyticsService keep them)
+export type PlayerStats = {
+	FirstJoinAt: number, -- os.time() of the first session
+	LastJoinAt: number,
+	Sessions: number,
+	PlaySeconds: number,
+	VehiclesSold: number,
+	InvitesSent: number,
+	HaulsDelivered: number,
+	LegendariesFound: number,
+}
+
 export type PlayerData = {
 	DataVersion: number,
 	Cash: number,
@@ -41,9 +62,12 @@ export type PlayerData = {
 	KeptVehicles: { [string]: any },
 	Repairs: { [string]: number },
 	Collection: { [string]: boolean },
-	Passes: { [string]: boolean },
-	PurchaseIds: { string },
+	Passes: { [string]: boolean }, -- cache of owned game passes; ShopService re-checks on join
+	PurchaseIds: { string }, -- newest processed receipt ids (DataSchema.MAX_PURCHASE_IDS)
 	StarterPackBought: boolean,
+	Cosmetics: { [string]: boolean }, -- [cosmetic id] = owned (Robux paints, wraps, horns)
+	RedeemedCodes: { [string]: boolean }, -- [CODE] = used (shop Codes tab)
+	Purchases: PurchaseStats,
 	Tickets: { GoldenPile: number, BarnFindKey: number },
 	ReferralRewardsThisWeek: number, -- inviter rewards given this week (section 6.3 cap)
 	ReferralWeekStart: number, -- week index (Lib/Referral.WeekIndex) the count above belongs to
@@ -51,7 +75,8 @@ export type PlayerData = {
 	Vouchers: { [string]: number }, -- [voucher id] = uses left (invitee: Flatbed 50% off)
 	RebirthCount: number,
 	Settings: { Music: number, Sfx: number },
-	Onboarding: { GuaranteedSearchesLeft: number },
+	Onboarding: { GuaranteedSearchesLeft: number, FunnelDone: { [string]: boolean } }, -- Onboarding funnel steps already logged
+	Stats: PlayerStats,
 }
 
 export type PriceBreakdown = {
