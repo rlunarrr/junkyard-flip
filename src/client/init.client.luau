@@ -14,6 +14,7 @@ local ORDER = {
 	"UIController",
 	"FXController",
 	"OnboardingController",
+	"DriveController",
 }
 
 local loaded = {}

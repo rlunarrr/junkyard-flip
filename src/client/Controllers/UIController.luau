@@ -8,7 +8,7 @@
   Doc:      Development guideline, section 4.2 (Building vehicles), 4.3 (Repair), 4.4 (Selling),
             5.2 (Garage levels), 5.4 (Tow trucks), 10.2 (HUD layout)
   Uses:     StateController, Remotes, PriceFormula, Config/Items, Config/Rarities, Config/Vehicles,
-            Config/Economy, Config/Tools
+            Config/Economy, Config/Tools, Config/Driving, VehicleStats
   Used by:  Client bootstrap
   UI:       PlayerGui/HUD/{CashPanel, GarageButton, StorageButton, UpgradesButton, BuildPanel,
             StoragePanel, UpgradesPanel,
@@ -27,6 +27,8 @@ local Vehicles = require(Shared.Config.Vehicles)
 local Economy = require(Shared.Config.Economy)
 local Tools = require(Shared.Config.Tools)
 local PriceFormula = require(Shared.PriceFormula)
+local VehicleStats = require(Shared.VehicleStats)
+local Driving = require(Shared.Config.Driving)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local StateController = require(script.Parent.StateController)
@@ -207,9 +209,18 @@ local function openPicker(project: Types.ClientProject, socket: string)
 			return findPart(state, uid)
 		end, project.Price.CrewBoost)
 		local delta = price.Total - project.Price.Total
+		-- Biggest driving stat change, e.g. "+12 Acceleration" (section 4.5)
+		local statText = ""
+		local statChanges = VehicleStats.Diff({ VehicleId = project.VehicleId, Sockets = project.Sockets }, function(uid)
+			return findPart(state, uid)
+		end, socket, part.Uid)
+		if statChanges[1] then
+			local change = statChanges[1]
+			statText = `  {if change.Delta > 0 then "+" else ""}{change.Delta} {Driving.STAT_LABELS[change.Name]}`
+		end
 		local row = button(
 			`Option_{part.Uid}`,
-			`{partText(part)}   ({if delta >= 0 then "+" else ""}${delta})`,
+			`{partText(part)}   ({if delta >= 0 then "+" else ""}${delta}){statText}`,
 			PANEL_COLOR,
 			pickerList
 		)

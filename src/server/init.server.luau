@@ -3,7 +3,8 @@
   Server (bootstrap)
   Purpose:  Builds the graybox world if needed, then initialises and starts every service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     Graybox/GrayboxWorld, Services/*, Tests/LootAndPriceTests, Tests/ProgressionTests
+  Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
+            Tests/ProgressionTests, Tests/DrivingTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -17,6 +18,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
 require(script.Graybox.GrayboxWorld).Build()
+require(script.Graybox.DragStripWorld).Build() -- after GrayboxWorld: it places a car pad per garage plot
 
 local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
@@ -31,6 +33,8 @@ local ORDER = {
 	"UpgradeService",
 	"RepairService",
 	"ScavengeService",
+	"DriveService",
+	"DragStripService",
 }
 
 local loaded = {}
@@ -55,4 +59,5 @@ print(`[Server] Junkyard Flip {GameConfig.GAME_VERSION} started`)
 if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
 	task.spawn(require(script.Tests.ProgressionTests) :: any)
+	task.spawn(require(script.Tests.DrivingTests) :: any)
 end

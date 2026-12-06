@@ -98,4 +98,16 @@ export type ClientState = {
 	GameVersion: string,
 }
 
+-- Drag strip messages to the racer (DragStripService -> DriveController)
+export type DragUpdate = {
+	State: string, -- "Staging" | "Countdown" | "Racing" | "Finished" | "Fouled" | "Aborted" | "Left"
+	Lane: number,
+	Amber: number, -- lit amber lights (0-3)
+	Time: number?, -- seconds, Finished only
+	TrapSpeed: number?, -- studs/s at the finish line
+	Best: number?, -- this player's best for this vehicle model this session
+	Counted: boolean?, -- false if the server rejected the time (section 13)
+	Message: string?,
+}
+
 return {}

@@ -26,7 +26,8 @@ Systems by keyword        Doc section   State    Details
   Onboarding ............ 4.1, 10.3     TEST     SYSTEM_MAP: ONBOARDING
   Reveal effects ........ 11.1          TEST     SYSTEM_MAP: REVEAL EFFECTS
   Analytics / timer ..... 15.1          TEST     SYSTEM_MAP: ANALYTICS / PLAYTEST TIMER
-  Driving and stats ..... 4.5           NEXT     (prototype stage B, only if stage A passes)
+  Driving and stats ..... 4.5           TEST     SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
+  Drag strip ............ 4.5, 5.5      TEST     SYSTEM_MAP: DRAG STRIP (stage B)
   Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
   Build mode ............ 5.3           LATER    (after prototype passes)
   Crew Boost ............ 6.1           LATER
@@ -94,10 +95,22 @@ Branch:      main
 2026-12-06  The plan's AnalyticsService module doubles as the playtest timer: every onboarding funnel
             step prints "[Playtest] <name>: <step> at <n> s" in Output.
 
+2026-12-06  Stage B chassis: graybox car built in code (ChassisBuilder) with Roblox constraints, not the
+            Racing template yet. Reason: the template can't be pulled into Rojo from the cloud, and the
+            stat -> chassis mapping (attributes on the car) is the part worth keeping. Swap the body for
+            the template or a real model later; keep the attribute names.
+2026-12-06  Driving stats use a flatter performance multiplier per rarity (0.85-1.35, Config/Driving),
+            not the sale value multiplier (0.5-5). Condition factor 1.0 at 100%, 0.70 at 30%.
+2026-12-06  Drag times are timed from GREEN (reaction time counts). Anti-cheat floor = 85% of the ideal
+            DragSim time. Session-only bests (no saving in graybox).
+2026-12-06  Started stage B before the 5-player go gate, on the owner's "keep pushing".
+
 === [KNOWN-BUGS] ===
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback and pickup, 2-lane drag strip, tests.
+            Not yet driven in Studio (written in the cloud); see the PR's Studio checklist.
 2026-12-06  Garage Lv 3-5, tow trucks, pickup class, repair bench + quick repair, paint booth +
             paint jobs, Upgrades panel, ProgressionTests. Checked offline (tests run under Lune,
             luau-lsp strict analyze); not yet played in Studio.

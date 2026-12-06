@@ -21,6 +21,7 @@ local EVENTS = {
 	Scavenge_LegendaryAnnounced = "Scavenge_LegendaryAnnounced", -- (finderName: string, itemId: string) to ALL
 	Economy_CashEarned = "Economy_CashEarned", -- (amount: number, reason: string)
 	UI_Toast = "UI_Toast", -- (message: string)
+	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
 }
 
 -- Client -> server requests. Every handler validates its arguments (section 13).
@@ -35,6 +36,9 @@ local FUNCTIONS = {
 	Upgrade_BuyTool = "Upgrade_BuyTool", -- (toolId: string) -> (ok, message?)
 	Upgrade_PaintProject = "Upgrade_PaintProject", -- (lift: string, colourId: string) -> (ok, message?)
 	Repair_Part = "Repair_Part", -- (uid: string) -> (ok, message?)
+	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
+	Drive_Return = "Drive_Return", -- () -> (ok, message?)
+	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
 }
 
 local Remotes = {
