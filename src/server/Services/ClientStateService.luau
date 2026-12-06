@@ -48,9 +48,10 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 	end
 
 	local projects: { Types.ClientProject } = {}
-	for lift, project in data.Projects do
-		local price = VehicleService.GetPrice(player, lift)
-		if price then
+	for _, lift in VehicleService.ActiveLifts(data) do -- projects on picked-up lifts stay hidden
+		local project = data.Projects[lift]
+		local price = project and VehicleService.GetPrice(player, lift)
+		if project and price then
 			table.insert(projects, {
 				Lift = lift,
 				VehicleId = project.VehicleId,
@@ -90,7 +91,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		GarageLevel = data.GarageLevel,
 		NextUpgradeCost = if nextLevel then nextLevel.Cost else nil,
 		TowTruckTier = data.TowTruckTier,
-		CanPaint = Progression.OwnsTool(data, Tools.PAINT_BOOTH_ID),
+		CanPaint = Progression.HasPlacedTool(data, Tools.PAINT_BOOTH_ID), -- placed, not just bought
 		Offers = Progression.Offers(data),
 		StorageUsed = InventoryService.GetUsed(player),
 		StorageCap = InventoryService.GetCapacity(player),

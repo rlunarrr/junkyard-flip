@@ -7,7 +7,7 @@
             tested in isolation (Tests/ProgressionTests). Services do the spending.
   Doc:      Development guideline, section 3 (Economy rules), 4.3 (Repair), 5.2 (Garage levels),
             5.4 (Tow trucks), 8.3 (Pickup from Lv 3)
-  Uses:     Config/Economy, Config/Tools, Config/Vehicles, Config/Items, Config/Rarities, Types
+  Uses:     Config/Economy, Config/Tools, Config/Vehicles, Config/Items, Config/Rarities, Types, BuildRules
   Used by:  GarageService, UpgradeService, RepairService, VehicleService, ScavengeService,
             ClientStateService, Tests/ProgressionTests
 ]]
@@ -20,6 +20,7 @@ local Vehicles = require(Shared.Config.Vehicles)
 local Items = require(Shared.Config.Items)
 local Rarities = require(Shared.Config.Rarities)
 local Types = require(Shared.Types)
+local BuildRules = require(Shared.BuildRules)
 
 local Progression = {}
 
@@ -59,8 +60,27 @@ end
 
 -- Tools (work pieces) --------------------------------------------------------------------------
 
+-- Owned = bought, whether it is placed in the garage or still waiting in the build inventory.
 function Progression.OwnsTool(data: Types.PlayerData, toolId: string): boolean
-	return (data.BuildInventory[toolId] or 0) > 0
+	return (data.BuildInventory[toolId] or 0) > 0 or Progression.HasPlacedTool(data, toolId)
+end
+
+-- Work pieces only work when placed (plan 5.3).
+function Progression.HasPlacedTool(data: Types.PlayerData, toolId: string): boolean
+	return BuildRules.HasPlaced(BuildRules.GetLayout(data.Plot), toolId)
+end
+
+-- nil when the tool works; otherwise what the player has to do first.
+local function toolMissing(data: Types.PlayerData, toolId: string): string?
+	if Progression.HasPlacedTool(data, toolId) then
+		return nil
+	end
+	local tool = Tools.ById[toolId]
+	local name = if tool then tool.Name else toolId
+	if Progression.OwnsTool(data, toolId) then
+		return `Place your {string.lower(name)} in Build mode first`
+	end
+	return `Buy a {string.lower(name)} first (Garage Lv {if tool then tool.RequiresGarageLevel else "?"})`
 end
 
 function Progression.CheckTool(data: Types.PlayerData, toolId: string): (Tools.Tool?, string?)
@@ -131,8 +151,9 @@ end
 
 -- The cost of repairing this part now, or nil and why not.
 function Progression.CheckRepair(data: Types.PlayerData, part: Types.PartInstance): (number?, string?)
-	if not Progression.OwnsTool(data, Tools.REPAIR_BENCH_ID) then
-		return nil, "Buy a repair bench first (Garage Lv 2)"
+	local missing = toolMissing(data, Tools.REPAIR_BENCH_ID)
+	if missing then
+		return nil, missing
 	end
 	if part.Condition >= Tools.REPAIR_BELOW_CONDITION then
 		return nil, `Only parts under {math.floor(Tools.REPAIR_BELOW_CONDITION * 100 + 0.5)}% can be repaired`
@@ -159,8 +180,9 @@ end
 
 -- nil when the paint job is allowed, otherwise the reason.
 function Progression.CheckPaint(data: Types.PlayerData, project: Types.Project?, colourId: string): string?
-	if not Progression.OwnsTool(data, Tools.PAINT_BOOTH_ID) then
-		return "Buy a paint booth first (Garage Lv 4)"
+	local missing = toolMissing(data, Tools.PAINT_BOOTH_ID)
+	if missing then
+		return missing
 	end
 	if not project then
 		return "No vehicle on that lift"

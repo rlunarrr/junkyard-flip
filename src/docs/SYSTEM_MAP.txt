@@ -78,23 +78,58 @@ VEHICLES / BUILDING / SELLING  (doc: sections 4.2, 4.4)
   Remotes:     Vehicle_FitPart, Vehicle_RemovePart, Vehicle_Sell
   UI:          PlayerGui/HUD/BuildPanel, PlayerGui/HUD/PartPicker
 
-GARAGE  (doc: sections 5.1, 5.2; graybox stand-in for 5.3 build mode)
-  What:        Claims a plot on join; fixed 5-lift pad (3 back, 2 front); Garage Lv 2-5
-               ($750 / $3,500 / $12,000 / $40,000) open lift N and raise storage; project cars
-               show socket cubes in rarity colours; body is grey (hatchback), tan (pickup) or
-               its paint colour
+GARAGE  (doc: sections 5.1, 5.2)
+  What:        Claims the lowest-named free plot on join; puts a project car on every lift the
+               player placed (BUILD MODE). Garage Lv 2-5 ($750 / $3,500 / $12,000 / $40,000) grow
+               the buildable square (120-240 studs, clipped to the plot part), the lift cap and the
+               storage cap. Project cars show socket cubes in rarity colours; body is grey
+               (hatchback), tan (pickup) or its paint colour
   Server:      src/server/Services/GarageService.luau, src/server/Lib/Progression.luau (rules)
   Config:      Config/Economy (GarageLevels, MAX_GARAGE_LEVEL)
   Remotes:     Garage_Upgrade
-  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1..Lift_5, ProjectCar_Lift_N}
+  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Sign_Owner, Pieces/<uid>,
+               Cars/ProjectCar_Lift_<slot>}
   UI:          PlayerGui/HUD/CashPanel/UpgradeButton
   Analytics:   Sinks: GarageUpgrade_Lv<n>
+
+BUILD MODE  (doc: section 5.3)
+  What:        Free placement of every garage piece (36 pieces in 7 categories): place, move,
+               rotate (90°, 15° fine), paint (colour + material), delete (100% refund within 60 s,
+               then 50%), undo/redo (20 steps, session only), floor fill (drag a rectangle).
+               1-stud grid with 0.25 fine grid; edges snap so walls meet at corners. Ghost
+               preview turns red with the reason. Server checks every rule: plot bounds, height
+               limit, support (standing pieces on the floor, Wall-layer pieces on a Mountable
+               wall), overlap per layer (rotated-rectangle test), unlock level, lift cap, tool
+               limit (1 bench, 1 booth), 400 pieces per layout. Lifts, repair bench and paint
+               booth only work when placed. Each lift runs a project slot ("1".."5"); a picked-up
+               lift's project waits for the next lift. Shelves/racks/containers add storage
+               (20 base, up to the level cap). Lifts a car can't drive to (from the plot edge
+               through open sides, roller doors or gates) get a red warning, not a block.
+  Shared:      src/shared/BuildRules.luau (all rules, pure), src/shared/Build/PieceModels.luau
+               (graybox models, or Shared/Models/Pieces/<PieceId> from the 3D models thread)
+  Server:      src/server/Services/BuildService.luau
+  Client:      src/client/Controllers/BuildController.luau
+  Config:      src/shared/Config/Build.luau (pieces, prices, grid, refunds, undo depth, paint)
+  Data:        PlayerData.Plot.Layouts[ActiveLayout] = { Pieces = { [uid] = Placement }, NextId };
+               new profiles get a starter layout with one lift (DataService). PlayerData.BuildInventory
+               = bought pieces not yet placed (used before charging cash)
+  Remotes:     Build_RequestState, Build_Place, Build_Move, Build_Paint, Build_Delete, Build_Fill,
+               Build_Undo, Build_Redo, Build_StateChanged (server -> owner)
+  Studio:      Workspace/.../Garage_<UserId>/Pieces/<uid> (attributes BuildUid, PieceId)
+  UI:          PlayerGui/BuildGui/{BuildButton, TopBar, Catalogue, SelectionPanel, PaintPanel, TouchBar}
+  Controls:    B or the Build button. PC: click, R rotate, F fine turn, G fine grid, M move,
+               Del/X delete, Ctrl+Z / Ctrl+Y, Esc/Backspace cancel, WASD pan, Q/E turn, wheel zoom,
+               right-drag orbit. Touch: tap to aim, Place/Rotate/Cancel buttons, drag pan, pinch
+               zoom. Gamepad: centre cursor, A/X/Y/B, sticks pan/turn, LB/RB zoom
+  Tests:       src/server/Tests/BuildTests.luau (Studio), tools/offline (cloud: luau CLI bundle)
+  Analytics:   Sinks: Build_<pieceId>; refunds: BuildRefund_<pieceId>, BuildUndo_<pieceId>
 
 UPGRADES / CASH SINKS  (doc: sections 3 Economy rules, 5.2, 5.3 Work pieces, 5.4 Tow trucks)
   What:        Upgrades panel listing garage levels, tow trucks and work pieces (owned/available/
                locked with reason). Tow trucks: Flatbed $2,500 (with Lv 3 unlocks pickups),
                Heavy wrecker $25,000 (sink only in graybox). Work pieces: repair bench (Lv 2),
-               paint booth (Lv 4), stored in PlayerData.BuildInventory. Paint jobs on project cars.
+               paint booth (Lv 4), stored in PlayerData.BuildInventory until placed in build mode
+               (they only work once placed). Paint jobs on project cars.
                New projects use the most valuable unlocked class; empty projects switch to it.
   Server:      src/server/Services/UpgradeService.luau, src/server/Lib/Progression.luau
   Client:      src/client/Controllers/UIController.luau (UpgradesPanel, paint picker)

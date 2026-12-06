@@ -15,7 +15,7 @@ export type GarageLevel = {
 	Cost: number,
 	PlotSize: number, -- studs, square
 	Lifts: number, -- project slots
-	StorageCap: number, -- max part storage (graybox: no shelves yet, so this IS the storage)
+	StorageCap: number, -- max part storage; shelves, racks and containers fill it up (Config/Build)
 	Unlocks: string, -- shown in the upgrade toast and the Upgrades panel
 }
 
@@ -39,11 +39,11 @@ local Economy = {
 	-- until shelves/build mode exist. PlotSize is not used by the graybox pad yet.
 	-- stylua: ignore
 	GarageLevels = {
-		{ Level = 1, Cost = 0,     PlotSize = 120, Lifts = 1, StorageCap = 20,  Unlocks = "1 lift" },
-		{ Level = 2, Cost = 750,   PlotSize = 150, Lifts = 2, StorageCap = 40,  Unlocks = "Lift 2, double storage, repair bench" },
-		{ Level = 3, Cost = 3500,  PlotSize = 180, Lifts = 3, StorageCap = 60,  Unlocks = "Lift 3, pickup projects (with a Flatbed)" },
-		{ Level = 4, Cost = 12000, PlotSize = 210, Lifts = 4, StorageCap = 80,  Unlocks = "Lift 4, paint booth" },
-		{ Level = 5, Cost = 40000, PlotSize = 240, Lifts = 5, StorageCap = 100, Unlocks = "Lift 5, showroom pieces" },
+		{ Level = 1, Cost = 0,     PlotSize = 120, Lifts = 1, StorageCap = 20,  Unlocks = "Room for 1 lift" },
+		{ Level = 2, Cost = 750,   PlotSize = 150, Lifts = 2, StorageCap = 40,  Unlocks = "Room for lift 2, storage up to 40, repair bench" },
+		{ Level = 3, Cost = 3500,  PlotSize = 180, Lifts = 3, StorageCap = 60,  Unlocks = "Room for lift 3, pickup projects (with a Flatbed)" },
+		{ Level = 4, Cost = 12000, PlotSize = 210, Lifts = 4, StorageCap = 80,  Unlocks = "Room for lift 4, paint booth" },
+		{ Level = 5, Cost = 40000, PlotSize = 240, Lifts = 5, StorageCap = 100, Unlocks = "Room for lift 5, showroom pieces" },
 	} :: { GarageLevel },
 
 	-- Section 5.4. Tier is what PlayerData.TowTruckTier stores. Trucks must be bought in order.
