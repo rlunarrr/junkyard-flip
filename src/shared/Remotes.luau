@@ -22,6 +22,7 @@ local EVENTS = {
 	Economy_CashEarned = "Economy_CashEarned", -- (amount: number, reason: string)
 	UI_Toast = "UI_Toast", -- (message: string)
 	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
+	Build_StateChanged = "Build_StateChanged", -- (state: BuildRules.BuildState) to the plot owner only
 }
 
 -- Client -> server requests. Every handler validates its arguments (section 13).
@@ -39,6 +40,15 @@ local FUNCTIONS = {
 	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
 	Drive_Return = "Drive_Return", -- () -> (ok, message?)
 	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
+	-- Build mode (section 5.3). Positions are plot-local studs; the server re-checks every rule.
+	Build_RequestState = "Build_RequestState", -- () -> BuildState?
+	Build_Place = "Build_Place", -- (pieceId, x, y, z, r) -> (ok, message?)
+	Build_Move = "Build_Move", -- (uid, x, y, z, r) -> (ok, message?) move and/or rotate
+	Build_Paint = "Build_Paint", -- (uid, colourId?, materialId?) -> (ok, message?)
+	Build_Delete = "Build_Delete", -- (uid) -> (ok, message?) refunds 100% within 60 s, then 50%
+	Build_Fill = "Build_Fill", -- (pieceId, x1, z1, x2, z2) -> (ok, message?) floor fill
+	Build_Undo = "Build_Undo", -- () -> (ok, message?)
+	Build_Redo = "Build_Redo", -- () -> (ok, message?)
 }
 
 local Remotes = {

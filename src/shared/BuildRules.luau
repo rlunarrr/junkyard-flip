@@ -42,6 +42,20 @@ export type Context = {
 	LiftCap: number,
 }
 
+-- What the plot owner's client gets after every build change (Remotes.Build_StateChanged).
+export type BuildState = {
+	Layout: Layout,
+	Origin: CFrame, -- world CFrame of plot-local (0, 0, 0)
+	Half: number,
+	GarageLevel: number,
+	LiftCap: number,
+	Inventory: { [string]: number }, -- bought pieces waiting to be placed (PlayerData.BuildInventory)
+	Unreachable: { string }, -- lift uids a car can't drive to (warning only)
+	CanUndo: boolean,
+	CanRedo: boolean,
+	Now: number, -- server os.time(), for refund previews
+}
+
 type Point = { X: number, Z: number }
 type Rect = { X: number, Z: number, HX: number, HZ: number, Cos: number, Sin: number }
 
@@ -80,6 +94,18 @@ function BuildRules.Add(layout: Layout, placement: Placement, uid: string?): str
 	end
 	layout.Pieces[id] = placement
 	return id
+end
+
+-- The active layout inside PlayerData.Plot, or nil before DataService has seeded one.
+function BuildRules.GetLayout(plot: { ActiveLayout: number, Layouts: { any } }?): Layout?
+	if not plot then
+		return nil
+	end
+	local layout = plot.Layouts[plot.ActiveLayout]
+	if typeof(layout) == "table" and typeof(layout.Pieces) == "table" then
+		return layout :: Layout
+	end
+	return nil
 end
 
 function BuildRules.Copy(placement: Placement): Placement
@@ -337,7 +363,7 @@ function BuildRules.DependentsOf(layout: Layout, uid: string, replacement: Place
 		return {}
 	end
 	local trial: Layout = { Pieces = table.clone(layout.Pieces), NextId = layout.NextId }
-	trial.Pieces[uid] = replacement
+	trial.Pieces[uid] = replacement :: any -- nil = removed
 	local result = {}
 	for otherUid, other in layout.Pieces do
 		if otherUid ~= uid and Build.ById[other.Id].Layer == "Wall" and not mountedOn(trial, other, nil) then

@@ -4,7 +4,7 @@
   Purpose:  Builds the graybox world if needed, then initialises and starts every service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
   Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
-            Tests/ProgressionTests, Tests/DrivingTests
+            Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -30,6 +30,7 @@ local ORDER = {
 	"VehicleService",
 	"ClientStateService",
 	"GarageService",
+	"BuildService",
 	"UpgradeService",
 	"RepairService",
 	"ScavengeService",
@@ -60,4 +61,5 @@ if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
 	task.spawn(require(script.Tests.ProgressionTests) :: any)
 	task.spawn(require(script.Tests.DrivingTests) :: any)
+	task.spawn(require(script.Tests.BuildTests) :: any)
 end

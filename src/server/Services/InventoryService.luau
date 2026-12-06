@@ -4,7 +4,7 @@
   Purpose:  Parts the player owns. Each part is a unique instance with its own uid.
             Fitted parts stay in Inventory (Projects point at them by uid) but do not use storage.
   Doc:      Development guideline, section 3 (data shape), section 4.1 step 5 (storage capacity)
-  Uses:     DataService, EconomyService, RateLimiter, PriceFormula, Config/Economy, Config/Items
+  Uses:     DataService, EconomyService, RateLimiter, PriceFormula, BuildRules, Config/Economy, Config/Items
   Used by:  ScavengeService, VehicleService, ClientStateService
   Remotes:  Inventory_ScrapPart
 ]]
@@ -19,6 +19,7 @@ local Economy = require(ReplicatedStorage.Shared.Config.Economy)
 local Items = require(ReplicatedStorage.Shared.Config.Items)
 local PriceFormula = require(ReplicatedStorage.Shared.PriceFormula)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local BuildRules = require(ReplicatedStorage.Shared.BuildRules)
 local Types = require(ReplicatedStorage.Shared.Types)
 
 local InventoryService = {}
@@ -39,7 +40,11 @@ function InventoryService.GetCapacity(player: Player): number
 	if not data then
 		return 0
 	end
-	return Economy.GarageLevels[data.GarageLevel].StorageCap
+	-- Storage comes from the shelves, racks and containers the player placed; the level sets the cap.
+	return BuildRules.StorageCapacity(
+		BuildRules.GetLayout(data.Plot),
+		Economy.GarageLevels[data.GarageLevel].StorageCap
+	)
 end
 
 function InventoryService.GetUsed(player: Player): number

@@ -11,8 +11,8 @@
   Remotes:  Upgrade_BuyTowTruck, Upgrade_BuyTool, Upgrade_PaintProject
   Analytics: Sinks: TowTruck_<id>, Tool_<id>, Paint_<colourId>
   Notes:    Graybox: the tow truck is only a number (PlayerData.TowTruckTier) that unlocks pickups;
-            no truck spawns yet. Tools go into BuildInventory, which switches them on until build
-            mode makes the player place them.
+            no truck spawns yet. Tools go into BuildInventory; they work once placed in build mode
+            (BuildService). They can also be bought straight from the build catalogue.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -65,7 +65,7 @@ function UpgradeService.BuyTool(player: Player, toolId: string): (boolean, strin
 	data.BuildInventory[tool.Id] = (data.BuildInventory[tool.Id] or 0) + 1
 	DataService.MarkChanged(player)
 	AnalyticsService.Milestone(player, tool.Name)
-	return true, `Bought a {tool.Name}! {tool.Unlocks}`
+	return true, `Bought a {tool.Name}! Press Build and place it in your garage to use it.`
 end
 
 function UpgradeService.PaintProject(player: Player, lift: string, colourId: string): (boolean, string?)

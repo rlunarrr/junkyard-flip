@@ -29,7 +29,7 @@ Systems by keyword        Doc section   State    Details
   Driving and stats ..... 4.5           TEST     SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
   Drag strip ............ 4.5, 5.5      TEST     SYSTEM_MAP: DRAG STRIP (stage B)
   Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
-  Build mode ............ 5.3           LATER    (after prototype passes)
+  Build mode ............ 5.3           TEST     SYSTEM_MAP: BUILD MODE
   Crew Boost ............ 6.1           LATER
   Heavy Hauls ........... 6.2           LATER
 
@@ -105,10 +105,35 @@ Branch:      main
             DragSim time. Session-only bests (no saving in graybox).
 2026-12-06  Started stage B before the 5-player go gate, on the owner's "keep pushing".
 
+2026-12-06  Build mode: every piece is placed by the player, including lifts, the repair bench and the
+            paint booth; the fixed 5-lift pad is gone. New profiles get one starter lift (a normal
+            piece they can move) so the first project and the 60 s first sale still work.
+2026-12-06  Lifts are free; the garage level caps how many. Each placed lift runs a project slot
+            ("1".."5"); picking a lift up hides its project until another lift is placed (nothing
+            is lost). Projects stay keyed by slot string, as before.
+2026-12-06  Storage = 20 base + shelves (10) / racks (20) / containers (40), capped by the level's
+            StorageCap. Base 20 = Lv 1 cap, so a new player never needs a shelf. Piece prices are
+            GUESSES (walls $10-45, shelf $100, rack $250, container $900); tools keep their prices.
+2026-12-06  Delete refunds 100% within 60 s of first placing (moving keeps the clock), 50% after.
+            Undo is exact instead: undoing a place gives back what was paid, undoing a delete
+            charges back what was refunded. History is per session, 20 steps, server-side.
+2026-12-06  Overlap is per layer: Floor (tiles, driveways), Object (standing pieces, walls),
+            Wall (posters, tube lights, neon signs hang on Mountable pieces). No second floor or
+            roof in v1 graybox, so "nothing floats" = standing pieces at Y 0, wall pieces on walls.
+            A wall with things hanging on it can't be moved or deleted until they come down.
+2026-12-06  Lift reachability is a warning (plan 5.3), with a red highlight on the lift. Done-when
+            says "can't block the only way to a lift"; the plan's rule text says warn. Went with warn.
+2026-12-06  Build layouts are saved in plot-local space, so a player can land on any plot.
+            Buildable square = level PlotSize clipped to the plot part (map plots are 240 x 240).
+2026-12-06  Paint in build mode is free (cosmetic). Materials unlock by level (brick Lv 3, marble Lv 5).
+
 === [KNOWN-BUGS] ===
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Build mode (5.3): Config/Build, BuildRules, BuildService, BuildController, PieceModels;
+            lifts/bench/booth placeable, shelves add storage, BuildTests. Checked offline (luau CLI
+            bundle incl. BuildService with fake services; luau-lsp strict). Not yet played in Studio.
 2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback and pickup, 2-lane drag strip, tests.
             Not yet driven in Studio (written in the cloud); see the PR's Studio checklist.
 2026-12-06  Garage Lv 3-5, tow trucks, pickup class, repair bench + quick repair, paint booth +
