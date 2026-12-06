@@ -350,7 +350,46 @@ TESTS  (doc: section 15.2)
                src/server/Tests/MapTests.luau (roads connected, grades, plots, drag strip flat, spawn)
                (all run on Play in Studio)
 
+SHOP / MONETIZATION  (doc: section 12, 10.3 Shop, 15.1 Shop funnel; business plan "Monetization")
+  What:        Robux shop. Passes: Bigger Garage (+1 lift above the level cap), Auto-Search Drone
+               (1 pile roll / 90 s), VIP Lot (sold cars shown by spawn, [VIP] chat tag, +10% sell),
+               Garage Bundle (all three + Black Gold paint). Products: Starter Pack (once, first
+               24 h), Cash Rush (2x sell prices for the whole server, 15 min, adds time when
+               stacked), premium paints. Codes tab (one use per player). Paid sell bonus capped 2x.
+  Shared:      src/shared/Config/Shop.luau (EVERY id, price, perk number, code, Studio flag)
+               src/shared/ShopRules.luau   (pure rules: passes incl. bundle, lift bonus, sell bonus,
+                                            Cash Rush time, Starter Pack window, grants, codes)
+               src/shared/Models/PaintFinish.luau (Neon/Foil finishes on Role=Paint parts)
+  Server:      src/server/Services/ShopService.luau (ProcessReceipt, pass checks, perks, prompts)
+               src/server/Graybox/ShopWorld.luau    (shop booth prompt, VIP Lot pads)
+  Client:      src/client/Controllers/ShopController.luau (shop panel, Starter Pack card, Cash Rush
+               banner + chat line, [VIP] chat tag via TextChatService.OnIncomingMessage, drones)
+  Hooks:       VehicleService.GetPrice (Paid multiplier), VehicleService.OnSold (VIP Lot),
+               BuildRules.LiftCap(level, extra) + VehicleService.ActiveLifts/BuildService (Bigger
+               Garage), ScavengeService.DroneSearch, Progression.CheckPaint (booth refuses premium)
+  Data:        PlayerData.Passes (cache, re-checked on join), Cosmetics (owned paints),
+               StarterPackBought, RedeemedCodes, PurchaseIds + Purchases (DataService owns these)
+  Remotes:     Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_Track, Shop_CashRushStarted (to all)
+  Studio:      Workspace attrs CashRushEndsAt (server time), CashRushBuyer; player attrs Pass_<Key>;
+               Workspace/Zones/Town/ShopStand/Booth/ShopPrompt; Workspace/Zones/Town/VipLot/Pad_N/VipCar;
+               Workspace/ClientEffects/Drone_<UserId>
+  UI:          PlayerGui/ShopGui/{ShopButton (until the HUD rail lands), ShopPanel, StarterOffer,
+               CashRushBanner}. Card buttons: BuyButton_<Key>
+  Tests:       src/server/Tests/ShopTests.luau (Studio, on Play)
+  Analytics:   Shop funnel (OpenedShop, ViewedProduct, PurchasePrompted, PurchaseGranted);
+               cash sources Robux_<ProductKey>, Code_<CODE>
+  Testing:     Config/Shop.STUDIO_FAKE_PURCHASES: in Studio, items whose id is 0 run a fake receipt
+               through the real grant code. STUDIO_OWNED_PASSES pretends you own passes.
+  SHOP_SETUP (Creator Dashboard > your experience > Monetization; paste each id into Config/Shop):
+    Passes (Monetization > Passes > Create a Pass, then set "Item for sale" and the price):
+      Bigger Garage 149, Auto-Search Drone 299, VIP Lot 499, Garage Bundle 1,299     -> Passes[n].Id
+    Developer products (Monetization > Developer Products > Create):
+      Starter Pack 99, Cash Rush 79                                                    -> Products[n].Id
+      Candy Apple 25, Midnight Purple 49, Pearl White 49, Chrome 99, Neon Lime 149,
+      Neon Pink 149                                                                    -> PremiumPaints[n].ProductId
+    Rust Orange and Black Gold are NOT products (Starter Pack / Bundle exclusives).
+
 NOT BUILT YET (version 1, after the prototype passes)
   Repair mini-game and long repairs (4.3), Build mode (5.3),
   drivable tow trucks (5.4), Map art pass and minimap fast travel (5.5, 9),
-  Crew Garage (6.4, month 2), Shop (12)
+  Crew Garage (6.4, month 2), Instant repair product (needs long repairs), wraps and horns

@@ -16,6 +16,7 @@ local Assembler = require(Shared.Models.Assembler)
 local VehicleLayouts = require(Shared.Models.VehicleLayouts)
 local Kit = require(Shared.Models.Kit)
 local Tools = require(Shared.Config.Tools)
+local PaintFinish = require(Shared.Models.PaintFinish)
 local Vehicles = require(Shared.Config.Vehicles)
 local Types = require(Shared.Types)
 local LiftPiece = require(Shared.Models.Pieces.lift_2post) :: any
@@ -90,6 +91,7 @@ function ProjectCarView.Refresh(holder: Model, top: CFrame, project: Types.Proje
 		return
 	end
 	local model = car :: Model
+	PaintFinish.Apply(model, project.Paint)
 	model:PivotTo(top * CFrame.new(0, layout.WheelRadius + RAISE, 0))
 	Kit.forEachPart(model, function(part)
 		part.Anchored = true

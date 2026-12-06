@@ -4,7 +4,8 @@
   Purpose:  Sends each player a snapshot of THEIR OWN state whenever it changes, plus toasts.
             The client only displays this; it never decides anything.
   Doc:      Development guideline, section 2 (Rules: server decides everything), section 13
-  Uses:     DataService, InventoryService, VehicleService, CrewService, CrewBoost, Progression, Config/Tools, Config/Game
+  Uses:     DataService, InventoryService, VehicleService, CrewService, CrewBoost, Progression, ShopRules,
+            Config/Tools, Config/Game, Config/Shop
   Used by:  ScavengeService, GarageService (toasts); StateController (client)
   Remotes:  Data_StateChanged, Data_RequestState, UI_Toast
 ]]
@@ -21,6 +22,8 @@ local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local Progression = require(script.Parent.Parent.Lib.Progression)
 local CrewBoost = require(script.Parent.Parent.Lib.CrewBoost)
 local Crew = require(Shared.Config.Crew)
+local Shop = require(Shared.Config.Shop)
+local ShopRules = require(Shared.ShopRules)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
@@ -28,6 +31,22 @@ local VehicleService = require(script.Parent.VehicleService)
 local CrewService = require(script.Parent.CrewService)
 
 local ClientStateService = {}
+
+local function shopState(player: Player, data: Types.PlayerData): Types.ClientShop
+	local passes = {}
+	for _, pass in Shop.Passes do
+		if ShopRules.HasPass(data.Passes, pass.Key) then
+			passes[pass.Key] = true
+		end
+	end
+	return {
+		Passes = passes,
+		OwnedPaints = table.clone(data.Cosmetics),
+		StarterPackVisible = ShopRules.StarterPackVisible(data.StarterPackBought, data.Stats.FirstJoinAt, os.time()),
+		FirstSaleDone = data.LifetimeEarned > 0,
+		DataSafe = DataService.IsDataSafe(player),
+	}
+end
 
 function ClientStateService.Build(player: Player): Types.ClientState?
 	local data = DataService.Get(player)
@@ -110,6 +129,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		GoldenPileTickets = data.Tickets.GoldenPile,
 		GoldenPileArmed = player:GetAttribute("GoldenPileArmed") == true,
 		FlatbedVoucher = (data.Vouchers[Crew.INVITEE_VOUCHER_ID] or 0) > 0,
+		Shop = shopState(player, data),
 	}
 end
 

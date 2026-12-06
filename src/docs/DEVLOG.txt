@@ -34,6 +34,7 @@ Systems by keyword        Doc section   State    Details
   Invite rewards ........ 6.3           TEST     SYSTEM_MAP: INVITE REWARDS
   Crew Garage ........... 6.4           LATER    (month 2, owner confirmed 2026-12-06)
   Build mode ............ 5.3           TEST     SYSTEM_MAP: BUILD MODE
+  Shop / monetization ... 12, 10.3      TEST     SYSTEM_MAP: SHOP  (ids are placeholders until the dashboard)
 
 TEST = code complete, waiting for a Studio playtest before it counts as DONE.
 
@@ -64,6 +65,14 @@ Branch:      main
 2026-12-06  Project skeleton (doc 2)     rojo build OK, Studio sync tested by owner
 
 === [DECISIONS] ===
+2026-12-06  Shop v1 = Starter Pack 99, Bigger Garage 149, Auto-Search Drone 299, VIP Lot 499,
+            Garage Bundle 1,299, Cash Rush 79 (repeatable), 6 premium paints 25-149. Instant
+            repair (25) is NOT sold yet: repairs have no timer to skip until long repairs ship.
+            Wraps and horns wait for the art/audio pass. GUESSES (tune with analytics): Starter
+            Pack contents ($1,000 + 2 Golden Pile tickets + Rust Orange paint), VIP sell bonus +10%,
+            drone = 1 pile roll per 90 s. Paid sell bonus (Cash Rush x VIP) is capped at 2x total.
+            A second Cash Rush adds 15 min (max 60 min queued); the multiplier never stacks.
+            Premium paints are applied from the shop to any project car, no paint booth needed.
 2026-12-06  Crew co-op for v1 = Crew Boost, invites and the bus Heavy Haul only. Crew Garage stays
             in month 2 as the plan says (owner chose this).
 2026-12-06  Heavy Haul towing is a STAND-IN: no drivable tow truck exists yet, so after the chains
@@ -173,6 +182,11 @@ Branch:      main
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Shop and monetization (section 12): Config/Shop (placeholder ids), ShopRules, ShopService
+            (ProcessReceipt via DataService.ProcessPurchase, pass checks on join and mid-session,
+            Cash Rush, drone, VIP Lot pads + chat tag + sell bonus, premium paints, codes), ShopWorld
+            (shop booth prompt, VIP Lot), ShopController (tabs, Starter Pack card, Cash Rush banner),
+            ShopTests. Written in the cloud; not yet run in Studio (no Luau runner available here).
 2026-12-06  Open world map v1 (graybox): procedural terrain, roads and trails, town plots, spawn
             square, scrapyard, drag strip moved onto the map, locked Barn Country gate, petrol
             stations, minimap + full map. MapTests pass offline (Lune); not yet played in Studio.

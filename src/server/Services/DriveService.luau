@@ -25,6 +25,7 @@ local Driving = require(Shared.Config.Driving)
 local Economy = require(Shared.Config.Economy)
 local Vehicles = require(Shared.Config.Vehicles)
 local Tools = require(Shared.Config.Tools)
+local PaintFinish = require(Shared.Models.PaintFinish)
 local VehicleStats = require(Shared.VehicleStats)
 local Remotes = require(Shared.Remotes)
 
@@ -266,7 +267,7 @@ function DriveService.Spawn(player: Player, lift: string): (boolean, string?)
 			fitted[socket] = { ItemId = part.ItemId, Rarity = part.Rarity }
 		end
 	end
-	spawnVehicle(
+	local car = spawnVehicle(
 		player,
 		project.VehicleId,
 		"Project",
@@ -277,6 +278,7 @@ function DriveService.Spawn(player: Player, lift: string): (boolean, string?)
 		fitted,
 		Vehicles.ById[project.VehicleId].Sockets
 	)
+	PaintFinish.Apply(car.Model, project.Paint) -- premium finishes (neon, chrome)
 	return true, `Test drive: {Vehicles.ById[project.VehicleId].DisplayName}, class {stats.Class}`
 end
 
