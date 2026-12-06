@@ -40,7 +40,7 @@ end
 
 local function testCatalogue()
 	-- Business plan "Monetization" prices
-	local expectedPasses = { BiggerGarage = 149, AutoSearchDrone = 299, VipLot = 499, GarageBundle = 1299 }
+	local expectedPasses: { [string]: number } = { BiggerGarage = 149, AutoSearchDrone = 299, VipLot = 499, GarageBundle = 1299 }
 	for key, price in expectedPasses do
 		local pass = Shop.PassByKey[key]
 		check(pass ~= nil and pass.Price == price, `{key} pass costs {price} Robux`)
@@ -66,7 +66,8 @@ local function testCatalogue()
 	check(paintProducts >= 4, "at least 4 premium paints are for sale")
 
 	for _, pass in Shop.Passes do
-		for _, included in pass.Includes or {} do
+		local includes: { string } = pass.Includes or {}
+		for _, included in includes do
 			check(Shop.PassByKey[included] ~= nil, `{pass.Key} includes the real pass {included}`)
 		end
 	end

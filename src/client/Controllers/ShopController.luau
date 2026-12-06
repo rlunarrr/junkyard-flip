@@ -78,7 +78,8 @@ local function label(name: string, text: string, size: number, props: { [string]
 		BackgroundTransparency = 1,
 		TextWrapped = true,
 	}
-	for key, value in props or {} do
+	local extra: { [string]: any } = props or {}
+	for key, value in extra do
 		base[key] = value
 	end
 	return create("TextLabel", base, parent)
