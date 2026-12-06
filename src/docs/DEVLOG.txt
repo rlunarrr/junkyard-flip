@@ -30,7 +30,7 @@ Systems by keyword        Doc section   State    Details
   Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
   Open world map ........ 5.5, 9        TEST     SYSTEM_MAP: OPEN WORLD MAP (v1 layout, graybox art)
   Crew Boost ............ 6.1           TEST     SYSTEM_MAP: CREW BOOST
-  Heavy Hauls ........... 6.2           TEST     SYSTEM_MAP: HEAVY HAULS (stand-in towing)
+  Heavy Hauls ........... 6.2           TEST     SYSTEM_MAP: HEAVY HAULS (real tow trucks)
   Invite rewards ........ 6.3           TEST     SYSTEM_MAP: INVITE REWARDS
   Crew Garage ........... 6.4           LATER    (month 2, owner confirmed 2026-12-06)
   Build mode ............ 5.3           TEST     SYSTEM_MAP: BUILD MODE
@@ -75,11 +75,13 @@ Branch:      main
             Premium paints are applied from the shop to any project car, no paint booth needed.
 2026-12-06  Crew co-op for v1 = Crew Boost, invites and the bus Heavy Haul only. Crew Garage stays
             in month 2 as the plan says (owner chose this).
-2026-12-06  Heavy Haul towing is a STAND-IN: no drivable tow truck exists yet, so after the chains
-            are secured the bus rolls itself (12 studs/s) to the first hooker's garage while both
-            hooked players stay within 45 studs. Swap for real tow trucks when they exist.
-2026-12-06  Heavy Haul guesses (not in the plan): hook prompt toggles hook/unhook; walking 45+
-            studs away before securing unhooks you; an untouched bus moves to a new spot every
+2026-12-06  Heavy Haul uses real towing (TowService): each player backs their truck's hitch to the
+            bus's single front TowPoint (12 studs) and hooks up; Secure chains hitches both trucks;
+            they pull it (bus Mass 700, Config/Towing). If either truck comes off, the other is
+            unhitched too and both hook up again where the bus stands. (Replaced the escort stand-in.)
+2026-12-06  Heavy Haul guesses (not in the plan): hook prompt toggles hook/unhook; driving 45+
+            studs away before securing unhooks you; a bus left unhitched away from its spot for
+            90 s goes back; an untouched bus moves to a new spot every
             10 min; first bus 60 s after server start; loot = parts for the player's unlocked
             classes (no bus project in v1); "one step better" = roll, then +1 rarity tier;
             overflow parts when storage is full are scrapped for cash.
@@ -196,6 +198,8 @@ Branch:      main
             console layout and controls, onboarding through first sale + first drive, reveal VFX,
             SoundController + Config/Audio + find_audio tool. Written in the cloud; not yet run in
             Studio (no type checker could run there). See the PR's Studio checklist.
+2026-12-06  Heavy Haul switched from the escort stand-in to real tow trucks (TowService API).
+            CrewTests updated; not yet driven in Studio.
 2026-12-06  Shop and monetization (section 12): Config/Shop (placeholder ids), ShopRules, ShopService
             (ProcessReceipt via DataService.ProcessPurchase, pass checks on join and mid-session,
             Cash Rush, drone, VIP Lot pads + chat tag + sell bonus, premium paints, codes), ShopWorld

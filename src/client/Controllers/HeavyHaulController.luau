@@ -48,9 +48,7 @@ local function render()
 	end
 	local hooked = #current.Hooked
 	if current.Phase == "Towing" then
-		card.Text = if current.Paused
-			then `Heavy Haul: waiting for both escorts{distanceText}`
-			else `Heavy Haul on its way to {current.Destination}'s garage{distanceText}`
+		card.Text = `Heavy Haul on its way to {current.Destination}'s garage{distanceText}`
 	else
 		local names = if hooked > 0 then " (" .. table.concat(current.Hooked, ", ") .. ")" else ""
 		card.Text =
