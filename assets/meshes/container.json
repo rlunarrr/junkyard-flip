@@ -1,0 +1,138 @@
+{
+  "asset": "container",
+  "pivot": "bottom centre on the floor; Root box 20x9x8 centred at (0, 4.5, 0), front -Z",
+  "triangles": 1084,
+  "textures": {
+    "ColorMap": "assets/textures/container_ColorMap.png",
+    "NormalMap": "assets/textures/container_NormalMap.png",
+    "RoughnessMap": "assets/textures/container_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/container_MetalnessMap.png"
+  },
+  "meshes": {
+    "Shell": {
+      "role": "Paint",
+      "color": [
+        60,
+        110,
+        80
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "size": [
+        19.8,
+        8.8,
+        7.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Ribs": {
+      "role": "Paint",
+      "color": [
+        60,
+        110,
+        80
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        -0.3,
+        4.5,
+        0.0
+      ],
+      "size": [
+        18.04,
+        8.4,
+        8.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 552
+    },
+    "CornerCastings": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "size": [
+        20.0,
+        9.0,
+        8.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 352
+    },
+    "Doors": {
+      "role": "Paint",
+      "color": [
+        60,
+        110,
+        80
+      ],
+      "material": "CorrodedMetal",
+      "transparency": 0.0,
+      "center": [
+        -9.95,
+        4.5,
+        0.0
+      ],
+      "size": [
+        0.1,
+        8.2,
+        7.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "LockBars": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -9.92,
+        4.5,
+        0.0
+      ],
+      "size": [
+        0.16,
+        7.8,
+        5.36
+      ],
+      "surfaceAppearance": true,
+      "triangles": 112
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        20,
+        9,
+        8
+      ],
+      "center": [
+        0,
+        4.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/container.fbx"
+}

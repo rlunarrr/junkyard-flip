@@ -1,0 +1,72 @@
+{
+  "asset": "floor_epoxy",
+  "pivot": "bottom centre on the floor; Root box 8x0.2x8 centred at (0, 0.1, 0), front -Z",
+  "triangles": 68,
+  "textures": {
+    "ColorMap": "assets/textures/floor_epoxy_ColorMap.png",
+    "NormalMap": "assets/textures/floor_epoxy_NormalMap.png",
+    "RoughnessMap": "assets/textures/floor_epoxy_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/floor_epoxy_MetalnessMap.png"
+  },
+  "meshes": {
+    "Slab": {
+      "role": "Paint",
+      "color": [
+        70,
+        90,
+        120
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.097,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.194,
+        8.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Lines": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.197,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.006,
+        7.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        0.2,
+        8
+      ],
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/floor_epoxy.fbx"
+}

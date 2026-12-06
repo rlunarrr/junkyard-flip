@@ -1,0 +1,50 @@
+{
+  "asset": "floor_concrete",
+  "pivot": "bottom centre on the floor; Root box 8x0.2x8 centred at (0, 0.1, 0), front -Z",
+  "triangles": 44,
+  "textures": {
+    "ColorMap": "assets/textures/floor_concrete_ColorMap.png",
+    "NormalMap": "assets/textures/floor_concrete_NormalMap.png",
+    "RoughnessMap": "assets/textures/floor_concrete_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/floor_concrete_MetalnessMap.png"
+  },
+  "meshes": {
+    "Slab": {
+      "role": "Paint",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.2,
+        8.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        0.2,
+        8
+      ],
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/floor_concrete.fbx"
+}

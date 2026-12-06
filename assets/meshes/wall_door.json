@@ -1,0 +1,160 @@
+{
+  "asset": "wall_door",
+  "pivot": "bottom centre on the floor; Root box 8x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 264,
+  "textures": {
+    "ColorMap": "assets/textures/wall_door_ColorMap.png",
+    "NormalMap": "assets/textures/wall_door_NormalMap.png",
+    "RoughnessMap": "assets/textures/wall_door_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/wall_door_MetalnessMap.png"
+  },
+  "meshes": {
+    "Wall": {
+      "role": "Paint",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.15,
+        0.0
+      ],
+      "size": [
+        8.0,
+        9.7,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "Skirting": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "DoorFrame": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.1,
+        0.0
+      ],
+      "size": [
+        4.4,
+        8.2,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    },
+    "DoorLeaf": {
+      "role": "Paint",
+      "color": [
+        176,
+        124,
+        76
+      ],
+      "material": "WoodPlanks",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.01,
+        0.0
+      ],
+      "size": [
+        4.0,
+        7.98,
+        0.24
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "DoorWindow": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "size": [
+        1.2,
+        1.4,
+        0.08
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "DoorHandle": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.475,
+        3.675,
+        0.0
+      ],
+      "size": [
+        0.45,
+        0.15,
+        0.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/wall_door.fbx"
+}

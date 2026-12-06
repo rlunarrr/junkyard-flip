@@ -15,6 +15,7 @@ from mathutils import Vector  # noqa: E402
 import bake  # noqa: E402
 import kit  # noqa: E402
 import parts  # noqa: E402
+import pieces  # noqa: E402
 import registry  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -117,7 +118,11 @@ def render(name, objs):
 
 
 def tex_size(name):
-    return 512 if name in parts.CATALOGUE else 1024
+    if name in parts.CATALOGUE:
+        return 512
+    if name in pieces.SIZES:
+        return 1024 if max(pieces.SIZES[name]) >= 8 else 512
+    return 1024
 
 
 def process(name, do_bake=True, do_render=True):
@@ -136,6 +141,14 @@ def process(name, do_bake=True, do_render=True):
     with open(os.path.join(MESH_DIR, f"{name}.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(info, f, indent=2)
         f.write("\n")
+    if name in pieces.SIZES:
+        lo = [min(m["center"][i] - m["size"][i] / 2 for m in info["meshes"].values()) for i in range(3)]
+        hi = [max(m["center"][i] + m["size"][i] / 2 for m in info["meshes"].values()) for i in range(3)]
+        W, H, D = pieces.SIZES[name]
+        want_lo, want_hi = [-W / 2, 0, -D / 2], [W / 2, H, D / 2]
+        off = max(max(abs(lo[i] - want_lo[i]), abs(hi[i] - want_hi[i])) for i in range(3))
+        if off > 0.02:
+            print(f"WARN {name} bounds {[round(v, 3) for v in lo]}..{[round(v, 3) for v in hi]} vs size {W}x{H}x{D}")
     print(f"TRIS {name} {info['triangles']} meshes={len(info['meshes'])} textured={sum(m['surfaceAppearance'] for m in info['meshes'].values())}")
     if do_render:
         bake.apply_final_materials(objs, images, tint_preview=True)

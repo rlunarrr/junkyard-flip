@@ -1,0 +1,182 @@
+{
+  "asset": "compressor",
+  "pivot": "bottom centre on the floor; Root box 3x4x3 centred at (0, 2.0, 0), front -Z",
+  "triangles": 672,
+  "textures": {
+    "ColorMap": "assets/textures/compressor_ColorMap.png",
+    "NormalMap": "assets/textures/compressor_NormalMap.png",
+    "RoughnessMap": "assets/textures/compressor_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/compressor_MetalnessMap.png"
+  },
+  "meshes": {
+    "Tank": {
+      "role": "Paint",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.7,
+        0.0
+      ],
+      "size": [
+        2.5,
+        2.6,
+        2.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 160
+    },
+    "Motor": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.5,
+        0.0
+      ],
+      "size": [
+        1.6,
+        1.0,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "PushHandle": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.98,
+        1.44
+      ],
+      "size": [
+        1.304,
+        0.76,
+        0.12
+      ],
+      "surfaceAppearance": true,
+      "triangles": 60
+    },
+    "Gauge": {
+      "role": "Plain",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.5,
+        3.45,
+        -0.55
+      ],
+      "size": [
+        0.45,
+        0.45,
+        0.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Wheels": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.4,
+        0.5
+      ],
+      "size": [
+        3.0,
+        0.8,
+        0.78
+      ],
+      "surfaceAppearance": true,
+      "triangles": 224
+    },
+    "HoseCoil": {
+      "role": "Plain",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.6,
+        1.6,
+        -1.35
+      ],
+      "size": [
+        1.1,
+        1.1,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 96
+    },
+    "Feet": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.2,
+        -1.3
+      ],
+      "size": [
+        1.6,
+        0.4,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        3,
+        4,
+        3
+      ],
+      "center": [
+        0,
+        2.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/compressor.fbx"
+}

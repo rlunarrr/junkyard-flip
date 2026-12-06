@@ -1,0 +1,116 @@
+{
+  "asset": "neon_sign",
+  "pivot": "bottom centre on the floor; Root box 8x3x0.5 centred at (0, 1.5, 0), front -Z",
+  "triangles": 172,
+  "textures": {
+    "ColorMap": "assets/textures/neon_sign_ColorMap.png",
+    "NormalMap": "assets/textures/neon_sign_NormalMap.png",
+    "RoughnessMap": "assets/textures/neon_sign_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/neon_sign_MetalnessMap.png"
+  },
+  "meshes": {
+    "Backboard": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        0.175
+      ],
+      "size": [
+        8.0,
+        3.0,
+        0.15
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "SignFace": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        0.09
+      ],
+      "size": [
+        7.3,
+        2.3,
+        0.02
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "NeonTube": {
+      "role": "Light",
+      "color": [
+        255,
+        60,
+        160
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        -0.18
+      ],
+      "size": [
+        7.821,
+        2.84,
+        0.14
+      ],
+      "surfaceAppearance": false,
+      "triangles": 80
+    },
+    "Standoffs": {
+      "role": "Plain",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.85,
+        -0.05
+      ],
+      "size": [
+        6.12,
+        0.14,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 36
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        3,
+        0.5
+      ],
+      "center": [
+        0,
+        1.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/neon_sign.fbx"
+}

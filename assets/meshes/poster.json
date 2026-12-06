@@ -1,0 +1,116 @@
+{
+  "asset": "poster",
+  "pivot": "bottom centre on the floor; Root box 4x5x0.5 centred at (0, 2.5, 0), front -Z",
+  "triangles": 104,
+  "textures": {
+    "ColorMap": "assets/textures/poster_ColorMap.png",
+    "NormalMap": "assets/textures/poster_NormalMap.png",
+    "RoughnessMap": "assets/textures/poster_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/poster_MetalnessMap.png"
+  },
+  "meshes": {
+    "Frame": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "size": [
+        4.0,
+        5.0,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 68
+    },
+    "SignFace": {
+      "role": "Paint",
+      "color": [
+        230,
+        200,
+        120
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.5,
+        0.13
+      ],
+      "size": [
+        3.7,
+        4.7,
+        0.04
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "Stripe_Red": {
+      "role": "Plain",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        0.1
+      ],
+      "size": [
+        3.7,
+        0.5,
+        0.02
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Stripe_Yellow": {
+      "role": "Plain",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.025,
+        0.1
+      ],
+      "size": [
+        3.7,
+        0.25,
+        0.02
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        4,
+        5,
+        0.5
+      ],
+      "center": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/poster.fbx"
+}

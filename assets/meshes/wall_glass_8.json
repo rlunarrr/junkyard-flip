@@ -1,0 +1,72 @@
+{
+  "asset": "wall_glass_8",
+  "pivot": "bottom centre on the floor; Root box 8x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 232,
+  "textures": {
+    "ColorMap": "assets/textures/wall_glass_8_ColorMap.png",
+    "NormalMap": "assets/textures/wall_glass_8_NormalMap.png",
+    "RoughnessMap": "assets/textures/wall_glass_8_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/wall_glass_8_MetalnessMap.png"
+  },
+  "meshes": {
+    "Frame": {
+      "role": "Paint",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        8.0,
+        10.0,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 220
+    },
+    "Glass": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        7.8,
+        9.2,
+        0.12
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/wall_glass_8.fbx"
+}

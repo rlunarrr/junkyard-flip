@@ -292,7 +292,7 @@ class Asset:
 
     # ------------------------------------------------------------------ primitives
     def box(self, mesh, size, cf, color, material=None, role=None, bevel=None):
-        sx, sy, sz = (max(abs(s), 0.05) for s in size)
+        sx, sy, sz = (max(abs(s), 0.005) for s in size)
         vs, fs = _box_geo(sx, sy, sz)
         self._add(mesh, color, material, role, vs, fs, cf,
                   self._bev(sx, sy, sz) if bevel is None else bevel)

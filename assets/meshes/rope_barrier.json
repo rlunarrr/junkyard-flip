@@ -1,0 +1,72 @@
+{
+  "asset": "rope_barrier",
+  "pivot": "bottom centre on the floor; Root box 8x3x0.5 centred at (0, 1.5, 0), front -Z",
+  "triangles": 520,
+  "textures": {
+    "ColorMap": "assets/textures/rope_barrier_ColorMap.png",
+    "NormalMap": "assets/textures/rope_barrier_NormalMap.png",
+    "RoughnessMap": "assets/textures/rope_barrier_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/rope_barrier_MetalnessMap.png"
+  },
+  "meshes": {
+    "Posts": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "size": [
+        8.0,
+        3.0,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 480
+    },
+    "Rope": {
+      "role": "Paint",
+      "color": [
+        180,
+        30,
+        40
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.15,
+        0.0
+      ],
+      "size": [
+        7.522,
+        0.738,
+        0.121
+      ],
+      "surfaceAppearance": true,
+      "triangles": 40
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        3,
+        0.5
+      ],
+      "center": [
+        0,
+        1.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/rope_barrier.fbx"
+}
