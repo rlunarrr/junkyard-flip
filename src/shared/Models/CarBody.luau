@@ -169,6 +169,38 @@ Specs.tow_wrecker.DoorToZ = -0.2
 local CarBody = {}
 CarBody.Specs = Specs
 
+-- The contract attachments on the Chassis root: wheels, seats, sockets, corner sockets, hitch.
+function CarBody.addAttachments(chassis: BasePart, layout: VehicleLayouts.Layout)
+	for name, cf in layout.Wheels do
+		Kit.attachment(chassis, name, cf)
+	end
+	for name, cf in layout.Seats do
+		Kit.attachment(chassis, name, cf)
+	end
+	for socket, cf in layout.Sockets do
+		Kit.attachment(chassis, `Socket_{socket}`, cf)
+	end
+	for socket, cornersMap in layout.CornerSockets do
+		for corner, cf in cornersMap do
+			Kit.attachment(chassis, `Socket_{socket}_{corner}`, cf)
+		end
+	end
+	if layout.Hitch then
+		Kit.attachment(chassis, "Hitch", layout.Hitch)
+	end
+end
+
+-- Opens a mesh-built hood: rotates every part named *Hood* about the firewall hinge.
+function CarBody.openMeshHood(model: Model, spec: Spec, angle: number?)
+	local hinge = CFrame.new(0, spec.BeltY, spec.FirewallZ)
+	local turn = hinge * CFrame.Angles(angle or math.rad(72), 0, 0) * hinge:Inverse()
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") and string.find(part.Name, "Hood") then
+			part.CFrame = turn * part.CFrame
+		end
+	end
+end
+
 function CarBody.build(spec: Spec, options: Options?): Model
 	local opts: Options = options or {}
 	local layout = VehicleLayouts[spec.LayoutId]
@@ -412,24 +444,7 @@ function CarBody.build(spec: Spec, options: Options?): Model
 		end
 	end
 
-	------------------------------------------------------------------ attachments (the contract)
-	for name, cf in layout.Wheels do
-		Kit.attachment(chassis, name, cf)
-	end
-	for name, cf in layout.Seats do
-		Kit.attachment(chassis, name, cf)
-	end
-	for socket, cf in layout.Sockets do
-		Kit.attachment(chassis, `Socket_{socket}`, cf)
-	end
-	for socket, cornersMap in layout.CornerSockets do
-		for corner, cf in cornersMap do
-			Kit.attachment(chassis, `Socket_{socket}_{corner}`, cf)
-		end
-	end
-	if layout.Hitch then
-		Kit.attachment(chassis, "Hitch", layout.Hitch)
-	end
+	CarBody.addAttachments(chassis, layout)
 
 	model:SetAttribute("VehicleModel", spec.LayoutId)
 	return model

@@ -21,6 +21,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Kit = require(script.Parent.Kit)
 local VehicleLayouts = require(script.Parent.VehicleLayouts)
+local MeshCache = require(script.Parent.MeshCache)
 local Items = require(ReplicatedStorage.Shared.Config.Items)
 
 local P = Kit.Palette
@@ -612,8 +613,24 @@ function PartModels.build(itemId: string, rarity: number?, layoutId: string?): M
 	local item = Items.ById[itemId]
 	local params = table.clone(entry.Params)
 	params.Brand = params.Brand or entry.Brand or (item and item.Brand)
-	local model = Kit.newModel(`Part_{itemId}`, "Mount")
-	entry.Build(model, params, layout, rarity)
+	local model: Model
+	local mesh: Model? = nil
+	if MeshCache.has(itemId) then
+		-- wheels scale to the fitted vehicle's wheel radius; everything else is used as modelled
+		local scale = 1
+		local native = MeshCache.largestMeshSize(itemId)
+		if entry.Socket == "Wheels" and native and native.Y > 0 then
+			scale = 2 * layout.WheelRadius / native.Y
+		end
+		mesh = MeshCache.build(itemId, "Mount", scale)
+	end
+	if mesh then
+		model = mesh
+		model.Name = `Part_{itemId}`
+	else
+		model = Kit.newModel(`Part_{itemId}`, "Mount")
+		entry.Build(model, params, layout, rarity)
+	end
 	model:SetAttribute("ItemId", itemId)
 	model:SetAttribute("Socket", entry.Socket)
 	if rarity then

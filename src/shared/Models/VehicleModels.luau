@@ -14,6 +14,7 @@
 local Kit = require(script.Parent.Kit)
 local CarBody = require(script.Parent.CarBody)
 local VehicleLayouts = require(script.Parent.VehicleLayouts)
+local MeshCache = require(script.Parent.MeshCache)
 
 local P = Kit.Palette
 
@@ -196,7 +197,29 @@ function VehicleModels.build(id: string, options: Options?): Model
 	local spec = CarBody.Specs[id]
 	assert(spec, `Unknown vehicle model {id}`)
 	local layout = VehicleLayouts[id]
-	local model = CarBody.build(spec, options)
+	local opts: Options = options or {}
+	-- Prefer the Blender mesh body (tow trucks' meshes include their tow gear)
+	local mesh = MeshCache.build(id, "MeshRoot")
+	if mesh then
+		local model, chassis = Kit.newModel(`Vehicle_{id}`, "Chassis", Vector3.new(2 * spec.CoreHalf, 0.4, math.max(layout.Wheelbase - 1, 1)))
+		for _, child in mesh:GetChildren() do
+			if child:IsA("BasePart") and child.Name ~= "MeshRoot" then
+				child.Parent = model
+			end
+		end
+		mesh:Destroy()
+		if opts.Color then
+			Kit.paint(model, opts.Color)
+		end
+		if opts.HoodOpen then
+			CarBody.openMeshHood(model, spec)
+		end
+		CarBody.addAttachments(chassis, layout)
+		model:SetAttribute("VehicleModel", id)
+		model:SetAttribute("FromMesh", true)
+		return model
+	end
+	local model = CarBody.build(spec, opts)
 	if id == "tow_rusty" then
 		buildRustyTow(model, spec)
 		Kit.weather(model, 0.45, 11)

@@ -26,6 +26,10 @@ local Remotes = require(Shared.Remotes)
 local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local Progression = require(script.Parent.Parent.Lib.Progression)
 
+local GameConfig = require(Shared.Config.Game) :: any
+local ProjectCarView = require(script.Parent.Parent.Garage.ProjectCarView)
+local MeshLibraryService = require(script.Parent.MeshLibraryService)
+
 local DataService = require(script.Parent.DataService)
 local EconomyService = require(script.Parent.EconomyService)
 local VehicleService = require(script.Parent.VehicleService)
@@ -122,6 +126,16 @@ local function buildGarage(player: Player, plot: BasePart): Model
 
 		local car = Instance.new("Model")
 		car.Name = `ProjectCar_Lift_{lift}`
+		if GameConfig.MODEL_VIEWS ~= false then
+			-- real models: a two-post lift on the pad and the assembled project car (ProjectCarView)
+			ProjectCarView.AddLift(model, `LiftModel_{lift}`, liftCFrame * CFrame.new(0, 0.3, 0))
+			local liftLabel = liftPart:FindFirstChild("LiftLabel") :: BillboardGui?
+			if liftLabel then
+				liftLabel.StudsOffset = Vector3.new(0, 11, 0) -- above the lift's overhead bar
+			end
+			car.Parent = model
+			continue
+		end
 		local body =
 			block("Body", Vector3.new(7, 3, 15), liftCFrame * CFrame.new(0, 1.8, 0), Color3.fromRGB(200, 200, 200), car)
 		car.PrimaryPart = body
@@ -144,6 +158,9 @@ local function buildGarage(player: Player, plot: BasePart): Model
 	return model
 end
 
+-- Set while meshes arrive so every car view rebuilds with the new meshes.
+local forceViews = false
+
 function GarageService.Refresh(player: Player)
 	local garage = garages[player]
 	local data = DataService.Get(player)
@@ -162,15 +179,20 @@ function GarageService.Refresh(player: Player)
 		liftPart.Color = if unlocked then OPEN_LIFT_COLOR else LOCKED_LIFT_COLOR
 
 		local project = data.Projects[tostring(lift)]
-		for _, child in car:GetChildren() do
-			if child:IsA("BasePart") then
-				child.Transparency = if unlocked and project then 0 else 1
+		if GameConfig.MODEL_VIEWS ~= false then
+			local top = garage.Plot.CFrame * CFrame.new(0, garage.Plot.Size.Y / 2, 0) * liftOffset(lift) * CFrame.new(0, 0.3, 0)
+			ProjectCarView.Refresh(car, top, project, data, unlocked and project ~= nil, forceViews)
+		else
+			for _, child in car:GetChildren() do
+				if child:IsA("BasePart") then
+					child.Transparency = if unlocked and project then 0 else 1
+				end
 			end
-		end
-		local body = car:FindFirstChild("Body") :: BasePart?
-		if body and project then
-			local paint = project.Paint and Tools.PaintById[project.Paint]
-			body.Color = if paint then paint.Color else (BODY_COLORS[project.VehicleId] or DEFAULT_BODY_COLOR)
+			local body = car:FindFirstChild("Body") :: BasePart?
+			if body and project then
+				local paint = project.Paint and Tools.PaintById[project.Paint]
+				body.Color = if paint then paint.Color else (BODY_COLORS[project.VehicleId] or DEFAULT_BODY_COLOR)
+			end
 		end
 
 		if not unlocked then
@@ -247,6 +269,13 @@ function GarageService.Start()
 		GarageService.Refresh(player)
 	end)
 	Players.PlayerRemoving:Connect(releasePlot)
+	MeshLibraryService.OnLoaded(function()
+		forceViews = true
+		for player in garages do
+			GarageService.Refresh(player)
+		end
+		forceViews = false
+	end)
 
 	Remotes.GetFunction(Remotes.Functions.Garage_Upgrade).OnServerInvoke = function(player)
 		if not RateLimiter.Allow(player, "Garage_Upgrade") then
