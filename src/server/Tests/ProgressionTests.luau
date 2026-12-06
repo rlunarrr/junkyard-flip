@@ -5,7 +5,8 @@
             paint rules (Lib/Progression) and the config they read. Pure: no players or remotes.
             Runs in Studio on Play when Config/Game.RUN_TESTS_IN_STUDIO is true. Output: Output window.
   Doc:      Development guideline, section 15.2 (Testing), 3 (pacing table), 4.3, 5.2, 5.4
-  Uses:     Progression, LootRoll, Config/Economy, Config/Tools, Config/Vehicles, Config/Items, Types
+  Uses:     Progression, LootRoll, BuildRules, Config/Economy, Config/Tools, Config/Vehicles, Config/Items,
+            Config/Build, Types
   Used by:  Server bootstrap
 ]]
 
@@ -17,6 +18,8 @@ local Tools = require(Shared.Config.Tools)
 local Vehicles = require(Shared.Config.Vehicles)
 local Items = require(Shared.Config.Items)
 local Types = require(Shared.Types)
+local BuildRules = require(Shared.BuildRules)
+local Build = require(Shared.Config.Build)
 local Lib = script.Parent.Parent.Lib
 local Progression = require(Lib.Progression)
 local LootRoll = require(Lib.LootRoll)
@@ -30,10 +33,20 @@ local function check(condition: boolean, message: string)
 	end
 end
 
-local function makeData(garageLevel: number, towTier: number, tools: { string }?): Types.PlayerData
+-- tools are placed in the garage; unplacedTools are bought but still in the build inventory.
+local function makeData(
+	garageLevel: number,
+	towTier: number,
+	tools: { string }?,
+	unplacedTools: { string }?
+): Types.PlayerData
 	local buildInventory: { [string]: number } = {}
-	for _, id in tools or ({} :: { string }) do
+	for _, id in unplacedTools or ({} :: { string }) do
 		buildInventory[id] = 1
+	end
+	local layout = BuildRules.NewLayout()
+	for index, id in tools or ({} :: { string }) do
+		BuildRules.Add(layout, { Id = id, X = index * 30, Y = 0, Z = 0, R = 0, T = 0, Paid = 0 })
 	end
 	return {
 		DataVersion = 1,
@@ -42,7 +55,7 @@ local function makeData(garageLevel: number, towTier: number, tools: { string }?
 		GarageLevel = garageLevel,
 		TowTruckTier = towTier,
 		ZonesUnlocked = { "Scrapyard" },
-		Plot = { ActiveLayout = 1, Layouts = {} },
+		Plot = { ActiveLayout = 1, Layouts = { layout } },
 		BuildInventory = buildInventory,
 		Inventory = {},
 		Projects = {},
@@ -156,11 +169,24 @@ local function testTools()
 		"paint booth can't be bought twice"
 	)
 	check(Progression.CheckTool(makeData(5, 1), "work_unknown") == nil, "unknown tool is rejected")
+	check(
+		Progression.CheckTool(makeData(4, 1, nil, { Tools.PAINT_BOOTH_ID }), Tools.PAINT_BOOTH_ID) == nil,
+		"a paint booth waiting in the build inventory counts as owned"
+	)
+	-- Tools are build pieces too: same price and unlock level in both configs.
+	for _, tool in Tools.List do
+		local piece = Build.ById[tool.Id]
+		check(piece ~= nil and piece.Kind == "Tool", `{tool.Id} is a placeable build piece`)
+		check(piece ~= nil and piece.Cost == tool.Cost, `{tool.Id} costs the same in build mode`)
+		check(piece ~= nil and piece.RequiresGarageLevel == tool.RequiresGarageLevel, `{tool.Id} unlock level matches`)
+	end
 end
 
 local function testRepair()
 	local worn = part("hatch_engine_i3", 2, 0.45)
 	check(Progression.CheckRepair(makeData(2, 1), worn) == nil, "repair needs a repair bench")
+	local _, unplaced = Progression.CheckRepair(makeData(2, 1, nil, { Tools.REPAIR_BENCH_ID }), worn)
+	check(unplaced ~= nil and string.find(unplaced, "Place") ~= nil, "an unplaced repair bench doesn't work yet")
 	local withBench = makeData(2, 1, { Tools.REPAIR_BENCH_ID })
 	check(Progression.CheckRepair(withBench, worn) == 7, "hatchback Used part repair costs $7")
 	check(Progression.CheckRepair(withBench, part("hatch_engine_i3", 5, 0.45)) == 35, "hatchback Legendary repair $35")
@@ -193,6 +219,10 @@ end
 local function testPaint()
 	local project: Types.Project = { VehicleId = "car_hatch", Sockets = {} }
 	check(Progression.CheckPaint(makeData(4, 1), project, "red") ~= nil, "paint needs a paint booth")
+	check(
+		Progression.CheckPaint(makeData(4, 1, nil, { Tools.PAINT_BOOTH_ID }), project, "red") ~= nil,
+		"an unplaced paint booth doesn't paint"
+	)
 	local withBooth = makeData(4, 1, { Tools.PAINT_BOOTH_ID })
 	check(Progression.CheckPaint(withBooth, project, "red") == nil, "paint booth paints a project")
 	check(Progression.CheckPaint(withBooth, project, "plaid") ~= nil, "unknown colour is rejected")

@@ -4,8 +4,9 @@
   Purpose:  Builds the open map and the drag strip if needed, then initialises and starts every
             service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
-            Tests/ProgressionTests, Tests/DrivingTests, Tests/MapTests
+  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Services/*,
+            Tests/LootAndPriceTests, Tests/ProgressionTests, Tests/DrivingTests, Tests/BuildTests,
+            Tests/MapTests
   Studio:   ServerScriptService/Server
 ]]
 
@@ -34,6 +35,7 @@ local ORDER = {
 	"ClientStateService",
 	"MeshLibraryService",
 	"GarageService",
+	"BuildService",
 	"UpgradeService",
 	"RepairService",
 	"ScavengeService",
@@ -85,5 +87,6 @@ if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
 	task.spawn(require(script.Tests.ProgressionTests) :: any)
 	task.spawn(require(script.Tests.DrivingTests) :: any)
+	task.spawn(require(script.Tests.BuildTests) :: any)
 	task.spawn(require(script.Tests.MapTests) :: any)
 end

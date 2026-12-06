@@ -5,7 +5,9 @@
             The sale price is calculated here, on the server only.
   Doc:      Development guideline, section 4.2 (Building vehicles), 4.4 (Selling), 4.1 step 6 (first project)
   Uses:     DataService, InventoryService, EconomyService, LootRoll, Progression, RateLimiter, PriceFormula,
-            Config/Vehicles, Config/Items, Config/Economy, Config/Rarities
+            BuildRules, Config/Vehicles, Config/Items, Config/Economy, Config/Rarities
+  Notes:    A project slot ("1".."5") is active only while a placed lift runs it (build mode, plan 5.3).
+            A project on a lift that was picked up stays saved and comes back with the next lift.
   Used by:  GarageService (new lifts), ScavengeService (missing sockets), ClientStateService
   Remotes:  Vehicle_FitPart, Vehicle_RemovePart, Vehicle_Sell
 ]]
@@ -20,6 +22,7 @@ local Rarities = require(Shared.Config.Rarities)
 local PriceFormula = require(Shared.PriceFormula)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
+local BuildRules = require(Shared.BuildRules)
 
 local Lib = script.Parent.Parent.Lib
 local LootRoll = require(Lib.LootRoll)
@@ -41,7 +44,27 @@ local function isNewPlayer(data: Types.PlayerData): boolean
 	return data.LifetimeEarned == 0 and next(data.Projects) == nil and next(data.Inventory) == nil
 end
 
--- Makes sure every unlocked lift has a project. Gives a brand-new player the starter hatchback
+-- Slots with a placed lift, within the garage level's lift cap, sorted "1", "2", ...
+function VehicleService.ActiveLifts(data: Types.PlayerData): { string }
+	local cap = BuildRules.LiftCap(data.GarageLevel)
+	local active = {}
+	for slot in BuildRules.LiftSlots(BuildRules.GetLayout(data.Plot)) do
+		local number = tonumber(slot)
+		if number and number >= 1 and number <= cap then
+			table.insert(active, slot)
+		end
+	end
+	table.sort(active, function(a, b)
+		return (tonumber(a) or 0) < (tonumber(b) or 0)
+	end)
+	return active
+end
+
+function VehicleService.IsLiftActive(data: Types.PlayerData, lift: string): boolean
+	return table.find(VehicleService.ActiveLifts(data), lift) ~= nil
+end
+
+-- Makes sure every placed lift has a project. Gives a brand-new player the starter hatchback
 -- with 4 Used parts fitted (section 4.1 step 6). New projects use the most valuable unlocked
 -- class (pickup once the player has Garage Lv 3 and a Flatbed); a project with nothing fitted
 -- yet switches to that class too.
@@ -51,11 +74,9 @@ function VehicleService.EnsureProjects(player: Player)
 		return
 	end
 	local giveStarter = isNewPlayer(data)
-	local lifts = Economy.GarageLevels[data.GarageLevel].Lifts
 	local defaultVehicle = if giveStarter then Vehicles.STARTER_VEHICLE_ID else Progression.DefaultProjectVehicle(data)
 
-	for lift = 1, lifts do
-		local key = tostring(lift)
+	for index, key in VehicleService.ActiveLifts(data) do
 		local existing = data.Projects[key]
 		if existing and existing.VehicleId ~= defaultVehicle and next(existing.Sockets) == nil then
 			existing.VehicleId = defaultVehicle
@@ -63,7 +84,7 @@ function VehicleService.EnsureProjects(player: Player)
 		if not existing then
 			local project: Types.Project = { VehicleId = defaultVehicle, Sockets = {} }
 			data.Projects[key] = project
-			if giveStarter and lift == 1 then
+			if giveStarter and index == 1 then
 				for _, socket in Economy.STARTER_FITTED_SOCKETS do
 					local uid = InventoryService.AddPart(player, {
 						ItemId = LootRoll.ItemForSocket(rng, project.VehicleId, socket),
@@ -99,17 +120,12 @@ function VehicleService.GetMissingSockets(player: Player): { MissingSocket }
 		end
 	end
 
-	local lifts = {}
-	for lift in data.Projects do
-		table.insert(lifts, lift)
-	end
-	table.sort(lifts, function(a, b)
-		return (tonumber(a) or 0) < (tonumber(b) or 0)
-	end)
-
 	local missing = {}
-	for _, lift in lifts do
+	for _, lift in VehicleService.ActiveLifts(data) do
 		local project = data.Projects[lift]
+		if not project then
+			continue
+		end
 		local vehicle = Vehicles.ById[project.VehicleId]
 		for _, socket in vehicle.Sockets do
 			if not project.Sockets[socket] then
@@ -144,7 +160,7 @@ function VehicleService.FitPart(player: Player, lift: string, socket: string, ui
 	end
 	local project = data.Projects[lift]
 	local part = data.Inventory[uid]
-	if not project or not part then
+	if not project or not part or not VehicleService.IsLiftActive(data, lift) then
 		return false, "That part or lift doesn't exist"
 	end
 	local item = Items.ById[part.ItemId]
@@ -179,7 +195,7 @@ end
 function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 	local data = DataService.Get(player)
 	local project = data and data.Projects[lift]
-	if not data or not project then
+	if not data or not project or not VehicleService.IsLiftActive(data, lift) then
 		return false, "No vehicle on that lift"
 	end
 	local price = VehicleService.GetPrice(player, lift)

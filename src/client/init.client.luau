@@ -15,6 +15,7 @@ local ORDER = {
 	"FXController",
 	"OnboardingController",
 	"DriveController",
+	"BuildController",
 	"MapController",
 }
 
