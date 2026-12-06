@@ -149,7 +149,7 @@ for index, horn in Horns do
 			HornId = horn.Id,
 			Order = 50 + index,
 			Icon = "📯",
-			Benefit = "A horn everyone hears when you honk (H). Yours forever",
+			Benefit = "A horn everyone hears when you honk (J). Yours forever",
 		})
 	end
 end

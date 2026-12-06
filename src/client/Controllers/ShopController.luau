@@ -283,7 +283,7 @@ local function renderHorns(state: Types.ClientState)
 		end
 		local owned = ShopRules.OwnsHorn(state.Shop.OwnedPaints, horn.Id)
 		local equipped = state.Shop.EquippedHorn == horn.Id
-		local frame = card(200 + index, "📯", horn.Name, if horn.Price then "Honk with H (or the horn button) while driving. Everyone nearby hears it" else "Free horn. Honk with H while driving")
+		local frame = card(200 + index, "📯", horn.Name, if horn.Price then "Honk with J (or the horn button) while driving. Everyone nearby hears it" else "Free horn. Honk with J while driving")
 		frame.Name = `Horn_{horn.Id}`
 		local preview = button("Preview", "▶", BLUE, UDim2.fromOffset(36, 36), frame)
 		preview.Position = UDim2.fromOffset(6, 6)
@@ -638,7 +638,7 @@ local function updateDrones()
 	end
 end
 
--- Horn input: H, gamepad L3 or a touch button, only while you sit in your own car ---------------
+-- Horn input: J (H is the tow hitch), gamepad L3 or a touch button, only while you sit in your own car ---------------
 
 local function inOwnCar(): boolean
 	local character = player.Character
@@ -665,7 +665,7 @@ local function setupHorn()
 		local want = inOwnCar() and state ~= nil and state.Shop.EquippedHorn ~= nil
 		if want and not bound then
 			bound = true
-			ContextActionService:BindAction("Horn", honk, true, Enum.KeyCode.H, Enum.KeyCode.ButtonL3)
+			ContextActionService:BindAction("Horn", honk, true, Enum.KeyCode.J, Enum.KeyCode.ButtonL3)
 			ContextActionService:SetTitle("Horn", "📯")
 			ContextActionService:SetPosition("Horn", UDim2.new(1, -170, 1, -170))
 		elseif not want and bound then

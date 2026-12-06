@@ -197,7 +197,7 @@ Branch:      main
 === [SESSIONS] ===
 2026-12-06  Horns (shop follow-up): Config/Shop.Horns on the UI thread's Config/Audio slots, horn
             products, EquippedHorn (template field), Shop_EquipHorn, Drive_Horn (server Sound in the
-            DriveSeat, 1 s cooldown), Cosmetics tab horn cards with preview, H / L3 / touch button.
+            DriveSeat, 1 s cooldown), Cosmetics tab horn cards with preview, J / L3 / touch button.
             Horns stay hidden until the owner picks sounds with tools/studio/find_audio.luau.
 2026-12-06  UI polish: UI kit (Theme/Kit/Juice/Platform/Skin), HUD rebuilt (cash panel, rail, side
             sheets, picker, reveal card, sell breakdown, toasts, next goal, settings), touch/gamepad/

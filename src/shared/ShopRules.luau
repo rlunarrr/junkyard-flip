@@ -127,7 +127,7 @@ function ShopRules.PlanGrant(productKey: string, ownedPaints: { [string]: boolea
 			grant.Message = `You already own {product.Name}: here's a Golden Pile ticket instead`
 		else
 			grant.Horn = hornId
-			grant.Message = `Unlocked {product.Name}! Equip it in the Shop, honk with H`
+			grant.Message = `Unlocked {product.Name}! Equip it in the Shop, honk with J`
 		end
 	elseif product.Kind == "Paint" then
 		local paintId = product.PaintId :: string

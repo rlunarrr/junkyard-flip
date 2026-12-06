@@ -291,7 +291,7 @@ function ShopService.EquipHorn(player: Player, hornId: string): (boolean, string
 	end
 	data.EquippedHorn = hornId
 	DataService.MarkChanged(player)
-	return true, `{Shop.HornById[hornId].Name} equipped. Honk with H while driving`
+	return true, `{Shop.HornById[hornId].Name} equipped. Honk with J while driving`
 end
 
 local lastHonk: { [Player]: number } = {}
