@@ -73,6 +73,8 @@ Branch:      main
             drone = 1 pile roll per 90 s. Paid sell bonus (Cash Rush x VIP) is capped at 2x total.
             A second Cash Rush adds 15 min (max 60 min queued); the multiplier never stacks.
             Premium paints are applied from the shop to any project car, no paint booth needed.
+2026-12-06  Horns: Classic is free for everyone; Clown 25, Air 49, Ahooga 75 (GUESS prices). A new
+            horn is equipped on purchase. Horns play server-side so other players hear them.
 2026-12-06  Crew co-op for v1 = Crew Boost, invites and the bus Heavy Haul only. Crew Garage stays
             in month 2 as the plan says (owner chose this).
 2026-12-06  Heavy Haul uses real towing (TowService): each player backs their truck's hitch to the
@@ -193,6 +195,10 @@ Branch:      main
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Horns (shop follow-up): Config/Shop.Horns on the UI thread's Config/Audio slots, horn
+            products, EquippedHorn (template field), Shop_EquipHorn, Drive_Horn (server Sound in the
+            DriveSeat, 1 s cooldown), Cosmetics tab horn cards with preview, J / L3 / touch button.
+            Horns stay hidden until the owner picks sounds with tools/studio/find_audio.luau.
 2026-12-06  UI polish: UI kit (Theme/Kit/Juice/Platform/Skin), HUD rebuilt (cash panel, rail, side
             sheets, picker, reveal card, sell breakdown, toasts, next goal, settings), touch/gamepad/
             console layout and controls, onboarding through first sale + first drive, reveal VFX,

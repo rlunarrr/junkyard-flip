@@ -49,6 +49,7 @@ function DataSchema.Template(): Types.PlayerData
 		PurchaseIds = {},
 		StarterPackBought = false,
 		Cosmetics = {},
+		EquippedHorn = "horn_classic", -- Config/Shop.Horns id; Reconcile adds it to older profiles
 		RedeemedCodes = {},
 		Purchases = { Count = 0, RobuxSpent = 0, FirstAt = 0, LastAt = 0, ByProduct = {} },
 		-- Crew and invite rewards (section 6.3)
