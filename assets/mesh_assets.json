@@ -357,6 +357,27 @@
     },
     "uploadedAt": "2026-12-06T16:00:28+00:00"
   },
+  "display_platform": {
+    "assetId": "134262958354978",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_display_platform",
+    "fbx": "assets/meshes/display_platform.fbx",
+    "meshes": [
+      "ChromeEdge",
+      "LedStrip",
+      "Platform",
+      "Top"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "135140106470162",
+      "MetalnessMap": "115068069160275",
+      "NormalMap": "70371187588814",
+      "RoughnessMap": "106986202342249"
+    },
+    "uploadedAt": "2026-12-06T16:03:39+00:00"
+  },
   "door_roller": {
     "assetId": "72338401664333",
     "assetType": "Model",
@@ -381,6 +402,46 @@
       "RoughnessMap": "125959770834839"
     },
     "uploadedAt": "2026-12-06T15:55:09+00:00"
+  },
+  "driveway": {
+    "assetId": "84930020510465",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_driveway",
+    "fbx": "assets/meshes/driveway.fbx",
+    "meshes": [
+      "Asphalt",
+      "CentreDashes",
+      "EdgeLines"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "112797777108048",
+      "MetalnessMap": "97616615800374",
+      "NormalMap": "111088866665955",
+      "RoughnessMap": "134237211469530"
+    },
+    "uploadedAt": "2026-12-06T16:03:02+00:00"
+  },
+  "fence_8": {
+    "assetId": "97574924891338",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_fence_8",
+    "fbx": "assets/meshes/fence_8.fbx",
+    "meshes": [
+      "Posts",
+      "Sheet",
+      "TopRail"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "137093061858484",
+      "MetalnessMap": "84710376291192",
+      "NormalMap": "120908951509862",
+      "RoughnessMap": "120307105804562"
+    },
+    "uploadedAt": "2026-12-06T16:02:18+00:00"
   },
   "floor_concrete": {
     "assetId": "79235195740528",
@@ -418,6 +479,27 @@
       "RoughnessMap": "72964951753903"
     },
     "uploadedAt": "2026-12-06T15:57:55+00:00"
+  },
+  "gate_16": {
+    "assetId": "132032288774806",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_gate_16",
+    "fbx": "assets/meshes/gate_16.fbx",
+    "meshes": [
+      "Frame",
+      "GatePosts",
+      "SignBoard",
+      "SignFace"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "80703921246303",
+      "MetalnessMap": "113313696393937",
+      "NormalMap": "109875446276363",
+      "RoughnessMap": "79479660569026"
+    },
+    "uploadedAt": "2026-12-06T16:02:48+00:00"
   },
   "hatch_engine_i3": {
     "assetId": "105080257652935",
@@ -761,6 +843,27 @@
       "RoughnessMap": "125886650247177"
     },
     "uploadedAt": "2026-12-06T15:38:31+00:00"
+  },
+  "neon_sign": {
+    "assetId": "82224972898302",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_neon_sign",
+    "fbx": "assets/meshes/neon_sign.fbx",
+    "meshes": [
+      "Backboard",
+      "NeonTube",
+      "SignFace",
+      "Standoffs"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "88936292829413",
+      "MetalnessMap": "109512577411327",
+      "NormalMap": "85551052749606",
+      "RoughnessMap": "83611756000236"
+    },
+    "uploadedAt": "2026-12-06T16:01:36+00:00"
   },
   "pickup_engine_v6": {
     "assetId": "136169648699778",
@@ -1122,6 +1225,25 @@
     },
     "uploadedAt": "2026-12-06T16:00:00+00:00"
   },
+  "rope_barrier": {
+    "assetId": "121168592631008",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_rope_barrier",
+    "fbx": "assets/meshes/rope_barrier.fbx",
+    "meshes": [
+      "Posts",
+      "Rope"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "138557021199335",
+      "MetalnessMap": "139433464131644",
+      "NormalMap": "71883074474845",
+      "RoughnessMap": "101154412924555"
+    },
+    "uploadedAt": "2026-12-06T16:04:00+00:00"
+  },
   "shelf": {
     "assetId": "99256821252882",
     "assetType": "Model",
@@ -1146,6 +1268,49 @@
       "RoughnessMap": "108692694483982"
     },
     "uploadedAt": "2026-12-06T15:59:33+00:00"
+  },
+  "sign_post": {
+    "assetId": "123060885868655",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_sign_post",
+    "fbx": "assets/meshes/sign_post.fbx",
+    "meshes": [
+      "Board",
+      "BoardTrim",
+      "LampArms",
+      "Posts",
+      "SignFace",
+      "SignLamps"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "89248756855598",
+      "MetalnessMap": "111869730888637",
+      "NormalMap": "96949746791054",
+      "RoughnessMap": "86689893623876"
+    },
+    "uploadedAt": "2026-12-06T16:03:23+00:00"
+  },
+  "spotlight": {
+    "assetId": "132946912456013",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_spotlight",
+    "fbx": "assets/meshes/spotlight.fbx",
+    "meshes": [
+      "Base",
+      "Can",
+      "Lens"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "113085109649114",
+      "MetalnessMap": "114721352703617",
+      "NormalMap": "88567239094721",
+      "RoughnessMap": "128264880450255"
+    },
+    "uploadedAt": "2026-12-06T16:01:54+00:00"
   },
   "tow_flatbed": {
     "assetId": "78396304109558",
@@ -1333,6 +1498,26 @@
       "RoughnessMap": "118839883154337"
     },
     "uploadedAt": "2026-12-06T15:34:18+00:00"
+  },
+  "tube_light": {
+    "assetId": "75761406582116",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tube_light",
+    "fbx": "assets/meshes/tube_light.fbx",
+    "meshes": [
+      "Bracket",
+      "EndCaps",
+      "Tube"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "90321272022092",
+      "MetalnessMap": "74840934685224",
+      "NormalMap": "128186670998266",
+      "RoughnessMap": "131438592102292"
+    },
+    "uploadedAt": "2026-12-06T16:01:16+00:00"
   },
   "tyre_machine": {
     "assetId": "81265089357935",
