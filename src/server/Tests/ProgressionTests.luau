@@ -66,6 +66,7 @@ local function makeData(
 		PurchaseIds = {},
 		StarterPackBought = false,
 		Cosmetics = {},
+		EquippedHorn = "horn_classic",
 		RedeemedCodes = {},
 		Purchases = { Count = 0, RobuxSpent = 0, FirstAt = 0, LastAt = 0, ByProduct = {} },
 		Tickets = { GoldenPile = 0, BarnFindKey = 0 },

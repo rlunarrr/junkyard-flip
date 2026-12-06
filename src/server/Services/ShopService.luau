@@ -9,10 +9,10 @@
   Doc:      Development guideline, section 12 (Monetization implementation), 10.3 (Shop),
             15.1 (Shop funnel); business plan "Monetization"
   Uses:     DataService (WaitForProfile, ProcessPurchase, IsDataSafe), EconomyService, VehicleService,
-            ScavengeService (DroneSearch), GarageService, ClientStateService, AnalyticsService,
+            ScavengeService (DroneSearch), DriveService (horns), GarageService, ClientStateService, AnalyticsService,
             ShopRules, Config/Shop, Graybox/ShopWorld, Models/Assembler, Models/PaintFinish
   Used by:  nothing (remotes, MarketplaceService callbacks)
-  Remotes:  Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_Track, Shop_CashRushStarted (to all)
+  Remotes:  Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_EquipHorn, Drive_Horn, Shop_Track, Shop_CashRushStarted (to all)
   Studio:   Workspace attributes CashRushEndsAt (server time), CashRushBuyer;
             player attributes Pass_<Key> = true for every pass the player has (bundle included);
             Workspace/Zones/Town/VipLot/Pad_N/VipCar
@@ -34,6 +34,7 @@ local Shared = ReplicatedStorage.Shared
 local Shop = require(Shared.Config.Shop)
 local Vehicles = require(Shared.Config.Vehicles)
 local Tools = require(Shared.Config.Tools)
+local Audio = require(Shared.Config.Audio)
 local ShopRules = require(Shared.ShopRules)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -48,6 +49,7 @@ local DataService = require(script.Parent.DataService)
 local EconomyService = require(script.Parent.EconomyService)
 local VehicleService = require(script.Parent.VehicleService)
 local ScavengeService = require(script.Parent.ScavengeService)
+local DriveService = require(script.Parent.DriveService)
 local GarageService = require(script.Parent.GarageService)
 local ClientStateService = require(script.Parent.ClientStateService)
 local AnalyticsService = require(script.Parent.AnalyticsService)
@@ -153,6 +155,10 @@ local function grantProduct(player: Player, product: Shop.Product): (Types.Playe
 		if grant.Paint then
 			data.Cosmetics[grant.Paint] = true
 		end
+		if grant.Horn then
+			data.Cosmetics[grant.Horn] = true
+			data.EquippedHorn = grant.Horn -- a new horn is the one you want to hear
+		end
 		if grant.StarterPack then
 			data.StarterPackBought = true
 		end
@@ -226,6 +232,12 @@ function ShopService.Prompt(player: Player, kind: string, key: string): (boolean
 			end
 		elseif product.Kind == "Paint" and product.PaintId and data.Cosmetics[product.PaintId] then
 			return false, "You already own this paint"
+		elseif product.Kind == "Horn" and product.HornId then
+			if data.Cosmetics[product.HornId] then
+				return false, "You already own this horn"
+			elseif not ShopRules.HornHasSound(product.HornId) then
+				return false, "Coming soon" -- no sound picked yet (Config/Audio)
+			end
 		end
 		AnalyticsService.Shop(player, "PurchasePrompted", product.Key)
 		if product.Id == 0 then
@@ -264,6 +276,65 @@ function ShopService.ApplyPaint(player: Player, lift: string, paintId: string): 
 	DataService.MarkChanged(player)
 	task.spawn(GarageService.Refresh, player)
 	return true, `Painted {Tools.PaintById[paintId].Name}`
+end
+
+-- Horns ------------------------------------------------------------------------------------------
+
+function ShopService.EquipHorn(player: Player, hornId: string): (boolean, string?)
+	local data = DataService.Get(player)
+	if not data then
+		return false, "Still loading"
+	end
+	local reason = ShopRules.CanEquipHorn(data.Cosmetics, hornId)
+	if reason then
+		return false, reason
+	end
+	data.EquippedHorn = hornId
+	DataService.MarkChanged(player)
+	return true, `{Shop.HornById[hornId].Name} equipped. Honk with H while driving`
+end
+
+local lastHonk: { [Player]: number } = {}
+
+-- Plays the player's horn from their car's driver seat, so everyone nearby hears it.
+function ShopService.Honk(player: Player): boolean
+	local data = DataService.Get(player)
+	local car = DriveService.GetCar(player)
+	if not data or not car then
+		return false
+	end
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or car.Seat.Occupant ~= humanoid then
+		return false
+	end
+	local now = os.clock()
+	if now - (lastHonk[player] or 0) < Shop.HORN_COOLDOWN then
+		return false
+	end
+	local hornId = ShopRules.ResolveHorn(data.EquippedHorn, data.Cosmetics)
+	local horn = hornId and Shop.HornById[hornId]
+	local slot = horn and Audio.Slots[horn.Slot]
+	if not slot or not slot.Id then
+		return false
+	end
+	lastHonk[player] = now
+	local sound = car.Seat:FindFirstChild("Horn") :: Sound?
+	if not sound then
+		local made = Instance.new("Sound")
+		made.Name = "Horn"
+		made.RollOffMode = Enum.RollOffMode.InverseTapered
+		made.RollOffMaxDistance = Shop.HORN_MAX_DISTANCE
+		made.Parent = car.Seat
+		sound = made
+	end
+	local s = sound :: Sound
+	s.SoundId = slot.Id :: string
+	s.Volume = slot.Volume or 0.6
+	s.PlaybackSpeed = slot.Pitch or 1
+	s.TimePosition = 0
+	s:Play()
+	return true
 end
 
 -- Codes ------------------------------------------------------------------------------------------
@@ -414,6 +485,7 @@ function ShopService.Start()
 	Players.PlayerRemoving:Connect(function(player)
 		droneNextAt[player] = nil
 		droneToastAt[player] = nil
+		lastHonk[player] = nil
 	end)
 
 	task.spawn(function()
@@ -449,6 +521,16 @@ function ShopService.Start()
 		end
 		return ShopService.ApplyPaint(player, lift, paintId)
 	end)
+	bindRemote(Remotes.Functions.Shop_EquipHorn, function(player, hornId)
+		if typeof(hornId) ~= "string" then
+			return false, "Bad request"
+		end
+		return ShopService.EquipHorn(player, hornId)
+	end)
+	-- Not through bindRemote: honking has its own cooldown and shouldn't eat the shared rate limit
+	Remotes.GetFunction(Remotes.Functions.Drive_Horn).OnServerInvoke = function(player)
+		return ShopService.Honk(player)
+	end
 	bindRemote(Remotes.Functions.Shop_Track, function(player, step, key)
 		if typeof(step) ~= "string" or not TRACK_STEPS[step] or (key ~= nil and (typeof(key) ~= "string" or #key > 40)) then
 			return false, "Bad request"

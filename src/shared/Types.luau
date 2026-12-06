@@ -66,6 +66,7 @@ export type PlayerData = {
 	PurchaseIds: { string }, -- newest processed receipt ids (DataSchema.MAX_PURCHASE_IDS)
 	StarterPackBought: boolean,
 	Cosmetics: { [string]: boolean }, -- [cosmetic id] = owned (Robux paints, wraps, horns)
+	EquippedHorn: string, -- Config/Shop.Horns id (ShopRules.ResolveHorn picks a playable one)
 	RedeemedCodes: { [string]: boolean }, -- [CODE] = used (shop Codes tab)
 	Purchases: PurchaseStats,
 	Tickets: { GoldenPile: number, BarnFindKey: number },
@@ -145,6 +146,7 @@ export type ClientShop = {
 	StarterPackVisible: boolean, -- not bought and inside the first 24 hours
 	FirstSaleDone: boolean, -- the Starter Pack card never pops up before the first sale
 	DataSafe: boolean, -- false: profile is in read-only fallback, purchases are blocked
+	EquippedHorn: string?, -- the horn that plays (nil until horn sounds are filled in)
 }
 
 -- Crew Boost for the HUD badge and crew panel (section 6.1, 10.3)

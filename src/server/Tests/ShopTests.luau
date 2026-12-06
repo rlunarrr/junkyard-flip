@@ -9,7 +9,8 @@
             Config/Game.RUN_TESTS_IN_STUDIO is true. Output: Output window.
   Doc:      Development guideline, section 12 ("Done when"), 15.2 (Testing); business plan
             "Monetization"
-  Uses:     ShopRules, PriceFormula, BuildRules, Progression, Config/Shop, Config/Tools, Config/Economy
+  Uses:     ShopRules, PriceFormula, BuildRules, Progression, Config/Shop, Config/Tools, Config/Economy,
+            Config/Audio
   Used by:  Server bootstrap
 ]]
 
@@ -54,7 +55,7 @@ local function testCatalogue()
 		check(not keys[product.Key], `product key {product.Key} is unique`)
 		keys[product.Key] = true
 		check(
-			product.Kind == "StarterPack" or product.Kind == "CashRush" or product.Kind == "Paint",
+			product.Kind == "StarterPack" or product.Kind == "CashRush" or product.Kind == "Paint" or product.Kind == "Horn",
 			`{product.Key} is a fixed (not random) item`
 		)
 		if product.Kind == "Paint" then
@@ -188,7 +189,8 @@ local function testGrants()
 	for _, product in Shop.Products do
 		local grant = ShopRules.PlanGrant(product.Key, {})
 		check(
-			grant ~= nil and (grant.Cash > 0 or grant.GoldenPile > 0 or grant.Paint ~= nil or grant.CashRushSeconds > 0),
+			grant ~= nil
+				and (grant.Cash > 0 or grant.GoldenPile > 0 or grant.Paint ~= nil or grant.Horn ~= nil or grant.CashRushSeconds > 0),
 			`{product.Key} always grants something`
 		)
 	end
@@ -216,8 +218,38 @@ local function testCodesAndPaint()
 	check(reason ~= nil, "the paint booth won't sell premium paints for cash")
 end
 
+local function testHorns()
+	local Audio = require(Shared.Config.Audio)
+	check(Shop.HornById[Shop.DEFAULT_HORN] ~= nil and Shop.HornById[Shop.DEFAULT_HORN].Price == nil, "the default horn is free")
+	for _, horn in Shop.Horns do
+		check(Audio.Slots[horn.Slot] ~= nil, `{horn.Id} uses a real Config/Audio slot`)
+		if horn.Price then
+			check(horn.Price >= 25 and horn.Price <= 150, `{horn.Id} costs 25-150 Robux`)
+			local product = Shop.ProductByKey[`Horn_{horn.Id}`]
+			check(product ~= nil and product.Kind == "Horn" and product.HornId == horn.Id, `{horn.Id} has a product`)
+			local grant = ShopRules.PlanGrant(`Horn_{horn.Id}`, {})
+			check(grant ~= nil and grant.Horn == horn.Id, `buying {horn.Id} unlocks it`)
+			local again = ShopRules.PlanGrant(`Horn_{horn.Id}`, { [horn.Id] = true })
+			check(again ~= nil and again.Horn == nil and again.GoldenPile > 0, `a duplicate {horn.Id} gives a ticket`)
+			check(not ShopRules.OwnsHorn({}, horn.Id), `{horn.Id} isn't owned until bought`)
+		else
+			check(ShopRules.OwnsHorn({}, horn.Id), `{horn.Id} is owned by everyone`)
+		end
+		-- a horn without a sound can't be equipped; with one, ownership decides
+		if not ShopRules.HornHasSound(horn.Id) then
+			check(ShopRules.CanEquipHorn({ [horn.Id] = true }, horn.Id) ~= nil, `{horn.Id} without a sound can't be equipped`)
+		end
+	end
+	-- ResolveHorn only ever returns a horn that can play
+	local resolved = ShopRules.ResolveHorn("horn_nope", {})
+	check(resolved == nil or ShopRules.HornHasSound(resolved), "the resolved horn has a sound")
+	check(resolved == nil or resolved == Shop.DEFAULT_HORN, "an unknown equipped horn falls back to the default")
+	check(ShopRules.CanEquipHorn({}, "horn_nope") ~= nil, "unknown horns can't be equipped")
+end
+
 return function(): boolean
 	failures = 0
+	testHorns()
 	testCatalogue()
 	testPasses()
 	testSellBonus()

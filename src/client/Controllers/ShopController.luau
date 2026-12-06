@@ -15,6 +15,7 @@
   Studio:   Workspace/ClientEffects/Drone_<UserId> (client-only)
 ]]
 
+local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -274,6 +275,41 @@ local function renderCosmetics(state: Types.ClientState)
 	end
 end
 
+-- Horns: shown only once their Config/Audio slot has a sound (ShopRules.HornHasSound)
+local function renderHorns(state: Types.ClientState)
+	for index, horn in Shop.Horns do
+		if not ShopRules.HornHasSound(horn.Id) then
+			continue
+		end
+		local owned = ShopRules.OwnsHorn(state.Shop.OwnedPaints, horn.Id)
+		local equipped = state.Shop.EquippedHorn == horn.Id
+		local frame = card(200 + index, "📯", horn.Name, if horn.Price then "Honk with H (or the horn button) while driving. Everyone nearby hears it" else "Free horn. Honk with H while driving")
+		frame.Name = `Horn_{horn.Id}`
+		local preview = button("Preview", "▶", BLUE, UDim2.fromOffset(36, 36), frame)
+		preview.Position = UDim2.fromOffset(6, 6)
+		preview.Activated:Connect(function()
+			SoundController.Play(horn.Slot)
+		end)
+		if equipped then
+			priceButton(frame, "Equipped", GREY)
+		elseif owned then
+			priceButton(frame, "Equip", GREEN, function()
+				local _, message = request(Remotes.Functions.Shop_EquipHorn, horn.Id)
+				if message then
+					toastLocal(message)
+				end
+			end).Name = `EquipButton_{horn.Id}`
+		else
+			local product = Shop.ProductByKey[`Horn_{horn.Id}`]
+			if product then
+				priceButton(frame, `R$ {product.Price}`, GOLD, function()
+					prompt("Product", product.Key)
+				end).Name = `BuyButton_{product.Key}`
+			end
+		end
+	end
+end
+
 local function render()
 	if not panel or not panel.Visible then
 		return
@@ -300,6 +336,7 @@ local function render()
 		renderBoosts(state)
 	elseif currentTab == "Cosmetics" then
 		renderCosmetics(state)
+		renderHorns(state)
 	end
 end
 
@@ -601,6 +638,59 @@ local function updateDrones()
 	end
 end
 
+-- Horn input: H, gamepad L3 or a touch button, only while you sit in your own car ---------------
+
+local function inOwnCar(): boolean
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local seat = humanoid and humanoid.SeatPart
+	local car = seat and seat.Parent
+	return seat ~= nil and seat:IsA("VehicleSeat") and car ~= nil and car.Name == `Car_{player.UserId}`
+end
+
+local function honk(_: string, inputState: Enum.UserInputState): Enum.ContextActionResult
+	if inputState == Enum.UserInputState.Begin and inOwnCar() then
+		task.spawn(pcall, function()
+			Remotes.GetFunction(Remotes.Functions.Drive_Horn):InvokeServer()
+		end)
+		return Enum.ContextActionResult.Sink
+	end
+	return Enum.ContextActionResult.Pass
+end
+
+local function setupHorn()
+	local bound = false
+	local function refresh()
+		local state = StateController.Get()
+		local want = inOwnCar() and state ~= nil and state.Shop.EquippedHorn ~= nil
+		if want and not bound then
+			bound = true
+			ContextActionService:BindAction("Horn", honk, true, Enum.KeyCode.H, Enum.KeyCode.ButtonL3)
+			ContextActionService:SetTitle("Horn", "📯")
+			ContextActionService:SetPosition("Horn", UDim2.new(1, -170, 1, -170))
+		elseif not want and bound then
+			bound = false
+			ContextActionService:UnbindAction("Horn")
+		end
+	end
+	local function watch(character: Model)
+		local humanoid = character:WaitForChild("Humanoid", 10) :: Humanoid?
+		if humanoid then
+			humanoid.Seated:Connect(function()
+				task.defer(refresh)
+			end)
+		end
+		refresh()
+	end
+	if player.Character then
+		task.spawn(watch, player.Character)
+	end
+	player.CharacterAdded:Connect(watch)
+	StateController.OnChanged(function()
+		refresh()
+	end)
+end
+
 -- Lifecycle --------------------------------------------------------------------------------------
 
 function ShopController.Init() end
@@ -656,6 +746,7 @@ function ShopController.Start()
 	end)
 
 	setupChatTag()
+	setupHorn()
 
 	local elapsed = 0
 	RunService.Heartbeat:Connect(function(dt)

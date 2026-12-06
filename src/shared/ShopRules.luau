@@ -6,7 +6,7 @@
             Cash Rush time left, Starter Pack visibility, what a product grants, and code checks.
   Doc:      Development guideline, section 12 (Monetization implementation), business plan
             "Monetization"
-  Uses:     Config/Shop
+  Uses:     Config/Shop, Config/Audio (horn sounds)
   Used by:  ShopService (grants), VehicleService (sell multiplier), BuildRules callers (lift cap),
             ClientStateService, ShopController, Tests/ShopTests
   Notes:    No Instances and no yields except the two *Now helpers, which read Workspace
@@ -14,6 +14,7 @@
 ]]
 
 local Shop = require(script.Parent.Config.Shop)
+local Audio = require(script.Parent.Config.Audio)
 
 local ShopRules = {}
 
@@ -21,6 +22,7 @@ export type Grant = {
 	Cash: number,
 	GoldenPile: number,
 	Paint: string?, -- cosmetic to add
+	Horn: string?, -- horn to add (also a PlayerData.Cosmetics key)
 	CashRushSeconds: number,
 	StarterPack: boolean, -- set StarterPackBought
 	Message: string,
@@ -102,6 +104,7 @@ function ShopRules.PlanGrant(productKey: string, ownedPaints: { [string]: boolea
 		Cash = 0,
 		GoldenPile = 0,
 		Paint = nil,
+		Horn = nil,
 		CashRushSeconds = 0,
 		StarterPack = false,
 		Message = "",
@@ -117,6 +120,15 @@ function ShopRules.PlanGrant(productKey: string, ownedPaints: { [string]: boolea
 	elseif product.Kind == "CashRush" then
 		grant.CashRushSeconds = Shop.CASH_RUSH_SECONDS
 		grant.Message = "Cash Rush! 2x sell prices for everyone"
+	elseif product.Kind == "Horn" then
+		local hornId = product.HornId :: string
+		if ownedPaints[hornId] then
+			grant.GoldenPile = Shop.DUPLICATE_PAINT_GOLDEN_TICKETS
+			grant.Message = `You already own {product.Name}: here's a Golden Pile ticket instead`
+		else
+			grant.Horn = hornId
+			grant.Message = `Unlocked {product.Name}! Equip it in the Shop, honk with H`
+		end
 	elseif product.Kind == "Paint" then
 		local paintId = product.PaintId :: string
 		if ownedPaints[paintId] then
@@ -161,6 +173,46 @@ function ShopRules.CanUsePaint(ownedPaints: { [string]: boolean }, paintId: stri
 	end
 	if not ownedPaints[paintId] then
 		return "Unlock this paint in the Shop first"
+	end
+	return nil
+end
+
+-- Horns ------------------------------------------------------------------------------------------
+
+-- True when the horn's Config/Audio slot has a sound (otherwise the shop hides it).
+function ShopRules.HornHasSound(hornId: string): boolean
+	local horn = Shop.HornById[hornId]
+	local slot = horn and Audio.Slots[horn.Slot]
+	return slot ~= nil and slot.Id ~= nil
+end
+
+function ShopRules.OwnsHorn(owned: { [string]: boolean }, hornId: string): boolean
+	local horn = Shop.HornById[hornId]
+	return horn ~= nil and (horn.Price == nil or owned[hornId] == true)
+end
+
+-- nil when the player may equip the horn, otherwise the reason.
+function ShopRules.CanEquipHorn(owned: { [string]: boolean }, hornId: string): string?
+	if not Shop.HornById[hornId] then
+		return "Unknown horn"
+	end
+	if not ShopRules.OwnsHorn(owned, hornId) then
+		return "Unlock this horn in the Shop first"
+	end
+	if not ShopRules.HornHasSound(hornId) then
+		return "That horn has no sound yet"
+	end
+	return nil
+end
+
+-- The horn that actually plays: the equipped one if it's owned and has a sound, else the free
+-- default, else nil (no horn sounds filled in yet).
+function ShopRules.ResolveHorn(equipped: string?, owned: { [string]: boolean }): string?
+	if equipped and ShopRules.CanEquipHorn(owned, equipped) == nil then
+		return equipped
+	end
+	if ShopRules.CanEquipHorn(owned, Shop.DEFAULT_HORN) == nil then
+		return Shop.DEFAULT_HORN
 	end
 	return nil
 end

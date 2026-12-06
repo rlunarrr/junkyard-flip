@@ -34,9 +34,10 @@ export type Product = {
 	Price: number,
 	Benefit: string,
 	Icon: string,
-	Kind: string, -- "StarterPack" | "CashRush" | "Paint"
+	Kind: string, -- "StarterPack" | "CashRush" | "Paint" | "Horn"
 	Tab: string, -- "Boosts" | "Cosmetics"
 	PaintId: string?, -- Kind "Paint"
+	HornId: string?, -- Kind "Horn"
 	Order: number,
 }
 
@@ -82,6 +83,30 @@ local PremiumPaints: { PremiumPaint } = {
 	{ Id = "paint_black_gold",    Name = "Black Gold",      Color = Color3.fromRGB(30, 26, 18),    Material = Enum.Material.Foil,          Reflectance = 0.3,  ProductId = 0, Source = "Garage Bundle" },
 }
 
+-- ===== Horns (plan: "Paint, wraps, neon, horns") =====
+-- Sounds come from Config/Audio slots (the owner fills their ids with tools/studio/find_audio.luau).
+-- A horn whose slot has no Id is hidden in the shop and can't be bought or honked.
+-- The Classic horn is free for everyone; the others are developer products.
+export type Horn = {
+	Id: string, -- PlayerData.Cosmetics key and PlayerData.EquippedHorn value; never rename
+	Slot: string, -- Config/Audio.Slots key
+	Name: string,
+	Price: number?, -- Robux; nil = free
+	ProductId: number, -- developer product id (0 = not created yet)
+}
+
+-- stylua: ignore
+local Horns: { Horn } = {
+	{ Id = "horn_classic", Slot = "HornClassic", Name = "Classic Horn",                ProductId = 0 },
+	{ Id = "horn_toy",     Slot = "HornToy",     Name = "Clown Horn",   Price = 25,   ProductId = 0 },
+	{ Id = "horn_truck",   Slot = "HornTruck",   Name = "Air Horn",     Price = 49,   ProductId = 0 },
+	{ Id = "horn_retro",   Slot = "HornRetro",   Name = "Ahooga Horn",  Price = 75,   ProductId = 0 },
+}
+local HornById: { [string]: Horn } = {}
+for _, horn in Horns do
+	HornById[horn.Id] = horn
+end
+
 local PaintById: { [string]: PremiumPaint } = {}
 for _, paint in PremiumPaints do
 	PaintById[paint.Id] = paint
@@ -112,6 +137,23 @@ for index, paint in PremiumPaints do
 	end
 end
 
+for index, horn in Horns do
+	if horn.Price then
+		table.insert(Products, {
+			Key = `Horn_{horn.Id}`,
+			Id = horn.ProductId,
+			Name = horn.Name,
+			Price = horn.Price,
+			Kind = "Horn",
+			Tab = "Cosmetics",
+			HornId = horn.Id,
+			Order = 50 + index,
+			Icon = "📯",
+			Benefit = "A horn everyone hears when you honk (H). Yours forever",
+		})
+	end
+end
+
 local PassByKey: { [string]: Pass } = {}
 local PassById: { [number]: Pass } = {}
 for _, pass in Passes do
@@ -138,6 +180,11 @@ return {
 	ProductById = ProductById,
 	PremiumPaints = PremiumPaints,
 	PaintById = PaintById,
+	Horns = Horns,
+	HornById = HornById,
+	DEFAULT_HORN = "horn_classic",
+	HORN_COOLDOWN = 1, -- seconds between honks
+	HORN_MAX_DISTANCE = 220, -- studs: how far other players hear it
 
 	-- Starter Pack (shown in the first 24 hours, one per player). Contents are a GUESS: small
 	-- enough not to skip the early game (Garage Lv 2 is $750, first sale ~$420).

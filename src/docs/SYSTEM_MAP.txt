@@ -427,7 +427,9 @@ SHOP / MONETIZATION  (doc: section 12, 10.3 Shop, 15.1 Shop funnel; business pla
                (1 pile roll / 90 s), VIP Lot (sold cars shown by spawn, [VIP] chat tag, +10% sell),
                Garage Bundle (all three + Black Gold paint). Products: Starter Pack (once, first
                24 h), Cash Rush (2x sell prices for the whole server, 15 min, adds time when
-               stacked), premium paints. Codes tab (one use per player). Paid sell bonus capped 2x.
+               stacked), premium paints, horns (Classic free; Clown 25, Air 49, Ahooga 75; hidden
+               until their Config/Audio slot has an Id; H / L3 / touch button while in your own
+               car, played server-side from the DriveSeat so others hear it). Codes tab (one use per player). Paid sell bonus capped 2x.
   Shared:      src/shared/Config/Shop.luau (EVERY id, price, perk number, code, Studio flag)
                src/shared/ShopRules.luau   (pure rules: passes incl. bundle, lift bonus, sell bonus,
                                             Cash Rush time, Starter Pack window, grants, codes)
@@ -439,9 +441,10 @@ SHOP / MONETIZATION  (doc: section 12, 10.3 Shop, 15.1 Shop funnel; business pla
   Hooks:       VehicleService.GetPrice (Paid multiplier), VehicleService.OnSold (VIP Lot),
                BuildRules.LiftCap(level, extra) + VehicleService.ActiveLifts/BuildService (Bigger
                Garage), ScavengeService.DroneSearch, Progression.CheckPaint (booth refuses premium)
-  Data:        PlayerData.Passes (cache, re-checked on join), Cosmetics (owned paints),
+  Data:        PlayerData.Passes (cache, re-checked on join), Cosmetics (owned paints and horns),
+               EquippedHorn,
                StarterPackBought, RedeemedCodes, PurchaseIds + Purchases (DataService owns these)
-  Remotes:     Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_Track, Shop_CashRushStarted (to all)
+  Remotes:     Shop_Prompt, Shop_RedeemCode, Shop_ApplyPaint, Shop_EquipHorn, Drive_Horn, Shop_Track, Shop_CashRushStarted (to all)
   Studio:      Workspace attrs CashRushEndsAt (server time), CashRushBuyer; player attrs Pass_<Key>;
                Workspace/Zones/Town/ShopStand/Booth/ShopPrompt; Workspace/Zones/Town/VipLot/Pad_N/VipCar;
                Workspace/ClientEffects/Drone_<UserId>
@@ -459,9 +462,10 @@ SHOP / MONETIZATION  (doc: section 12, 10.3 Shop, 15.1 Shop funnel; business pla
       Starter Pack 99, Cash Rush 79                                                    -> Products[n].Id
       Candy Apple 25, Midnight Purple 49, Pearl White 49, Chrome 99, Neon Lime 149,
       Neon Pink 149                                                                    -> PremiumPaints[n].ProductId
+      Clown Horn 25, Air Horn 49, Ahooga Horn 75 (after their sounds are picked)      -> Horns[n].ProductId
     Rust Orange and Black Gold are NOT products (Starter Pack / Bundle exclusives).
 
 NOT BUILT YET (version 1, after the prototype passes)
   Repair mini-game and long repairs (4.3), Build mode (5.3),
   drivable tow trucks (5.4), Map art pass and minimap fast travel (5.5, 9),
-  Crew Garage (6.4, month 2), Instant repair product (needs long repairs), wraps and horns
+  Crew Garage (6.4, month 2), Instant repair product (needs long repairs), wraps

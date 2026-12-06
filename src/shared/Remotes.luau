@@ -61,6 +61,8 @@ local FUNCTIONS = {
 	Shop_Prompt = "Shop_Prompt", -- (kind: "Pass" | "Product", key: string) -> (ok, message?)
 	Shop_RedeemCode = "Shop_RedeemCode", -- (code: string) -> (ok, message?)
 	Shop_ApplyPaint = "Shop_ApplyPaint", -- (lift: string, paintId: string) -> (ok, message?) owned premium paint
+	Shop_EquipHorn = "Shop_EquipHorn", -- (hornId: string) -> (ok, message?)
+	Drive_Horn = "Drive_Horn", -- () -> (ok) honk your equipped horn while driving your own car
 	Shop_Track = "Shop_Track", -- (step: "OpenedShop" | "ViewedProduct", key: string?) -> (ok) Shop funnel analytics
 }
 

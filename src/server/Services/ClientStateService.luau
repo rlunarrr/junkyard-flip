@@ -45,6 +45,7 @@ local function shopState(player: Player, data: Types.PlayerData): Types.ClientSh
 		StarterPackVisible = ShopRules.StarterPackVisible(data.StarterPackBought, data.Stats.FirstJoinAt, os.time()),
 		FirstSaleDone = data.LifetimeEarned > 0,
 		DataSafe = DataService.IsDataSafe(player),
+		EquippedHorn = ShopRules.ResolveHorn(data.EquippedHorn, data.Cosmetics),
 	}
 end
 
