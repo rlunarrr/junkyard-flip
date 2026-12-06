@@ -156,6 +156,28 @@ local function testDriveModel()
 	-- The weakest possible car must still finish the strip
 	local worst = DragSim.Run(VehicleStats.ToChassis("car_hatch", statsOf(BASIC, 1, 0.3)), Driving.DRAG_LENGTH_STUDS)
 	check(worst.Finished, "the worst hatchback must finish the drag strip")
+
+	-- Every vehicle class has a chassis, and a basic pickup finishes too
+	local Vehicles = require(Shared.Config.Vehicles)
+	for _, vehicle in Vehicles.List do
+		check(Driving.Classes[vehicle.Id] ~= nil, `{vehicle.Id} needs a chassis class in Config/Driving.Classes`)
+	end
+	local pickupParts = {
+		Engine = "pickup_engine_v6",
+		Gearbox = "pickup_gearbox_5spd",
+		Wheels = "pickup_wheels_steel",
+		Suspension = "pickup_susp_leaf",
+		Exhaust = "pickup_exhaust_single",
+		Radiator = "pickup_radiator_stock",
+	}
+	local pickupProject, pickupGet = build(pickupParts, 1, 0.3)
+	pickupProject.VehicleId = "car_pickup"
+	local pickupStats = VehicleStats.Calculate(pickupProject, pickupGet)
+	check(pickupStats.Complete and pickupStats.Gears == 5, "basic pickup should be complete with 5 gears")
+	check(
+		DragSim.Run(VehicleStats.ToChassis("car_pickup", pickupStats), Driving.DRAG_LENGTH_STUDS).Finished,
+		"the worst pickup must finish the drag strip"
+	)
 end
 
 local function testDragTimes()

@@ -45,10 +45,15 @@ PRICE FORMULA  (doc: section 3, Sale price formula)
   Shared:      src/shared/PriceFormula.luau  (server = authoritative, client = preview only)
   Config:      Config/Economy (SET_BONUS_*, DEMAND_DEFAULT, CREW_BOOST_*), Config/Rarities
 
-INVENTORY  (doc: section 3 data shape, 4.1 step 5 storage)
-  What:        Part instances by uid; fitted parts stay in Inventory but don't use storage
+INVENTORY  (doc: section 3 data shape, 4.1 step 5 storage, 10.3 Inventory)
+  What:        Part instances by uid; fitted parts stay in Inventory but don't use storage;
+               loose parts can be scrapped for cash
   Server:      src/server/Services/InventoryService.luau
-  Config:      Config/Economy.GarageLevels[n].StorageCap, Config/Items
+  Client:      src/client/Controllers/UIController.luau (StoragePanel)
+  Config:      Config/Economy (GarageLevels[n].StorageCap, SCRAP_PART_FRACTION), Config/Items
+  Remotes:     Inventory_ScrapPart
+  UI:          PlayerGui/HUD/StorageButton, PlayerGui/HUD/StoragePanel
+  Analytics:   Source: PartScrap
 
 SCAVENGING  (doc: section 4.1)
   What:        Hold-to-search piles (1.5 s) and wrecks (3 s); per-player cooldowns; loot rolls;
@@ -57,8 +62,9 @@ SCAVENGING  (doc: section 4.1)
   Client:      src/client/Controllers/UIController.luau (reveal card)
   Config:      Config/Economy (PILE_*, WRECK_*, USEFUL_DROP_CHANCE, GUARANTEED_FIRST_SEARCHES),
                Config/Rarities (weights), Config/Items
-  Remotes:     Scavenge_PartRevealed (server -> client). Searching itself is a server-side
-               ProximityPrompt.Triggered, so no client remote can trigger a roll.
+  Remotes:     Scavenge_PartRevealed (server -> client), Scavenge_LegendaryAnnounced (server -> all).
+               Searching itself is a server-side ProximityPrompt.Triggered, so no client
+               remote can trigger a roll.
   Studio:      Any BasePart tagged ScavengeSource, attribute SourceType = "Pile" | "Wreck",
                wrecks also VehicleId (e.g. "car_hatch")
   UI:          PlayerGui/HUD/RevealCard
@@ -73,13 +79,41 @@ VEHICLES / BUILDING / SELLING  (doc: sections 4.2, 4.4)
   UI:          PlayerGui/HUD/BuildPanel, PlayerGui/HUD/PartPicker
 
 GARAGE  (doc: sections 5.1, 5.2; graybox stand-in for 5.3 build mode)
-  What:        Claims a plot on join; fixed 2-lift pad; Lv 2 upgrade ($750) opens lift 2 and
-               doubles storage; project cars show socket cubes in rarity colours
-  Server:      src/server/Services/GarageService.luau
-  Config:      Config/Economy (GarageLevels, GRAYBOX_MAX_GARAGE_LEVEL)
+  What:        Claims a plot on join; fixed 5-lift pad (3 back, 2 front); Garage Lv 2-5
+               ($750 / $3,500 / $12,000 / $40,000) open lift N and raise storage; project cars
+               show socket cubes in rarity colours; body is grey (hatchback), tan (pickup) or
+               its paint colour
+  Server:      src/server/Services/GarageService.luau, src/server/Lib/Progression.luau (rules)
+  Config:      Config/Economy (GarageLevels, MAX_GARAGE_LEVEL)
   Remotes:     Garage_Upgrade
-  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1, Lift_2, ProjectCar_Lift_N}
+  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1..Lift_5, ProjectCar_Lift_N}
   UI:          PlayerGui/HUD/CashPanel/UpgradeButton
+  Analytics:   Sinks: GarageUpgrade_Lv<n>
+
+UPGRADES / CASH SINKS  (doc: sections 3 Economy rules, 5.2, 5.3 Work pieces, 5.4 Tow trucks)
+  What:        Upgrades panel listing garage levels, tow trucks and work pieces (owned/available/
+               locked with reason). Tow trucks: Flatbed $2,500 (with Lv 3 unlocks pickups),
+               Heavy wrecker $25,000 (sink only in graybox). Work pieces: repair bench (Lv 2),
+               paint booth (Lv 4), stored in PlayerData.BuildInventory. Paint jobs on project cars.
+               New projects use the most valuable unlocked class; empty projects switch to it.
+  Server:      src/server/Services/UpgradeService.luau, src/server/Lib/Progression.luau
+  Client:      src/client/Controllers/UIController.luau (UpgradesPanel, paint picker)
+  Config:      Config/Economy (TowTrucks), Config/Tools (List, PaintColours, PAINT_JOB_COST),
+               Config/Vehicles (UnlockGarageLevel, RequiresTowTruckTier)
+  Remotes:     Upgrade_BuyTowTruck, Upgrade_BuyTool, Upgrade_PaintProject
+  UI:          PlayerGui/HUD/UpgradesButton, PlayerGui/HUD/UpgradesPanel, BuildPanel/PaintButton_<lift>
+  Analytics:   Sinks: TowTruck_<id>, Tool_<id>, Paint_<colourId>. Purchases also print
+               "[Playtest] <name>: <thing> at <m> min <s> s" (AnalyticsService.Milestone)
+
+REPAIR  (doc: section 4.3)
+  What:        With a repair bench, parts under 60% can be repaired (fitted or loose) for
+               vehicle base x rarity mult x 1% cash. Graybox: server rolls 3 hits (70% each,
+               +5-10% each) instead of the timing mini-game. Long repairs not built yet.
+  Server:      src/server/Services/RepairService.luau, src/server/Lib/Progression.luau
+  Client:      src/client/Controllers/UIController.luau (StoragePanel repair rows, PartPicker)
+  Config:      Config/Tools (REPAIR_*)
+  Remotes:     Repair_Part
+  Analytics:   Sink: Repair
 
 CLIENT STATE  (doc: section 2 rules, section 13)
   What:        Sends each player a snapshot of their own state after every change; toasts
@@ -87,6 +121,34 @@ CLIENT STATE  (doc: section 2 rules, section 13)
   Client:      src/client/Controllers/StateController.luau
   Remotes:     Data_StateChanged, Data_RequestState, UI_Toast
   UI:          PlayerGui/HUD/Toast
+
+ONBOARDING  (doc: section 4.1 step 6, 10.3 Onboarding)
+  What:        Search -> Fit -> Sell hints until the first sale; yellow guide line and
+               "SEARCH HERE" marker on the nearest pile not searched in the last 90 s
+  Server:      src/server/Services/ClientStateService.luau (computes ClientState.Onboarding)
+  Client:      src/client/Controllers/OnboardingController.luau
+  UI:          PlayerGui/OnboardingHint/HintLabel, PlayerGui/OnboardingMarker
+
+REVEAL EFFECTS  (doc: section 11.1, 6.5 Legendary find)
+  What:        Rarity-coloured burst at the source (size and length by rarity), sparkles from
+               Mint, gold light beam for Legendary, Legendary chat announcement (fixed template)
+  Client:      src/client/Controllers/FXController.luau
+  Config:      Config/Rarities (Color, RevealSeconds)
+  Remotes:     Scavenge_PartRevealed, Scavenge_LegendaryAnnounced
+  Studio:      Workspace/ClientEffects (client-only parts)
+
+ANALYTICS / PLAYTEST TIMER  (doc: section 15.1; Investment, Prototype go criteria)
+  What:        Wrapper for all analytics. Economy events; Onboarding funnel steps 1-6
+               (Joined, FirstPileSearched, FirstPartFitted, FirstVehicleSold, FirstUpgrade,
+               Played10Min). Each step also prints "[Playtest] <name>: <step> at <n> s" to Output.
+  Server:      src/server/Services/AnalyticsService.luau
+  Used by:     EconomyService, ScavengeService, VehicleService, GarageService
+
+CASH FEEDBACK  (doc: section 10.1 Motion, 4.4 step 2)
+  What:        Cash counts up instead of jumping; "+$N" floats up on every cash gain
+  Client:      src/client/Controllers/UIController.luau
+  Remotes:     Economy_CashEarned (server -> client)
+  UI:          PlayerGui/HUD/CashPanel/CashLabel, PlayerGui/HUD/CashEarnedFloat
 
 SECURITY  (doc: section 13)
   What:        Rate limit on every client request (10/s); argument type checks in every handler
@@ -128,10 +190,14 @@ DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
   UI:          PlayerGui/DriveHUD/DragPanel
 
 TESTS  (doc: section 15.2)
-  What:        100,000 rarity rolls within 0.5 points of config; price formula known answers
-  Server:      src/server/Tests/LootAndPriceTests.luau  (runs on Play in Studio)
-               src/server/Tests/DrivingTests.luau  (stats, gearbox, drag times, drag run state machine)
+  What:        100,000 rarity rolls within 0.5 points of config; price formula known answers;
+               progression rules (tuned costs, upgrade order, pickup unlock, tools, repair, paint,
+               Upgrades panel states, 24-part catalogue)
+  Server:      src/server/Tests/LootAndPriceTests.luau, src/server/Tests/ProgressionTests.luau,
+               src/server/Tests/DrivingTests.luau (stats, gearbox, drag times, drag run state machine)
+               (all run on Play in Studio)
 
 NOT BUILT YET (version 1, after the prototype passes)
-  Repair (4.3), Build mode (5.3), Tow trucks (5.4), Map (5.5),
+  Repair mini-game and long repairs (4.3), Build mode (5.3),
+  drivable tow trucks (5.4), Map (5.5),
   Crew Boost (6.1), Heavy Hauls (6.2), Invites (6.3), Shop (12), Analytics funnels (15.1)

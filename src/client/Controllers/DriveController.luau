@@ -431,11 +431,11 @@ local function buildGui()
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	}, playerGui)
 
-	-- Left column, under the cash panel and upgrade button (UIController uses y 8-210)
+	-- Left column, under UIController's cash panel and Garage/Storage/Upgrades buttons (y 8-310)
 	cards = create("ScrollingFrame", {
 		Name = "VehicleCards",
-		Position = UDim2.fromOffset(8, 220),
-		Size = UDim2.new(0, 260, 1, -236),
+		Position = UDim2.fromOffset(8, 320),
+		Size = UDim2.new(0, 260, 1, -336),
 		BackgroundTransparency = 1,
 		ScrollBarThickness = 6,
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
@@ -480,11 +480,11 @@ local function buildGui()
 		request(Remotes.Functions.Drive_Return)
 	end)
 
-	-- Top centre, below the toast (UIController's toast sits at y 8-48)
+	-- Top centre, below the toast (y 8-48) and the onboarding hint (y 56-96)
 	dragPanel = create("Frame", {
 		Name = "DragPanel",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 56),
+		Position = UDim2.new(0.5, 0, 0, 104),
 		Size = UDim2.fromOffset(300, 110),
 		BackgroundColor3 = PANEL_COLOR,
 		BackgroundTransparency = 0.15,
@@ -492,7 +492,12 @@ local function buildGui()
 	}, gui)
 	local lightRow = create(
 		"Frame",
-		{ Name = "Lights", BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 8), Size = UDim2.new(1, 0, 0, 30) },
+		{
+			Name = "Lights",
+			BackgroundTransparency = 1,
+			Position = UDim2.fromOffset(0, 8),
+			Size = UDim2.new(1, 0, 0, 30),
+		},
 		dragPanel
 	)
 	create("UIListLayout", {

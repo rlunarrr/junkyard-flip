@@ -3,33 +3,21 @@
   EconomyService
   Purpose:  The ONLY place cash is added or removed. Every change logs an economy event.
   Doc:      Development guideline, section 3 (Economy rules), section 15.1 (economy events)
-  Uses:     DataService
-  Used by:  VehicleService (sales), GarageService (upgrades)
+  Uses:     DataService, AnalyticsService
+  Used by:  VehicleService (sales), GarageService (upgrades), InventoryService (scrap)
+  Remotes:  Economy_CashEarned (server -> client, for the floating cash effect)
 ]]
 
-local AnalyticsService = game:GetService("AnalyticsService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
-
-local CURRENCY = "Cash"
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local EconomyService = {}
 
-local function logEvent(player: Player, flow: Enum.AnalyticsEconomyFlowType, amount: number, balance: number, reason: string)
-	local ok, err = pcall(function()
-		AnalyticsService:LogEconomyEvent(
-			player,
-			flow,
-			CURRENCY,
-			amount,
-			balance,
-			Enum.AnalyticsEconomyTransactionType.Gameplay.Name,
-			reason
-		)
-	end)
-	if not ok then
-		warn(`[EconomyService] analytics failed: {err}`)
-	end
+local function isValidAmount(amount: number): boolean
+	return amount == amount and amount ~= math.huge and amount >= 0
 end
 
 function EconomyService.GetCash(player: Player): number
@@ -40,13 +28,14 @@ end
 -- source: short sku-style name such as "VehicleSale_car_hatch"
 function EconomyService.AddCash(player: Player, amount: number, source: string): boolean
 	local data = DataService.Get(player)
-	if not data or amount <= 0 or amount ~= amount or amount == math.huge then
+	if not data or not isValidAmount(amount) or amount <= 0 then
 		return false
 	end
 	amount = math.floor(amount)
 	data.Cash += amount
 	data.LifetimeEarned += amount
-	logEvent(player, Enum.AnalyticsEconomyFlowType.Source, amount, data.Cash, source)
+	AnalyticsService.LogEconomy(player, true, amount, data.Cash, source)
+	Remotes.GetEvent(Remotes.Events.Economy_CashEarned):FireClient(player, amount, source)
 	DataService.MarkChanged(player)
 	return true
 end
@@ -54,12 +43,12 @@ end
 -- Returns true and removes the cash only if the player can afford it.
 function EconomyService.TrySpend(player: Player, amount: number, sink: string): boolean
 	local data = DataService.Get(player)
-	if not data or amount < 0 or amount ~= amount or data.Cash < amount then
+	if not data or not isValidAmount(amount) or data.Cash < amount then
 		return false
 	end
 	amount = math.floor(amount)
 	data.Cash -= amount
-	logEvent(player, Enum.AnalyticsEconomyFlowType.Sink, amount, data.Cash, sink)
+	AnalyticsService.LogEconomy(player, false, amount, data.Cash, sink)
 	DataService.MarkChanged(player)
 	return true
 end

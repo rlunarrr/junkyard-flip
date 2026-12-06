@@ -4,7 +4,7 @@
   Purpose:  Scrap piles and wrecks: hold-to-search prompts, per-player cooldowns, loot rolls.
             The server checks distance, cooldown and storage before every roll (section 13).
   Doc:      Development guideline, section 4.1 (Scavenging)
-  Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Config/Economy
+  Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Progression, Config/Economy
   Used by:  nothing (driven by ProximityPrompt.Triggered on the server)
   Remotes:  Scavenge_PartRevealed (server -> client)
   Studio:   Any BasePart tagged ScavengeSource with attribute SourceType = "Pile" | "Wreck"
@@ -22,11 +22,13 @@ local Rarities = require(Shared.Config.Rarities)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local LootRoll = require(script.Parent.Parent.Lib.LootRoll)
+local Progression = require(script.Parent.Parent.Lib.Progression)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 local VehicleService = require(script.Parent.VehicleService)
 local ClientStateService = require(script.Parent.ClientStateService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local TAG = "ScavengeSource"
 local DISTANCE_TOLERANCE = 4 -- studs of slack for movement/latency on top of the config distance
@@ -68,7 +70,12 @@ local function rollPart(player: Player, data: Types.PlayerData, wreckVehicleId: 
 		local sockets = Vehicles.ById[wreckVehicleId].Sockets
 		itemId = LootRoll.ItemForSocket(rng, wreckVehicleId, sockets[rng:NextInteger(1, #sockets)])
 	else
-		itemId = LootRoll.AnyItem(rng)
+		-- Only classes the player has unlocked, so pickup parts don't clutter a hatchback-only garage
+		local allowed: { [string]: boolean } = {}
+		for _, vehicleId in Progression.UnlockedVehicles(data) do
+			allowed[vehicleId] = true
+		end
+		itemId = LootRoll.AnyItem(rng, allowed)
 	end
 
 	return {
@@ -87,7 +94,11 @@ local function onSearch(player: Player, source: BasePart)
 
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not root or (root.Position - source.Position).Magnitude > Economy.MAX_SCAVENGE_DISTANCE + DISTANCE_TOLERANCE + source.Size.Magnitude / 2 then
+	if
+		not root
+		or (root.Position - source.Position).Magnitude
+			> Economy.MAX_SCAVENGE_DISTANCE + DISTANCE_TOLERANCE + source.Size.Magnitude / 2
+	then
 		return
 	end
 
@@ -115,24 +126,32 @@ local function onSearch(player: Player, source: BasePart)
 	count = math.min(count, free)
 
 	local revealed = Remotes.GetEvent(Remotes.Events.Scavenge_PartRevealed)
-	for _ = 1, count do
+	local announced = Remotes.GetEvent(Remotes.Events.Scavenge_LegendaryAnnounced)
+	local legendaryId = Rarities.List[#Rarities.List].Id
+	for index = 1, count do
 		local part = rollPart(player, data, wreckVehicleId)
 		local uid = InventoryService.AddPart(player, part)
 		if uid then
-			revealed:FireClient(player, {
-				Uid = uid,
-				ItemId = part.ItemId,
-				Rarity = part.Rarity,
-				Condition = part.Condition,
-				HiddenFault = false,
-			})
+			-- Stagger multi-part wreck reveals so each card is readable
+			task.delay((index - 1) * 0.6, function()
+				revealed:FireClient(player, {
+					Uid = uid,
+					ItemId = part.ItemId,
+					Rarity = part.Rarity,
+					Condition = part.Condition,
+					HiddenFault = false,
+				}, source.Position)
+			end)
+			if part.Rarity == legendaryId then
+				-- Fixed template, no player-written text (section 6.5)
+				announced:FireAllClients(player.DisplayName, part.ItemId)
+			end
 		end
 	end
+	AnalyticsService.Onboarding(player, "FirstPileSearched")
 
 	perSource[player] = now
-		+ if isWreck
-			then Economy.WRECK_RESPAWN
-			else rng:NextNumber(Economy.PILE_RESPAWN_MIN, Economy.PILE_RESPAWN_MAX)
+		+ if isWreck then Economy.WRECK_RESPAWN else rng:NextNumber(Economy.PILE_RESPAWN_MIN, Economy.PILE_RESPAWN_MAX)
 end
 
 local function setupSource(instance: Instance)

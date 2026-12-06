@@ -4,7 +4,7 @@
   Purpose:  Projects on lifts, part sockets, fitting/removing parts, and selling.
             The sale price is calculated here, on the server only.
   Doc:      Development guideline, section 4.2 (Building vehicles), 4.4 (Selling), 4.1 step 6 (first project)
-  Uses:     DataService, InventoryService, EconomyService, LootRoll, RateLimiter, PriceFormula,
+  Uses:     DataService, InventoryService, EconomyService, LootRoll, Progression, RateLimiter, PriceFormula,
             Config/Vehicles, Config/Items, Config/Economy, Config/Rarities
   Used by:  GarageService (new lifts), ScavengeService (missing sockets), ClientStateService
   Remotes:  Vehicle_FitPart, Vehicle_RemovePart, Vehicle_Sell
@@ -23,11 +23,13 @@ local Types = require(Shared.Types)
 
 local Lib = script.Parent.Parent.Lib
 local LootRoll = require(Lib.LootRoll)
+local Progression = require(Lib.Progression)
 local RateLimiter = require(Lib.RateLimiter)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 local EconomyService = require(script.Parent.EconomyService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local rng = Random.new()
 
@@ -40,7 +42,9 @@ local function isNewPlayer(data: Types.PlayerData): boolean
 end
 
 -- Makes sure every unlocked lift has a project. Gives a brand-new player the starter hatchback
--- with 4 Used parts fitted (section 4.1 step 6).
+-- with 4 Used parts fitted (section 4.1 step 6). New projects use the most valuable unlocked
+-- class (pickup once the player has Garage Lv 3 and a Flatbed); a project with nothing fitted
+-- yet switches to that class too.
 function VehicleService.EnsureProjects(player: Player)
 	local data = DataService.Get(player)
 	if not data then
@@ -48,11 +52,16 @@ function VehicleService.EnsureProjects(player: Player)
 	end
 	local giveStarter = isNewPlayer(data)
 	local lifts = Economy.GarageLevels[data.GarageLevel].Lifts
+	local defaultVehicle = if giveStarter then Vehicles.STARTER_VEHICLE_ID else Progression.DefaultProjectVehicle(data)
 
 	for lift = 1, lifts do
 		local key = tostring(lift)
-		if not data.Projects[key] then
-			local project: Types.Project = { VehicleId = Vehicles.STARTER_VEHICLE_ID, Sockets = {} }
+		local existing = data.Projects[key]
+		if existing and existing.VehicleId ~= defaultVehicle and next(existing.Sockets) == nil then
+			existing.VehicleId = defaultVehicle
+		end
+		if not existing then
+			local project: Types.Project = { VehicleId = defaultVehicle, Sockets = {} }
 			data.Projects[key] = project
 			if giveStarter and lift == 1 then
 				for _, socket in Economy.STARTER_FITTED_SOCKETS do
@@ -148,6 +157,7 @@ function VehicleService.FitPart(player: Player, lift: string, socket: string, ui
 	-- Swapping returns the old part to storage; net storage use is unchanged.
 	project.Sockets[socket] = uid
 	DataService.MarkChanged(player)
+	AnalyticsService.Onboarding(player, "FirstPartFitted")
 	return true
 end
 
@@ -184,6 +194,7 @@ function VehicleService.Sell(player: Player, lift: string): (boolean, string?)
 	data.Projects[lift] = nil
 	EconomyService.AddCash(player, price.Total, `VehicleSale_{project.VehicleId}`)
 	VehicleService.EnsureProjects(player)
+	AnalyticsService.Onboarding(player, "FirstVehicleSold")
 	return true, `Sold for ${price.Total}`
 end
 

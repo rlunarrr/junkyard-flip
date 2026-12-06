@@ -7,7 +7,7 @@
             Fitting a different part while driving updates the car's stats live.
   Doc:      Development guideline, section 4.4 (Selling, keeping and test drives), 4.5, 13 (Security)
   Uses:     DataService, ClientStateService, RateLimiter, ChassisBuilder, VehicleStats,
-            Config/Driving, Config/Vehicles
+            Config/Driving, Config/Vehicles, Config/Tools
   Used by:  DragStripService (GetCar)
   Remotes:  Drive_Spawn, Drive_Return, Drive_Flip
   Studio:   Workspace/Vehicles/Car_<UserId>; spawn pads are parts tagged DriveSpawn with a
@@ -22,6 +22,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local Driving = require(Shared.Config.Driving)
 local Vehicles = require(Shared.Config.Vehicles)
+local Tools = require(Shared.Config.Tools)
 local VehicleStats = require(Shared.VehicleStats)
 local Remotes = require(Shared.Remotes)
 
@@ -157,6 +158,11 @@ function DriveService.Spawn(player: Player, lift: string): (boolean, string?)
 
 	local model = ChassisBuilder.Build(project.VehicleId, player.UserId, findSpawn(player))
 	model:SetAttribute("Lift", lift)
+	local paint = project.Paint and Tools.PaintById[project.Paint]
+	if paint then -- the paint job shows on the test-drive car too
+		(model:FindFirstChild("Body") :: BasePart).Color = paint.Color;
+		(model:FindFirstChild("Cabin") :: BasePart).Color = paint.Color
+	end
 	ChassisBuilder.Apply(model, params, stats)
 	model.Parent = vehiclesFolder()
 	ChassisBuilder.Release(model)

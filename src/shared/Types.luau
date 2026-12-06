@@ -17,6 +17,7 @@ export type PartInstance = {
 export type Project = {
 	VehicleId: string,
 	Sockets: { [string]: string }, -- [socket] = part uid
+	Paint: string?, -- Config/Tools paint colour id; cosmetic only
 }
 
 export type PlayerData = {
@@ -56,23 +57,44 @@ export type PriceBreakdown = {
 }
 
 -- What the server sends to ONE client about that client only (section 13: no private data of others)
-export type ClientPart = PartInstance & { Uid: string, FittedTo: string? }
+export type ClientPart = PartInstance & {
+	Uid: string,
+	FittedTo: string?,
+	ScrapValue: number?,
+	RepairCost: number?, -- set only when the player can repair this part right now (bench owned, under 60%)
+}
 
 export type ClientProject = {
 	Lift: string,
 	VehicleId: string,
 	Sockets: { [string]: string },
 	Price: PriceBreakdown,
+	Paint: string?,
+}
+
+-- One row in the Upgrades panel: garage level, tow truck or tool.
+export type ShopOffer = {
+	Kind: string, -- "Garage" | "TowTruck" | "Tool"
+	Id: string, -- "garage_lv3", tow truck id or tool id
+	Name: string,
+	Cost: number,
+	Unlocks: string,
+	Status: string, -- "Owned" | "Available" | "Locked"
+	LockedReason: string?,
 }
 
 export type ClientState = {
 	Cash: number,
 	GarageLevel: number,
-	NextUpgradeCost: number?, -- nil when at the graybox max
+	NextUpgradeCost: number?, -- nil when at MAX_GARAGE_LEVEL
+	TowTruckTier: number,
+	CanPaint: boolean, -- owns the paint booth
+	Offers: { ShopOffer },
 	StorageUsed: number,
 	StorageCap: number,
 	Parts: { ClientPart },
 	Projects: { ClientProject },
+	Onboarding: string?, -- "Search" | "Fit" | "Sell" until the first sale, then nil
 	GameVersion: string,
 }
 

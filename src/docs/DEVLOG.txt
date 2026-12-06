@@ -12,49 +12,69 @@ Last updated: 2026-12-06   Game version: 0.1.0-graybox
 [SESSIONS]    Every work session, newest first
 
 Systems by keyword        Doc section   State    Details
-  Project setup ......... 2             NOW      SYSTEM_MAP: PROJECT SETUP
-  Graybox world ......... Investment    NOW      SYSTEM_MAP: GRAYBOX WORLD
-  Data saving ........... 3             NOW      SYSTEM_MAP: DATA  (Mock store in graybox)
-  Economy ............... 3             NOW      SYSTEM_MAP: ECONOMY
-  Price formula ......... 3             NOW      SYSTEM_MAP: PRICE FORMULA
-  Inventory ............. 3, 4.1        NOW      SYSTEM_MAP: INVENTORY
-  Scavenging ............ 4.1           NOW      SYSTEM_MAP: SCAVENGING
-  Building / selling .... 4.2, 4.4      NOW      SYSTEM_MAP: VEHICLES / BUILDING / SELLING
-  Garage levels ......... 5.2           NOW      SYSTEM_MAP: GARAGE
-  Driving and stats ..... 4.5           NOW      SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
-  Drag strip ............ 4.5, 5.5      NOW      SYSTEM_MAP: DRAG STRIP (stage B)
-  Repair ................ 4.3           LATER
+  Project setup ......... 2             DONE     SYSTEM_MAP: PROJECT SETUP
+  Graybox world ......... Investment    TEST     SYSTEM_MAP: GRAYBOX WORLD
+  Data saving ........... 3             TEST     SYSTEM_MAP: DATA  (Mock store in graybox)
+  Economy ............... 3             TEST     SYSTEM_MAP: ECONOMY
+  Price formula ......... 3             TEST     SYSTEM_MAP: PRICE FORMULA
+  Inventory ............. 3, 4.1        TEST     SYSTEM_MAP: INVENTORY
+  Scavenging ............ 4.1           TEST     SYSTEM_MAP: SCAVENGING
+  Building / selling .... 4.2, 4.4      TEST     SYSTEM_MAP: VEHICLES / BUILDING / SELLING
+  Garage levels 1-5 ..... 5.2           TEST     SYSTEM_MAP: GARAGE
+  Upgrades / cash sinks . 3, 5.2-5.4    TEST     SYSTEM_MAP: UPGRADES / CASH SINKS
+  Pickup class .......... 8.3           TEST     SYSTEM_MAP: UPGRADES / CASH SINKS
+  Onboarding ............ 4.1, 10.3     TEST     SYSTEM_MAP: ONBOARDING
+  Reveal effects ........ 11.1          TEST     SYSTEM_MAP: REVEAL EFFECTS
+  Analytics / timer ..... 15.1          TEST     SYSTEM_MAP: ANALYTICS / PLAYTEST TIMER
+  Driving and stats ..... 4.5           TEST     SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
+  Drag strip ............ 4.5, 5.5      TEST     SYSTEM_MAP: DRAG STRIP (stage B)
+  Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
   Build mode ............ 5.3           LATER    (after prototype passes)
   Crew Boost ............ 6.1           LATER
   Heavy Hauls ........... 6.2           LATER
 
+TEST = code complete, waiting for a Studio playtest before it counts as DONE.
+
 === [STATUS] ===
-Phase 0 of 10: prototype stage A (graybox). Skeleton code written for the full 5-minute loop:
-search -> fit -> sell -> Garage Lv 2. Not yet playtested.
+Phase 0 of 10: prototype stage A (graybox). Every stage A feature is written; the full
+5-minute loop (search -> fit -> sell -> Garage Lv 2) plus onboarding guide, reveal effects,
+scrap and the playtest timer. Waiting for a Studio playtest.
 
 === [NOW] ===
-Subsystem:   Prototype stage A, first playtest in Studio
-Done:        Project skeleton, configs with tuned numbers, all stage A services, debug HUD,
-             loot/price tests
-Left:        Press Play in Studio; check Output for "[Tests] Loot and price tests passed";
-             time the first sale (target under 60 s)
+Subsystem:   Prototype stage A, Studio playtest
+Done:        All stage A code; rojo build passes; StyLua formatted
+Left:        Play in Studio; check Output for "[Tests] Loot and price tests passed" and the
+             "[Playtest]" lines; first sale should be under 60 s
 Stopped at:  Nothing half-written
-Branch:      main (no remote yet)
+Branch:      main
 
 === [NEXT] ===
 1. Studio playtest of stage A; fix anything that breaks
-2. Time the first sale and Garage Lv 2 against the targets (60 s, ~5 min)
-3. Playtest with 5 new players; check the go criteria (Investment section)
+2. Run the prototype test: 5 new players, watch silently, note "[Playtest]" times
+3. Go criteria (Investment): 4/5 first sale under 60 s, 3/5 past 10 min, 3/5 would play again
 4. If it passes: prototype stage B, racing-template hatchback with part-based stats + drag strip
-5. Then version 1, starting with turning saving on (Config/Game.SAVING_ENABLED) in a published place
+5. If it fails: shorten time to first sale / first rare part, re-test
 
 === [BLOCKED] ===
 (none)
 
 === [DONE] ===
-2026-12-06  Project skeleton (doc 2)     Done-when tests: not run yet
+2026-12-06  Project skeleton (doc 2)     rojo build OK, Studio sync tested by owner
 
 === [DECISIONS] ===
+2026-12-06  Garage Lv 3-5, Flatbed, Heavy wrecker and the pickup are in the graybox now, with the
+            tuned sim costs. The plan lists the wrecker for month 3; it is buyable here because
+            the sim counts it as the $25,000 sink between Lv 4 and Lv 5 (Config/Economy
+            TowTrucks[3].Enabled turns it off).
+2026-12-06  Pickup projects need Garage Lv 3 AND the Flatbed (sim assumption). New projects use the
+            most valuable unlocked class; a project with nothing fitted switches automatically.
+            Random pile drops only roll unlocked classes.
+2026-12-06  Pickup part names beyond the plan's V6/V8, off-road tyres and lift kit, and all pickup
+            part BaseValues, are guesses (hatchback x ~1.4).
+2026-12-06  Work pieces (repair bench Lv 2 $500, paint booth Lv 4 $6,000) are bought into
+            BuildInventory and work at once; build mode will make players place them. Prices,
+            repair cost (1% of base x rarity mult) and paint job ($200) are guesses.
+2026-12-06  Cash paint is plain colours only, so Robux paints/wraps/neon (section 12) stay premium.
 2026-12-06  Saving: ProfileStore via Wally (lm-loleris/profilestore@1.0.3), but the graybox uses
             ProfileStore's Mock store (SAVING_ENABLED = false), because stage A has "no saving".
 2026-12-06  Projects are keyed by lift number as a STRING ("1", "2") so DataStore never sees a
@@ -68,6 +88,12 @@ Branch:      main (no remote yet)
             could fire to trigger a loot roll.
 2026-12-06  Graybox storage = Config/Economy StorageCap (20 at Lv 1, 40 at Lv 2). Shelves replace this
             in build mode. Lv 3-5 storage caps are placeholders.
+2026-12-06  Scrapping a loose part pays BaseValue x PartScore x 0.25 (SCRAP_PART_FRACTION). The plan
+            names a scrap button but no value; this is a starting number to tune.
+2026-12-06  Wrecks give 2-3 rolled parts for their vehicle type instead of letting the player pick
+            from the wreck's sockets. Picking is a version 1 polish item.
+2026-12-06  The plan's AnalyticsService module doubles as the playtest timer: every onboarding funnel
+            step prints "[Playtest] <name>: <step> at <n> s" in Output.
 
 2026-12-06  Stage B chassis: graybox car built in code (ChassisBuilder) with Roblox constraints, not the
             Racing template yet. Reason: the template can't be pulled into Rojo from the cloud, and the
@@ -83,6 +109,11 @@ Branch:      main (no remote yet)
 (none yet)
 
 === [SESSIONS] ===
-2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback, 2-lane drag strip, tests.
+2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback and pickup, 2-lane drag strip, tests.
             Not yet driven in Studio (written in the cloud); see the PR's Studio checklist.
+2026-12-06  Garage Lv 3-5, tow trucks, pickup class, repair bench + quick repair, paint booth +
+            paint jobs, Upgrades panel, ProgressionTests. Checked offline (tests run under Lune,
+            luau-lsp strict analyze); not yet played in Studio.
+2026-12-06  Stage A polish: playtest timer + onboarding funnel, onboarding guide, reveal effects
+            and Legendary announcement, scrap from storage, cash count-up. Git initialised.
 2026-12-06  Project skeleton set up from the plan (Rojo, Wally, configs, stage A services, docs).

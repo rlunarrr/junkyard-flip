@@ -1,11 +1,13 @@
 --!strict
 --[[
   GarageService
-  Purpose:  Plots, lifts and garage upgrades. In the graybox a fixed 2-lift pad stands in for
-            build mode: lift 1 is open, lift 2 opens at Garage Lv 2 ($750, also doubles storage).
-            Project cars are grey boxes whose 6 socket cubes take the fitted part's rarity colour.
+  Purpose:  Plots, lifts and garage upgrades (Lv 1-5). In the graybox a fixed 5-lift pad stands in
+            for build mode: lift N opens at Garage Lv N (costs in Config/Economy.GarageLevels).
+            Project cars are boxes (grey hatchback, tan pickup, or their paint colour) whose 6 socket
+            cubes take the fitted part's rarity colour.
   Doc:      Development guideline, section 5.1 (plots), 5.2 (Garage levels); Investment (stage A)
-  Uses:     DataService, EconomyService, VehicleService, RateLimiter, Config/Economy, Config/Rarities, Config/Vehicles
+  Uses:     DataService, EconomyService, VehicleService, Progression, RateLimiter, Config/Economy,
+            Config/Rarities, Config/Vehicles, Config/Tools
   Used by:  nothing
   Remotes:  Garage_Upgrade
   Studio:   Workspace/Zones/Garages (tag: GaragePlot); each owned plot gets a Garage_<UserId> model
@@ -19,19 +21,40 @@ local Shared = ReplicatedStorage.Shared
 local Economy = require(Shared.Config.Economy)
 local Rarities = require(Shared.Config.Rarities)
 local Vehicles = require(Shared.Config.Vehicles)
+local Tools = require(Shared.Config.Tools)
 local Remotes = require(Shared.Remotes)
 local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
+local Progression = require(script.Parent.Parent.Lib.Progression)
 
 local DataService = require(script.Parent.DataService)
 local EconomyService = require(script.Parent.EconomyService)
 local VehicleService = require(script.Parent.VehicleService)
+local AnalyticsService = require(script.Parent.AnalyticsService)
 
 local PLOT_TAG = "GaragePlot"
-local GRAYBOX_LIFTS = 2
-local LIFT_SPACING = 24
+local GRAYBOX_LIFTS = 5 -- one per garage level; the 60-stud graybox pad fits 3 + 2
+local LIFTS_PER_ROW = 3
+local LIFT_SPACING = 18 -- x, between lift centres
+local ROW_SPACING = 20 -- z, between the two rows
 local EMPTY_SOCKET_COLOR = Color3.fromRGB(60, 60, 60)
 local LOCKED_LIFT_COLOR = Color3.fromRGB(120, 50, 50)
 local OPEN_LIFT_COLOR = Color3.fromRGB(230, 190, 40) -- yellow safety colour
+-- Unpainted body colour per vehicle class, so a pickup is easy to tell from a hatchback
+local BODY_COLORS: { [string]: Color3 } = {
+	car_hatch = Color3.fromRGB(200, 200, 200),
+	car_pickup = Color3.fromRGB(190, 160, 110),
+}
+local DEFAULT_BODY_COLOR = Color3.fromRGB(200, 200, 200)
+
+-- Lift centre relative to the top of the plot: lifts 1-3 in the back row, 4-5 in the front row.
+local function liftOffset(lift: number): CFrame
+	local row = math.floor((lift - 1) / LIFTS_PER_ROW)
+	local column = (lift - 1) % LIFTS_PER_ROW
+	local inRow = math.min(LIFTS_PER_ROW, GRAYBOX_LIFTS - row * LIFTS_PER_ROW)
+	local x = (column - (inRow - 1) / 2) * LIFT_SPACING
+	local z = (row - 0.5) * ROW_SPACING + 2 -- +2 keeps the back row clear of the owner sign
+	return CFrame.new(x, 0.3, z)
+end
 
 type Garage = { Plot: BasePart, Model: Model }
 local garages: { [Player]: Garage } = {}
@@ -83,17 +106,24 @@ local function buildGarage(player: Player, plot: BasePart): Model
 	model.Name = `Garage_{player.UserId}`
 	local top = plot.CFrame * CFrame.new(0, plot.Size.Y / 2, 0)
 
-	local sign = block("Sign_Owner", Vector3.new(10, 0.5, 2), top * CFrame.new(0, 0.25, -plot.Size.Z / 2 + 3), Color3.fromRGB(40, 40, 60), model)
+	local sign = block(
+		"Sign_Owner",
+		Vector3.new(10, 0.5, 2),
+		top * CFrame.new(0, 0.25, -plot.Size.Z / 2 + 3),
+		Color3.fromRGB(40, 40, 60),
+		model
+	)
 	label(sign, "OwnerLabel", `{player.DisplayName}'s Garage`)
 
 	for lift = 1, GRAYBOX_LIFTS do
-		local liftCFrame = top * CFrame.new((lift - 1.5) * LIFT_SPACING, 0.3, 0)
+		local liftCFrame = top * liftOffset(lift)
 		local liftPart = block(`Lift_{lift}`, Vector3.new(9, 0.6, 17), liftCFrame, OPEN_LIFT_COLOR, model)
 		label(liftPart, "LiftLabel", "")
 
 		local car = Instance.new("Model")
 		car.Name = `ProjectCar_Lift_{lift}`
-		local body = block("Body", Vector3.new(7, 3, 15), liftCFrame * CFrame.new(0, 1.8, 0), Color3.fromRGB(200, 200, 200), car)
+		local body =
+			block("Body", Vector3.new(7, 3, 15), liftCFrame * CFrame.new(0, 1.8, 0), Color3.fromRGB(200, 200, 200), car)
 		car.PrimaryPart = body
 		local sockets = Vehicles.ById[Vehicles.STARTER_VEHICLE_ID].Sockets
 		for index, socket in sockets do
@@ -136,6 +166,11 @@ function GarageService.Refresh(player: Player)
 			if child:IsA("BasePart") then
 				child.Transparency = if unlocked and project then 0 else 1
 			end
+		end
+		local body = car:FindFirstChild("Body") :: BasePart?
+		if body and project then
+			local paint = project.Paint and Tools.PaintById[project.Paint]
+			body.Color = if paint then paint.Color else (BODY_COLORS[project.VehicleId] or DEFAULT_BODY_COLOR)
 		end
 
 		if not unlocked then
@@ -187,9 +222,9 @@ function GarageService.Upgrade(player: Player): (boolean, string?)
 	if not data then
 		return false, "Still loading"
 	end
-	local nextLevel = Economy.GarageLevels[data.GarageLevel + 1]
-	if not nextLevel or nextLevel.Level > Economy.GRAYBOX_MAX_GARAGE_LEVEL then
-		return false, "Max level for this build"
+	local nextLevel, reason = Progression.CheckGarageUpgrade(data)
+	if not nextLevel then
+		return false, reason
 	end
 	if not EconomyService.TrySpend(player, nextLevel.Cost, `GarageUpgrade_Lv{nextLevel.Level}`) then
 		return false, `Need ${nextLevel.Cost}`
@@ -197,7 +232,9 @@ function GarageService.Upgrade(player: Player): (boolean, string?)
 	data.GarageLevel = nextLevel.Level
 	VehicleService.EnsureProjects(player)
 	DataService.MarkChanged(player)
-	return true, `Garage Lv {nextLevel.Level}!`
+	AnalyticsService.Onboarding(player, "FirstUpgrade")
+	AnalyticsService.Milestone(player, `Garage Lv {nextLevel.Level}`)
+	return true, `Garage Lv {nextLevel.Level}! {nextLevel.Unlocks}`
 end
 
 function GarageService.Init() end

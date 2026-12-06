@@ -17,7 +17,9 @@ local FOLDER_NAME = "Remotes"
 -- Server -> client
 local EVENTS = {
 	Data_StateChanged = "Data_StateChanged", -- (state: ClientState)
-	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart)
+	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart, sourcePosition: Vector3)
+	Scavenge_LegendaryAnnounced = "Scavenge_LegendaryAnnounced", -- (finderName: string, itemId: string) to ALL
+	Economy_CashEarned = "Economy_CashEarned", -- (amount: number, reason: string)
 	UI_Toast = "UI_Toast", -- (message: string)
 	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
 }
@@ -29,6 +31,11 @@ local FUNCTIONS = {
 	Vehicle_RemovePart = "Vehicle_RemovePart", -- (lift: string, socket: string) -> (ok, message?)
 	Vehicle_Sell = "Vehicle_Sell", -- (lift: string) -> (ok, message?)
 	Garage_Upgrade = "Garage_Upgrade", -- () -> (ok, message?)
+	Inventory_ScrapPart = "Inventory_ScrapPart", -- (uid: string) -> (ok, message?)
+	Upgrade_BuyTowTruck = "Upgrade_BuyTowTruck", -- (tier: number) -> (ok, message?)
+	Upgrade_BuyTool = "Upgrade_BuyTool", -- (toolId: string) -> (ok, message?)
+	Upgrade_PaintProject = "Upgrade_PaintProject", -- (lift: string, colourId: string) -> (ok, message?)
+	Repair_Part = "Repair_Part", -- (uid: string) -> (ok, message?)
 	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
 	Drive_Return = "Drive_Return", -- () -> (ok, message?)
 	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
