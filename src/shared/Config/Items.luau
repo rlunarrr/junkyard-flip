@@ -2,10 +2,13 @@
 --[[
   Config/Items
   Purpose:  Every part type: id, name, socket, vehicle class, tier, brand, base value.
-  Doc:      Development guideline, section 8.2 Hatchback (and 8.3 Pickup later)
+  Doc:      Development guideline, section 8.2 Hatchback, 8.3 Pickup
   Uses:     nothing
   Used by:  LootRoll, PriceFormula, VehicleService, InventoryService, UIController
-  Notes:    Graybox = hatchback only, 6 sockets x 2 part types (basic, upgraded).
+  Notes:    Hatchback and pickup, 6 sockets x 2 part types (basic, upgraded) each = 24 part types.
+            Pickup names follow 8.3 where it names them (V6 -> V8, off-road tyres, lift kit); the
+            other pickup names, brands and BaseValues are GUESSES (hatchback values x ~1.4).
+            The pickup's optional tow-hitch socket is not here yet.
             Rarity is a property of the part instance, never a separate item.
             BaseValue is for display/sorting; the sale price comes from PriceFormula.
             Driving stats per part are added in prototype stage B (section 4.5).
@@ -130,6 +133,115 @@ local List: { Item } = {
 		Tier = "Upgraded",
 		Brand = "Nordlys",
 		BaseValue = 80,
+	},
+	-- Pickup (section 8.3). Unlocks at garage Lv 3 with a Flatbed.
+	{
+		Id = "pickup_engine_v6",
+		DisplayName = "3.6 V6",
+		Socket = "Engine",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Ironhide",
+		BaseValue = 170,
+	},
+	{
+		Id = "pickup_engine_v8",
+		DisplayName = "5.0 V8",
+		Socket = "Engine",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Vortex",
+		BaseValue = 280,
+	},
+	{
+		Id = "pickup_gearbox_5spd",
+		DisplayName = "5-Speed Manual",
+		Socket = "Gearbox",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Ironhide",
+		BaseValue = 100,
+	},
+	{
+		Id = "pickup_gearbox_auto",
+		DisplayName = "6-Speed Heavy-Duty Auto",
+		Socket = "Gearbox",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Nordlys",
+		BaseValue = 170,
+	},
+	{
+		Id = "pickup_wheels_steel",
+		DisplayName = "Steel Work Wheels",
+		Socket = "Wheels",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Bolt & Co",
+		BaseValue = 85,
+	},
+	{
+		Id = "pickup_wheels_offroad",
+		DisplayName = "Off-Road Tyres",
+		Socket = "Wheels",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Kestrel",
+		BaseValue = 155,
+	},
+	{
+		Id = "pickup_susp_leaf",
+		DisplayName = "Leaf Springs",
+		Socket = "Suspension",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Bolt & Co",
+		BaseValue = 70,
+	},
+	{
+		Id = "pickup_susp_liftkit",
+		DisplayName = "Lift Kit",
+		Socket = "Suspension",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Kestrel",
+		BaseValue = 140,
+	},
+	{
+		Id = "pickup_exhaust_single",
+		DisplayName = "Dented Tailpipe",
+		Socket = "Exhaust",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Bolt & Co",
+		BaseValue = 40,
+	},
+	{
+		Id = "pickup_exhaust_stack",
+		DisplayName = "Side-Exit Stack",
+		Socket = "Exhaust",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Vortex",
+		BaseValue = 100,
+	},
+	{
+		Id = "pickup_radiator_stock",
+		DisplayName = "Stock Radiator",
+		Socket = "Radiator",
+		VehicleId = "car_pickup",
+		Tier = "Basic",
+		Brand = "Ironhide",
+		BaseValue = 40,
+	},
+	{
+		Id = "pickup_radiator_hd",
+		DisplayName = "Heavy-Duty Radiator",
+		Socket = "Radiator",
+		VehicleId = "car_pickup",
+		Tier = "Upgraded",
+		Brand = "Nordlys",
+		BaseValue = 110,
 	},
 }
 

@@ -1,13 +1,17 @@
 --!strict
 --[[
   UIController
-  Purpose:  Graybox HUD: cash, storage, garage upgrade, the build panel (sockets, fit panel with
-            price preview, Sell), part reveal cards and toasts. Plain and functional on purpose;
+  Purpose:  Graybox HUD: cash, storage, garage upgrade, the Upgrades panel (garage levels, tow
+            trucks, tools), the build panel (sockets, fit panel with price preview, repair, paint,
+            Sell), part reveal cards and toasts. Plain and functional on purpose;
             the styled UI kit comes after the prototype passes (section 10).
-  Doc:      Development guideline, section 4.2 (Building vehicles), 4.4 (Selling), 10.2 (HUD layout)
-  Uses:     StateController, Remotes, PriceFormula, Config/Items, Config/Rarities, Config/Vehicles
+  Doc:      Development guideline, section 4.2 (Building vehicles), 4.3 (Repair), 4.4 (Selling),
+            5.2 (Garage levels), 5.4 (Tow trucks), 10.2 (HUD layout)
+  Uses:     StateController, Remotes, PriceFormula, Config/Items, Config/Rarities, Config/Vehicles,
+            Config/Economy, Config/Tools
   Used by:  Client bootstrap
-  UI:       PlayerGui/HUD/{CashPanel, GarageButton, StorageButton, BuildPanel, StoragePanel,
+  UI:       PlayerGui/HUD/{CashPanel, GarageButton, StorageButton, UpgradesButton, BuildPanel,
+            StoragePanel, UpgradesPanel,
             PartPicker, RevealCard, Toast, CashEarnedFloat}
 ]]
 
@@ -20,6 +24,8 @@ local Shared = ReplicatedStorage.Shared
 local Items = require(Shared.Config.Items)
 local Rarities = require(Shared.Config.Rarities)
 local Vehicles = require(Shared.Config.Vehicles)
+local Economy = require(Shared.Config.Economy)
+local Tools = require(Shared.Config.Tools)
 local PriceFormula = require(Shared.PriceFormula)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -30,6 +36,7 @@ local GREEN = Color3.fromRGB(60, 170, 80)
 local BLUE = Color3.fromRGB(60, 110, 200)
 local RED = Color3.fromRGB(190, 60, 60)
 local GREY = Color3.fromRGB(90, 90, 90)
+local ORANGE = Color3.fromRGB(210, 130, 40)
 local FIT_READY = Color3.fromRGB(40, 120, 60)
 local CASH_COUNT_SECONDS = 0.6
 local FLOAT_SECONDS = 1.2
@@ -45,6 +52,7 @@ local upgradeButton: TextButton
 local versionLabel: TextLabel
 local buildPanel: ScrollingFrame
 local storagePanel: ScrollingFrame
+local upgradesPanel: ScrollingFrame
 local cashValue: NumberValue
 local picker: Frame
 local pickerList: ScrollingFrame
@@ -161,6 +169,15 @@ local function openPicker(project: Types.ClientProject, socket: string)
 
 	local fittedUid = project.Sockets[socket]
 	if fittedUid then
+		local fittedPart = findPart(state, fittedUid)
+		if fittedPart and fittedPart.RepairCost then
+			button("RepairButton", `Repair fitted part  ${fittedPart.RepairCost}`, ORANGE, pickerList).Activated:Connect(
+				function()
+					request(Remotes.Functions.Repair_Part, fittedUid)
+					closePicker()
+				end
+			)
+		end
 		button("RemoveButton", "Remove fitted part", RED, pickerList).Activated:Connect(function()
 			request(Remotes.Functions.Vehicle_RemovePart, project.Lift, socket)
 			closePicker()
@@ -200,6 +217,35 @@ local function openPicker(project: Types.ClientProject, socket: string)
 		row.TextSize = 14
 		row.Activated:Connect(function()
 			request(Remotes.Functions.Vehicle_FitPart, project.Lift, socket, part.Uid)
+			closePicker()
+		end)
+	end
+	picker.Visible = true
+end
+
+local function clearPicker()
+	for _, child in pickerList:GetChildren() do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+end
+
+-- Paint booth: one button per cash colour (section 5.2 Lv 4)
+local function openPaintPicker(project: Types.ClientProject)
+	clearPicker()
+	pickerTitle.Text = `Lift {project.Lift} · Paint  ${Tools.PAINT_JOB_COST}`
+	for _, colour in Tools.PaintColours do
+		local current = project.Paint == colour.Id
+		local row = button(
+			`Paint_{colour.Id}`,
+			if current then `{colour.Name} (current)` else colour.Name,
+			colour.Color,
+			pickerList
+		)
+		row.TextStrokeTransparency = 0.2
+		row.Activated:Connect(function()
+			request(Remotes.Functions.Upgrade_PaintProject, project.Lift, colour.Id)
 			closePicker()
 		end)
 	end
@@ -268,6 +314,14 @@ local function renderBuildPanel(state: Types.ClientState)
 		)
 		breakdown.Size = UDim2.new(1, 0, 0, 22)
 
+		if state.CanPaint then
+			button(`PaintButton_{project.Lift}`, `Paint  ${Tools.PAINT_JOB_COST}`, ORANGE, buildPanel).Activated:Connect(
+				function()
+					openPaintPicker(project)
+				end
+			)
+		end
+
 		if p.Complete then
 			button(`SellButton_{project.Lift}`, `SELL  ${p.Total}`, GREEN, buildPanel).Activated:Connect(function()
 				request(Remotes.Functions.Vehicle_Sell, project.Lift)
@@ -317,6 +371,74 @@ local function renderStoragePanel(state: Types.ClientState)
 		row.Activated:Connect(function()
 			request(Remotes.Functions.Inventory_ScrapPart, part.Uid)
 		end)
+		if part.RepairCost then
+			local repairButton =
+				button(`RepairButton_{part.Uid}`, `  ↳ Repair this part  ${part.RepairCost}`, ORANGE, storagePanel)
+			repairButton.TextSize = 14
+			repairButton.Activated:Connect(function()
+				request(Remotes.Functions.Repair_Part, part.Uid)
+			end)
+		end
+	end
+end
+
+-- Upgrades panel: garage levels, tow trucks and tools, with what each unlocks (section 5.2, 5.4)
+local OFFER_SECTIONS = {
+	{ Kind = "Garage", Title = "Garage levels" },
+	{ Kind = "TowTruck", Title = "Tow trucks" },
+	{ Kind = "Tool", Title = "Work pieces" },
+}
+
+local function buyOffer(offer: Types.ShopOffer)
+	if offer.Kind == "Garage" then
+		request(Remotes.Functions.Garage_Upgrade)
+	elseif offer.Kind == "TowTruck" then
+		for _, truck in Economy.TowTrucks do
+			if truck.Id == offer.Id then
+				request(Remotes.Functions.Upgrade_BuyTowTruck, truck.Tier)
+			end
+		end
+	elseif offer.Kind == "Tool" then
+		request(Remotes.Functions.Upgrade_BuyTool, offer.Id)
+	end
+end
+
+local function renderUpgradesPanel(state: Types.ClientState)
+	for _, child in upgradesPanel:GetChildren() do
+		if child:IsA("GuiObject") then
+			child:Destroy()
+		end
+	end
+	for _, section in OFFER_SECTIONS do
+		local header = create("TextLabel", textProps(section.Title, 20), upgradesPanel)
+		header.Size = UDim2.new(1, 0, 0, 28)
+		for _, offer in state.Offers do
+			if offer.Kind ~= section.Kind then
+				continue
+			end
+			local affordable = state.Cash >= offer.Cost
+			local text, color
+			if offer.Status == "Owned" then
+				text, color = `✓ {offer.Name}`, PANEL_COLOR
+			elseif offer.Status == "Available" then
+				text, color = `{offer.Name}  ${offer.Cost}`, if affordable then GREEN else GREY
+			else
+				text, color = `🔒 {offer.Name}  ${offer.Cost}  ({offer.LockedReason or "Locked"})`, PANEL_COLOR
+			end
+			local row = button(`Offer_{offer.Id}`, text, color, upgradesPanel)
+			row.TextSize = 15
+			row.TextXAlignment = Enum.TextXAlignment.Left
+			if offer.Status ~= "Available" then
+				row.TextTransparency = 0.35
+			else
+				row.Activated:Connect(function()
+					buyOffer(offer)
+				end)
+			end
+			local detail = create("TextLabel", textProps(`   {offer.Unlocks}`, 13), upgradesPanel)
+			detail.Size = UDim2.new(1, 0, 0, 18)
+			detail.TextTransparency = 0.3
+		end
 	end
 end
 
@@ -341,6 +463,7 @@ local function render(state: Types.ClientState)
 	TweenService:Create(cashValue, TweenInfo.new(CASH_COUNT_SECONDS, Enum.EasingStyle.Quad), { Value = state.Cash })
 		:Play()
 	renderStoragePanel(state)
+	renderUpgradesPanel(state)
 	storageLabel.Text = `Garage Lv {state.GarageLevel} · Storage {state.StorageUsed}/{state.StorageCap}`
 	if state.NextUpgradeCost then
 		upgradeButton.Visible = true
@@ -457,15 +580,32 @@ local function buildGui()
 	storagePanel.Visible = false
 	storagePanel.Parent = gui
 
-	garageButton.Activated:Connect(function()
-		buildPanel.Visible = not buildPanel.Visible
-		storagePanel.Visible = false
+	-- Upgrades panel: garage levels, tow trucks, work pieces
+	local upgradesButton = button("UpgradesButton", "Upgrades", BLUE, gui)
+	upgradesButton.Position = UDim2.fromOffset(8, 266)
+	upgradesButton.Size = UDim2.fromOffset(120, 44)
+	upgradesPanel = buildPanel:Clone()
+	upgradesPanel.Name = "UpgradesPanel"
+	upgradesPanel.Visible = false
+	upgradesPanel.Parent = gui
+
+	local panels = { buildPanel, storagePanel, upgradesPanel }
+	local function toggle(panel: ScrollingFrame)
+		local show = not panel.Visible
+		for _, other in panels do
+			other.Visible = false
+		end
+		panel.Visible = show
 		closePicker()
+	end
+	garageButton.Activated:Connect(function()
+		toggle(buildPanel)
 	end)
 	storageButton.Activated:Connect(function()
-		storagePanel.Visible = not storagePanel.Visible
-		buildPanel.Visible = false
-		closePicker()
+		toggle(storagePanel)
+	end)
+	upgradesButton.Activated:Connect(function()
+		toggle(upgradesPanel)
 	end)
 
 	-- Fit panel: compatible parts with price preview

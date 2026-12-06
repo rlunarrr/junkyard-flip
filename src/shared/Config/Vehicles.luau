@@ -4,7 +4,7 @@
   Purpose:  Every vehicle class: id, sockets, base value, unlock level.
   Doc:      Development guideline, section 3 (Economy rules), section 8 (catalogue)
   Uses:     nothing
-  Used by:  PriceFormula, VehicleService, ScavengeService, UIController
+  Used by:  PriceFormula, VehicleService, ScavengeService, Progression, UIController
 ]]
 
 export type Vehicle = {
@@ -13,6 +13,7 @@ export type Vehicle = {
 	BaseValue: number,
 	Sockets: { string },
 	UnlockGarageLevel: number,
+	RequiresTowTruckTier: number, -- 1 Rusty pickup, 2 Flatbed (section 5.4, tuned sim)
 	EnabledInGraybox: boolean,
 }
 
@@ -25,6 +26,7 @@ local List: { Vehicle } = {
 		BaseValue = 700,
 		Sockets = CAR_SOCKETS,
 		UnlockGarageLevel = 1,
+		RequiresTowTruckTier = 1,
 		EnabledInGraybox = true,
 	},
 	{
@@ -33,7 +35,8 @@ local List: { Vehicle } = {
 		BaseValue = 1000,
 		Sockets = CAR_SOCKETS,
 		UnlockGarageLevel = 3,
-		EnabledInGraybox = false, -- version 1, not prototype stage A
+		RequiresTowTruckTier = 2, -- sim assumption: the flatbed tows pickups home
+		EnabledInGraybox = true, -- pulled forward from version 1 so Lv 3 has a cash payoff
 	},
 }
 

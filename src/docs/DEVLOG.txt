@@ -20,12 +20,14 @@ Systems by keyword        Doc section   State    Details
   Inventory ............. 3, 4.1        TEST     SYSTEM_MAP: INVENTORY
   Scavenging ............ 4.1           TEST     SYSTEM_MAP: SCAVENGING
   Building / selling .... 4.2, 4.4      TEST     SYSTEM_MAP: VEHICLES / BUILDING / SELLING
-  Garage levels ......... 5.2           TEST     SYSTEM_MAP: GARAGE
+  Garage levels 1-5 ..... 5.2           TEST     SYSTEM_MAP: GARAGE
+  Upgrades / cash sinks . 3, 5.2-5.4    TEST     SYSTEM_MAP: UPGRADES / CASH SINKS
+  Pickup class .......... 8.3           TEST     SYSTEM_MAP: UPGRADES / CASH SINKS
   Onboarding ............ 4.1, 10.3     TEST     SYSTEM_MAP: ONBOARDING
   Reveal effects ........ 11.1          TEST     SYSTEM_MAP: REVEAL EFFECTS
   Analytics / timer ..... 15.1          TEST     SYSTEM_MAP: ANALYTICS / PLAYTEST TIMER
   Driving and stats ..... 4.5           NEXT     (prototype stage B, only if stage A passes)
-  Repair ................ 4.3           LATER
+  Repair ................ 4.3           TEST     SYSTEM_MAP: REPAIR  (quick repair; mini-game LATER)
   Build mode ............ 5.3           LATER    (after prototype passes)
   Crew Boost ............ 6.1           LATER
   Heavy Hauls ........... 6.2           LATER
@@ -59,6 +61,19 @@ Branch:      main
 2026-12-06  Project skeleton (doc 2)     rojo build OK, Studio sync tested by owner
 
 === [DECISIONS] ===
+2026-12-06  Garage Lv 3-5, Flatbed, Heavy wrecker and the pickup are in the graybox now, with the
+            tuned sim costs. The plan lists the wrecker for month 3; it is buyable here because
+            the sim counts it as the $25,000 sink between Lv 4 and Lv 5 (Config/Economy
+            TowTrucks[3].Enabled turns it off).
+2026-12-06  Pickup projects need Garage Lv 3 AND the Flatbed (sim assumption). New projects use the
+            most valuable unlocked class; a project with nothing fitted switches automatically.
+            Random pile drops only roll unlocked classes.
+2026-12-06  Pickup part names beyond the plan's V6/V8, off-road tyres and lift kit, and all pickup
+            part BaseValues, are guesses (hatchback x ~1.4).
+2026-12-06  Work pieces (repair bench Lv 2 $500, paint booth Lv 4 $6,000) are bought into
+            BuildInventory and work at once; build mode will make players place them. Prices,
+            repair cost (1% of base x rarity mult) and paint job ($200) are guesses.
+2026-12-06  Cash paint is plain colours only, so Robux paints/wraps/neon (section 12) stay premium.
 2026-12-06  Saving: ProfileStore via Wally (lm-loleris/profilestore@1.0.3), but the graybox uses
             ProfileStore's Mock store (SAVING_ENABLED = false), because stage A has "no saving".
 2026-12-06  Projects are keyed by lift number as a STRING ("1", "2") so DataStore never sees a
@@ -83,6 +98,9 @@ Branch:      main
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Garage Lv 3-5, tow trucks, pickup class, repair bench + quick repair, paint booth +
+            paint jobs, Upgrades panel, ProgressionTests. Checked offline (tests run under Lune,
+            luau-lsp strict analyze); not yet played in Studio.
 2026-12-06  Stage A polish: playtest timer + onboarding funnel, onboarding guide, reveal effects
             and Legendary announcement, scrap from storage, cash count-up. Git initialised.
 2026-12-06  Project skeleton set up from the plan (Rojo, Wally, configs, stage A services, docs).

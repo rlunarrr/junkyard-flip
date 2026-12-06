@@ -79,13 +79,41 @@ VEHICLES / BUILDING / SELLING  (doc: sections 4.2, 4.4)
   UI:          PlayerGui/HUD/BuildPanel, PlayerGui/HUD/PartPicker
 
 GARAGE  (doc: sections 5.1, 5.2; graybox stand-in for 5.3 build mode)
-  What:        Claims a plot on join; fixed 2-lift pad; Lv 2 upgrade ($750) opens lift 2 and
-               doubles storage; project cars show socket cubes in rarity colours
-  Server:      src/server/Services/GarageService.luau
-  Config:      Config/Economy (GarageLevels, GRAYBOX_MAX_GARAGE_LEVEL)
+  What:        Claims a plot on join; fixed 5-lift pad (3 back, 2 front); Garage Lv 2-5
+               ($750 / $3,500 / $12,000 / $40,000) open lift N and raise storage; project cars
+               show socket cubes in rarity colours; body is grey (hatchback), tan (pickup) or
+               its paint colour
+  Server:      src/server/Services/GarageService.luau, src/server/Lib/Progression.luau (rules)
+  Config:      Config/Economy (GarageLevels, MAX_GARAGE_LEVEL)
   Remotes:     Garage_Upgrade
-  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1, Lift_2, ProjectCar_Lift_N}
+  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1..Lift_5, ProjectCar_Lift_N}
   UI:          PlayerGui/HUD/CashPanel/UpgradeButton
+  Analytics:   Sinks: GarageUpgrade_Lv<n>
+
+UPGRADES / CASH SINKS  (doc: sections 3 Economy rules, 5.2, 5.3 Work pieces, 5.4 Tow trucks)
+  What:        Upgrades panel listing garage levels, tow trucks and work pieces (owned/available/
+               locked with reason). Tow trucks: Flatbed $2,500 (with Lv 3 unlocks pickups),
+               Heavy wrecker $25,000 (sink only in graybox). Work pieces: repair bench (Lv 2),
+               paint booth (Lv 4), stored in PlayerData.BuildInventory. Paint jobs on project cars.
+               New projects use the most valuable unlocked class; empty projects switch to it.
+  Server:      src/server/Services/UpgradeService.luau, src/server/Lib/Progression.luau
+  Client:      src/client/Controllers/UIController.luau (UpgradesPanel, paint picker)
+  Config:      Config/Economy (TowTrucks), Config/Tools (List, PaintColours, PAINT_JOB_COST),
+               Config/Vehicles (UnlockGarageLevel, RequiresTowTruckTier)
+  Remotes:     Upgrade_BuyTowTruck, Upgrade_BuyTool, Upgrade_PaintProject
+  UI:          PlayerGui/HUD/UpgradesButton, PlayerGui/HUD/UpgradesPanel, BuildPanel/PaintButton_<lift>
+  Analytics:   Sinks: TowTruck_<id>, Tool_<id>, Paint_<colourId>. Purchases also print
+               "[Playtest] <name>: <thing> at <m> min <s> s" (AnalyticsService.Milestone)
+
+REPAIR  (doc: section 4.3)
+  What:        With a repair bench, parts under 60% can be repaired (fitted or loose) for
+               vehicle base x rarity mult x 1% cash. Graybox: server rolls 3 hits (70% each,
+               +5-10% each) instead of the timing mini-game. Long repairs not built yet.
+  Server:      src/server/Services/RepairService.luau, src/server/Lib/Progression.luau
+  Client:      src/client/Controllers/UIController.luau (StoragePanel repair rows, PartPicker)
+  Config:      Config/Tools (REPAIR_*)
+  Remotes:     Repair_Part
+  Analytics:   Sink: Repair
 
 CLIENT STATE  (doc: section 2 rules, section 13)
   What:        Sends each player a snapshot of their own state after every change; toasts
@@ -128,9 +156,13 @@ SECURITY  (doc: section 13)
   Config:      Config/Economy.REMOTE_RATE_LIMIT_PER_SECOND
 
 TESTS  (doc: section 15.2)
-  What:        100,000 rarity rolls within 0.5 points of config; price formula known answers
-  Server:      src/server/Tests/LootAndPriceTests.luau  (runs on Play in Studio)
+  What:        100,000 rarity rolls within 0.5 points of config; price formula known answers;
+               progression rules (tuned costs, upgrade order, pickup unlock, tools, repair, paint,
+               Upgrades panel states, 24-part catalogue)
+  Server:      src/server/Tests/LootAndPriceTests.luau, src/server/Tests/ProgressionTests.luau
+               (both run on Play in Studio)
 
 NOT BUILT YET (version 1, after the prototype passes)
-  Repair (4.3), Driving and stats (4.5, stage B), Build mode (5.3), Tow trucks (5.4), Map (5.5),
+  Repair mini-game and long repairs (4.3), Driving and stats (4.5, stage B), Build mode (5.3),
+  drivable tow trucks (5.4), Map (5.5),
   Crew Boost (6.1), Heavy Hauls (6.2), Invites (6.3), Shop (12), Analytics funnels (15.1)
