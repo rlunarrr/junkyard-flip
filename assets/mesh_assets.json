@@ -1,11 +1,263 @@
 {
-  "wheel": {
-    "assetId": "86678971813136",
+  "car_hatch": {
+    "assetId": "108254758332824",
     "assetType": "Model",
-    "displayName": "JunkyardFlip Wheel",
-    "fbx": "assets/meshes/wheel.fbx",
+    "displayName": "JunkyardFlip_car_hatch",
+    "fbx": "assets/meshes/car_hatch.fbx",
+    "meshes": [
+      "ArchTrims",
+      "Body",
+      "Bumper_Front",
+      "Bumper_Rear",
+      "Dashboard",
+      "Door_L",
+      "Door_L_Handle",
+      "Door_L_Mirror",
+      "Door_R",
+      "Door_R_Handle",
+      "Door_R_Mirror",
+      "Glass_Rear",
+      "Glass_Side",
+      "Glass_SideFront",
+      "Glass_SideRear",
+      "Glass_Windshield",
+      "Grille",
+      "Grille_Slats",
+      "HeadLight_Bezels",
+      "HeadLights",
+      "Hood",
+      "Indicators",
+      "NumberPlates",
+      "Seats",
+      "SideSkirts",
+      "SteeringWheel",
+      "SteeringWheel_Hub",
+      "TailLights",
+      "Underbody"
+    ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:36:15+00:00"
+    "uploadedAt": "2026-12-06T14:50:15+00:00"
+  },
+  "hatch_engine_i3": {
+    "assetId": "96632658825181",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_engine_i3",
+    "fbx": "assets/meshes/hatch_engine_i3.fbx",
+    "meshes": [
+      "AirFilter",
+      "AirFilter_Lid",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "DriveBelt",
+      "ExhaustHeaders",
+      "Head",
+      "Intake",
+      "OilPan",
+      "PlugBoots",
+      "TrimBand",
+      "ValveCover"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:50:35+00:00"
+  },
+  "hatch_engine_i4_turbo": {
+    "assetId": "84575641700641",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_engine_i4_turbo",
+    "fbx": "assets/meshes/hatch_engine_i4_turbo.fbx",
+    "meshes": [
+      "AirFilter",
+      "AirFilter_Lid",
+      "Alternator",
+      "Block",
+      "CrankPulley",
+      "DriveBelt",
+      "ExhaustHeaders",
+      "Head",
+      "Intake",
+      "OilPan",
+      "PlugBoots",
+      "TrimBand",
+      "Turbo",
+      "Turbo_Hot",
+      "Turbo_Pipe",
+      "ValveCover"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:50:45+00:00"
+  },
+  "hatch_exhaust_single": {
+    "assetId": "139671657000422",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_exhaust_single",
+    "fbx": "assets/meshes/hatch_exhaust_single.fbx",
+    "meshes": [
+      "Catalyst",
+      "Hanger",
+      "MufflerBand",
+      "Muffler_Label",
+      "Pipes",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:35+00:00"
+  },
+  "hatch_exhaust_twin": {
+    "assetId": "124412062906949",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_exhaust_twin",
+    "fbx": "assets/meshes/hatch_exhaust_twin.fbx",
+    "meshes": [
+      "Pipes",
+      "RearBox_Label",
+      "TipTrim",
+      "Tips"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:45+00:00"
+  },
+  "hatch_gearbox_4spd": {
+    "assetId": "74418110209346",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_gearbox_4spd",
+    "fbx": "assets/meshes/hatch_gearbox_4spd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "ShiftLever",
+      "ShifterBoot",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:50:51+00:00"
+  },
+  "hatch_gearbox_6spd": {
+    "assetId": "106926835342110",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_gearbox_6spd",
+    "fbx": "assets/meshes/hatch_gearbox_6spd.fbx",
+    "meshes": [
+      "BrandPlate",
+      "Case",
+      "Case_Ribs",
+      "ShiftKnob",
+      "ShiftLever",
+      "ShifterBoot",
+      "TailShaft",
+      "TrimRing"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:00+00:00"
+  },
+  "hatch_radiator_dented": {
+    "assetId": "128538330588616",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_radiator_dented",
+    "fbx": "assets/meshes/hatch_radiator_dented.fbx",
+    "meshes": [
+      "Cap",
+      "Core",
+      "Dent",
+      "Hoses",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:51+00:00"
+  },
+  "hatch_radiator_race": {
+    "assetId": "130200429992587",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_radiator_race",
+    "fbx": "assets/meshes/hatch_radiator_race.fbx",
+    "meshes": [
+      "Cap",
+      "Core",
+      "SideBrackets",
+      "Tanks"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:54+00:00"
+  },
+  "hatch_susp_coilovers": {
+    "assetId": "83136606474457",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_susp_coilovers",
+    "fbx": "assets/meshes/hatch_susp_coilovers.fbx",
+    "meshes": [
+      "AdjustCollars",
+      "Damper_Body",
+      "Damper_Rod",
+      "Mounts",
+      "Spring",
+      "SpringSeat"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:26+00:00"
+  },
+  "hatch_susp_struts": {
+    "assetId": "132239537331244",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_susp_struts",
+    "fbx": "assets/meshes/hatch_susp_struts.fbx",
+    "meshes": [
+      "Damper_Body",
+      "Damper_Rod",
+      "Mounts",
+      "Spring",
+      "SpringSeat"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:20+00:00"
+  },
+  "hatch_wheels_alloy": {
+    "assetId": "80980277608175",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_wheels_alloy",
+    "fbx": "assets/meshes/hatch_wheels_alloy.fbx",
+    "meshes": [
+      "BrakeCaliper",
+      "BrakeDisc",
+      "CentreCap",
+      "Rim_Barrel",
+      "Rim_Lip",
+      "SidewallStripe",
+      "Spokes",
+      "Tyre"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:51:10+00:00"
+  },
+  "hatch_wheels_steel": {
+    "assetId": "104449419141561",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_hatch_wheels_steel",
+    "fbx": "assets/meshes/hatch_wheels_steel.fbx",
+    "meshes": [
+      "Hubcap",
+      "Hubcap_Badge",
+      "Hubcap_Vents",
+      "Rim",
+      "SidewallStripe",
+      "Tyre"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "uploadedAt": "2026-12-06T14:50:29+00:00"
   }
 }

@@ -1,0 +1,138 @@
+{
+  "asset": "hatch_exhaust_single",
+  "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+  "triangles": 348,
+  "meshes": {
+    "Pipes": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.552,
+        0.08,
+        -4.847
+      ],
+      "size": [
+        2.004,
+        0.66,
+        9.695
+      ],
+      "triangles": 176
+    },
+    "Catalyst": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.84,
+        0.2,
+        -7.238
+      ],
+      "size": [
+        0.523,
+        0.55,
+        1.0
+      ],
+      "triangles": 36
+    },
+    "Muffler_Label": {
+      "role": "Brand",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.46,
+        0.05,
+        -3.86
+      ],
+      "size": [
+        0.05,
+        0.3,
+        0.8
+      ],
+      "triangles": 12
+    },
+    "MufflerBand": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.05,
+        -3.36
+      ],
+      "size": [
+        0.95,
+        0.95,
+        0.1
+      ],
+      "triangles": 44
+    },
+    "Tips": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.342,
+        0.36,
+        0.3
+      ],
+      "triangles": 36
+    },
+    "Hanger": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.3,
+        -2.66
+      ],
+      "size": [
+        0.12,
+        0.3,
+        0.12
+      ],
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "socket": "Exhaust",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_exhaust_single.fbx"
+}

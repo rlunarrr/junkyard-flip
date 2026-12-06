@@ -1,0 +1,138 @@
+{
+  "asset": "hatch_wheels_steel",
+  "pivot": "hub centre, axle along X, outer face +X",
+  "triangles": 780,
+  "meshes": {
+    "Tyre": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.3,
+        2.9,
+        2.9
+      ],
+      "triangles": 256
+    },
+    "SidewallStripe": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.66,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.03,
+        2.48,
+        2.48
+      ],
+      "triangles": 128
+    },
+    "Rim": {
+      "role": "Metal",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.215,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.93,
+        1.858,
+        1.858
+      ],
+      "triangles": 160
+    },
+    "Hubcap": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.695,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.21,
+        1.474,
+        1.474
+      ],
+      "triangles": 96
+    },
+    "Hubcap_Vents": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.77,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.05,
+        1.035,
+        1.035
+      ],
+      "triangles": 96
+    },
+    "Hubcap_Badge": {
+      "role": "Brand",
+      "color": [
+        70,
+        72,
+        80
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.81,
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.06,
+        0.396,
+        0.396
+      ],
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "socket": "Wheels",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_wheels_steel.fbx"
+}
