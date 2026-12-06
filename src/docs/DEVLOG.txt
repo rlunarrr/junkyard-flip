@@ -105,6 +105,7 @@ Branch:      main
             DragSim time. Session-only bests (no saving in graybox).
 2026-12-06  Started stage B before the 5-player go gate, on the owner's "keep pushing".
 
+<<<<<<< HEAD
 2026-12-06  Map v1 is generated in code (terrain + parts) because Rojo can't sync Terrain. One shared
             height function (Map/MapHeight) feeds the terrain, part placement and the tests. Bake the
             terrain into the place before publishing so live servers don't spend seconds on it.
@@ -119,14 +120,33 @@ Branch:      main
 2026-12-06  Road surfaces are terrain (Asphalt/Ground), not parts: cheap with streaming and no seams.
             Painted lines are thin non-colliding parts. Wheel friction ignores the ground material
             for now (ChassisBuilder's FrictionWeight 100), so off-road grip isn't felt yet.
+=======
+2026-12-06  3D models: two routes with one contract. Detailed meshes come from scripted Blender
+            (tools/blender, run headless on the owner's PC, uploaded with Open Cloud); every model
+            also has a part-built Luau version with the same pivots/sockets so gameplay never waits
+            on art. The owner approved the first Blender renders as THE look (chunky toy style).
+2026-12-06  Meshes load at runtime with InsertService from assetIds in assets/mesh_manifest.json
+            (works only in places owned by the uploading account). Per-mesh colour/material/role
+            come from the manifest, so one MeshPart = one colour.
+2026-12-06  Rarity is a look (section 8): Trim surfaces take the rarity colour (Neon from Mint),
+            Rusty rusts Metal surfaces, Legendary chromes them, Mint+ sparkles, Legendary glows.
+2026-12-06  E-bike part ids (ebike_*) and brands exist only in Models/PartModels until the e-bike
+            update adds them to Config/Items. Brands there are GUESSES.
+>>>>>>> origin/main
 
 === [KNOWN-BUGS] ===
 (none yet)
 
 === [SESSIONS] ===
+<<<<<<< HEAD
 2026-12-06  Open world map v1 (graybox): procedural terrain, roads and trails, town plots, spawn
             square, scrapyard, drag strip moved onto the map, locked Barn Country gate, petrol
             stations, minimap + full map. MapTests pass offline (Lune); not yet played in Studio.
+=======
+2026-12-06  3D models: style kit, layouts contract, car/truck bodies, 37 part models, scrapyard props,
+            36 build pieces, mesh loader, lift + project car views, Studio model gallery; Blender
+            pipeline with first meshes. Written in the cloud, not yet run in Studio.
+>>>>>>> origin/main
 2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback and pickup, 2-lane drag strip, tests.
             Not yet driven in Studio (written in the cloud); see the PR's Studio checklist.
 2026-12-06  Garage Lv 3-5, tow trucks, pickup class, repair bench + quick repair, paint booth +

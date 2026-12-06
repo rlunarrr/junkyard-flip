@@ -1,0 +1,96 @@
+{
+  "asset": "hatch_exhaust_twin",
+  "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+  "triangles": 404,
+  "meshes": {
+    "Pipes": {
+      "role": "Metal",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.329,
+        0.113,
+        -4.84
+      ],
+      "size": [
+        2.457,
+        0.725,
+        9.68
+      ],
+      "triangles": 248
+    },
+    "RearBox_Label": {
+      "role": "Brand",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.2,
+        0.05,
+        -0.59
+      ],
+      "size": [
+        0.9,
+        0.3,
+        0.05
+      ],
+      "triangles": 12
+    },
+    "Tips": {
+      "role": "Metal",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.2,
+        0.05,
+        0.05
+      ],
+      "size": [
+        1.157,
+        0.48,
+        0.55
+      ],
+      "triangles": 72
+    },
+    "TipTrim": {
+      "role": "Trim",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.2,
+        0.05,
+        -0.25
+      ],
+      "size": [
+        1.195,
+        0.52,
+        0.06
+      ],
+      "triangles": 72
+    }
+  },
+  "extra": {
+    "socket": "Exhaust",
+    "vehicle": "car_hatch"
+  },
+  "fbx": "assets/meshes/hatch_exhaust_twin.fbx"
+}

@@ -4,7 +4,7 @@
   Purpose:  Builds the open map and the drag strip if needed, then initialises and starts every
             service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     World/MapBuilder, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
+  Uses:     World/MapBuilder, Graybox/WorldDressing, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
             Tests/ProgressionTests, Tests/DrivingTests, Tests/MapTests
   Studio:   ServerScriptService/Server
 ]]
@@ -19,6 +19,8 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
 require(script.World.MapBuilder).Build() -- zones, plots, roads; terrain near spawn now, the rest in the background
+local WorldDressing = require(script.Graybox.WorldDressing)
+WorldDressing.Dress() -- after the map: swaps scrap pile/wreck boxes for models
 require(script.Graybox.DragStripWorld).Build()
 
 local Services = script.Services
@@ -30,6 +32,7 @@ local ORDER = {
 	"InventoryService",
 	"VehicleService",
 	"ClientStateService",
+	"MeshLibraryService",
 	"GarageService",
 	"UpgradeService",
 	"RepairService",
@@ -56,6 +59,27 @@ for _, name in ORDER do
 end
 
 print(`[Server] Junkyard Flip {GameConfig.GAME_VERSION} started`)
+
+-- Re-dress the scrapyard (and rebuild the Studio gallery) when Blender meshes arrive.
+local showGallery = RunService:IsStudio() and GameConfig.SHOW_MODEL_GALLERY
+local ModelGallery = if showGallery then require(script.Dev.ModelGallery) :: any else nil
+if ModelGallery then
+	task.spawn(ModelGallery.Build)
+end
+local redressQueued = false
+loaded.MeshLibraryService.OnLoaded(function()
+	if redressQueued then
+		return
+	end
+	redressQueued = true
+	task.delay(2, function() -- batch: assets arrive one by one
+		redressQueued = false
+		WorldDressing.Dress()
+		if ModelGallery then
+			ModelGallery.Build()
+		end
+	end)
+end)
 
 if RunService:IsStudio() and GameConfig.RUN_TESTS_IN_STUDIO then
 	task.spawn(require(script.Tests.LootAndPriceTests) :: any)
