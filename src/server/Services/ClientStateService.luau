@@ -1,0 +1,100 @@
+--!strict
+--[[
+  ClientStateService
+  Purpose:  Sends each player a snapshot of THEIR OWN state whenever it changes, plus toasts.
+            The client only displays this; it never decides anything.
+  Doc:      Development guideline, section 2 (Rules: server decides everything), section 13
+  Uses:     DataService, InventoryService, VehicleService, Config/Economy, Config/Game
+  Used by:  ScavengeService, GarageService (toasts); StateController (client)
+  Remotes:  Data_StateChanged, Data_RequestState, UI_Toast
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage.Shared
+local Economy = require(Shared.Config.Economy)
+local GameConfig = require(Shared.Config.Game)
+local Remotes = require(Shared.Remotes)
+local Types = require(Shared.Types)
+local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
+
+local DataService = require(script.Parent.DataService)
+local InventoryService = require(script.Parent.InventoryService)
+local VehicleService = require(script.Parent.VehicleService)
+
+local ClientStateService = {}
+
+function ClientStateService.Build(player: Player): Types.ClientState?
+	local data = DataService.Get(player)
+	if not data then
+		return nil
+	end
+	local fitted = InventoryService.GetFittedMap(data)
+
+	local parts: { Types.ClientPart } = {}
+	for uid, part in data.Inventory do
+		table.insert(parts, {
+			Uid = uid,
+			ItemId = part.ItemId,
+			Rarity = part.Rarity,
+			Condition = part.Condition,
+			HiddenFault = false, -- never reveal hidden faults to the client
+			FittedTo = fitted[uid],
+		})
+	end
+
+	local projects: { Types.ClientProject } = {}
+	for lift, project in data.Projects do
+		local price = VehicleService.GetPrice(player, lift)
+		if price then
+			table.insert(projects, {
+				Lift = lift,
+				VehicleId = project.VehicleId,
+				Sockets = table.clone(project.Sockets),
+				Price = price,
+			})
+		end
+	end
+	table.sort(projects, function(a, b)
+		return (tonumber(a.Lift) or 0) < (tonumber(b.Lift) or 0)
+	end)
+
+	local nextLevel = Economy.GarageLevels[data.GarageLevel + 1]
+	local canUpgrade = nextLevel and nextLevel.Level <= Economy.GRAYBOX_MAX_GARAGE_LEVEL
+
+	return {
+		Cash = data.Cash,
+		GarageLevel = data.GarageLevel,
+		NextUpgradeCost = if canUpgrade then nextLevel.Cost else nil,
+		StorageUsed = InventoryService.GetUsed(player),
+		StorageCap = InventoryService.GetCapacity(player),
+		Parts = parts,
+		Projects = projects,
+		GameVersion = GameConfig.GAME_VERSION,
+	}
+end
+
+function ClientStateService.Toast(player: Player, message: string)
+	Remotes.GetEvent(Remotes.Events.UI_Toast):FireClient(player, message)
+end
+
+function ClientStateService.Init() end
+
+function ClientStateService.Start()
+	local stateChanged = Remotes.GetEvent(Remotes.Events.Data_StateChanged)
+	DataService.OnChanged(function(player)
+		local state = ClientStateService.Build(player)
+		if state then
+			stateChanged:FireClient(player, state)
+		end
+	end)
+
+	Remotes.GetFunction(Remotes.Functions.Data_RequestState).OnServerInvoke = function(player)
+		if not RateLimiter.Allow(player, "Data_RequestState") then
+			return nil
+		end
+		return ClientStateService.Build(player)
+	end
+end
+
+return ClientStateService

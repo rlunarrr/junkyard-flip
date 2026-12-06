@@ -1,0 +1,75 @@
+JUNKYARD FLIP – DEVLOG
+Last updated: 2026-12-06   Game version: 0.1.0-graybox
+
+=== QUICK LOOK-UP ===  (Ctrl+F the tag to jump)
+[STATUS]      Where the project stands right now
+[NOW]         What is in progress, and exactly where work stopped
+[NEXT]        The next 5 tasks, in order
+[BLOCKED]     Problems stopping progress, and what was tried
+[DONE]        Finished subsystems, with date and doc section
+[DECISIONS]   Choices made, and why
+[KNOWN-BUGS]  Open bugs not yet fixed
+[SESSIONS]    Every work session, newest first
+
+Systems by keyword        Doc section   State    Details
+  Project setup ......... 2             NOW      SYSTEM_MAP: PROJECT SETUP
+  Graybox world ......... Investment    NOW      SYSTEM_MAP: GRAYBOX WORLD
+  Data saving ........... 3             NOW      SYSTEM_MAP: DATA  (Mock store in graybox)
+  Economy ............... 3             NOW      SYSTEM_MAP: ECONOMY
+  Price formula ......... 3             NOW      SYSTEM_MAP: PRICE FORMULA
+  Inventory ............. 3, 4.1        NOW      SYSTEM_MAP: INVENTORY
+  Scavenging ............ 4.1           NOW      SYSTEM_MAP: SCAVENGING
+  Building / selling .... 4.2, 4.4      NOW      SYSTEM_MAP: VEHICLES / BUILDING / SELLING
+  Garage levels ......... 5.2           NOW      SYSTEM_MAP: GARAGE
+  Driving and stats ..... 4.5           NEXT     (prototype stage B)
+  Repair ................ 4.3           LATER
+  Build mode ............ 5.3           LATER    (after prototype passes)
+  Crew Boost ............ 6.1           LATER
+  Heavy Hauls ........... 6.2           LATER
+
+=== [STATUS] ===
+Phase 0 of 10: prototype stage A (graybox). Skeleton code written for the full 5-minute loop:
+search -> fit -> sell -> Garage Lv 2. Not yet playtested.
+
+=== [NOW] ===
+Subsystem:   Prototype stage A, first playtest in Studio
+Done:        Project skeleton, configs with tuned numbers, all stage A services, debug HUD,
+             loot/price tests
+Left:        Press Play in Studio; check Output for "[Tests] Loot and price tests passed";
+             time the first sale (target under 60 s)
+Stopped at:  Nothing half-written
+Branch:      main (no remote yet)
+
+=== [NEXT] ===
+1. Studio playtest of stage A; fix anything that breaks
+2. Time the first sale and Garage Lv 2 against the targets (60 s, ~5 min)
+3. Playtest with 5 new players; check the go criteria (Investment section)
+4. If it passes: prototype stage B, racing-template hatchback with part-based stats + drag strip
+5. Then version 1, starting with turning saving on (Config/Game.SAVING_ENABLED) in a published place
+
+=== [BLOCKED] ===
+(none)
+
+=== [DONE] ===
+2026-12-06  Project skeleton (doc 2)     Done-when tests: not run yet
+
+=== [DECISIONS] ===
+2026-12-06  Saving: ProfileStore via Wally (lm-loleris/profilestore@1.0.3), but the graybox uses
+            ProfileStore's Mock store (SAVING_ENABLED = false), because stage A has "no saving".
+2026-12-06  Projects are keyed by lift number as a STRING ("1", "2") so DataStore never sees a
+            sparse array when lift 1 is empty and lift 2 is not.
+2026-12-06  Fitted parts stay in Inventory (Projects point to uids) and don't count toward storage.
+2026-12-06  Added Onboarding.GuaranteedSearchesLeft to the data shape for the "first two searches"
+            guarantee (section 4.1 step 6). DataVersion stays 1: nothing has shipped.
+2026-12-06  Starter parts are Used at 60% condition, so the starter hatchback sells for ~$420.
+2026-12-06  Set bonus, Crew Boost and Demand are wired into PriceFormula but off/1.0 in graybox.
+2026-12-06  Searching is a server-side ProximityPrompt.Triggered, so no remote exists that a client
+            could fire to trigger a loot roll.
+2026-12-06  Graybox storage = Config/Economy StorageCap (20 at Lv 1, 40 at Lv 2). Shelves replace this
+            in build mode. Lv 3-5 storage caps are placeholders.
+
+=== [KNOWN-BUGS] ===
+(none yet)
+
+=== [SESSIONS] ===
+2026-12-06  Project skeleton set up from the plan (Rojo, Wally, configs, stage A services, docs).

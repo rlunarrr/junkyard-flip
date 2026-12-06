@@ -1,0 +1,30 @@
+--!strict
+--[[
+  Client (bootstrap)
+  Purpose:  Initialises and starts every controller in order. Controllers only show things and
+            send requests; the server decides everything that matters.
+  Doc:      Development guideline, section 2 (Project setup and code architecture)
+  Uses:     Controllers/*
+  Studio:   StarterPlayer/StarterPlayerScripts/Client
+]]
+
+local Controllers = script.Controllers
+local ORDER = {
+	"StateController",
+	"UIController",
+}
+
+local loaded = {}
+for _, name in ORDER do
+	loaded[name] = require(Controllers:FindFirstChild(name) :: ModuleScript) :: any
+end
+for _, name in ORDER do
+	if loaded[name].Init then
+		loaded[name].Init()
+	end
+end
+for _, name in ORDER do
+	if loaded[name].Start then
+		loaded[name].Start()
+	end
+end

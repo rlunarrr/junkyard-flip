@@ -1,0 +1,12 @@
+[package]
+name = "xnastroc/junkyard-flip"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+
+[server-dependencies]
+# loleris's own Wally scope. Installs to ServerPackages/ -> ServerStorage.ServerPackages
+ProfileStore = "lm-loleris/profilestore@1.0.3"

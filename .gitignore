@@ -1,0 +1,14 @@
+# Project place file
+/JunkyardFlip.rbxlx
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+sourcemap.json
+
+# Wally packages (reinstall with: wally install)
+/Packages
+/ServerPackages
+/DevPackages
+

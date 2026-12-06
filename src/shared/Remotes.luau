@@ -1,0 +1,71 @@
+--!strict
+--[[
+  Remotes
+  Purpose:  Every RemoteEvent and RemoteFunction, in one place. The server creates them;
+            the client waits for them. Names follow <System>_<Action>.
+  Doc:      Development guideline, section 2 (Naming), section 13 (Security)
+  Uses:     nothing
+  Used by:  Every service that talks to clients, StateController, UIController
+  Studio:   ReplicatedStorage/Remotes (created at runtime)
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local FOLDER_NAME = "Remotes"
+
+-- Server -> client
+local EVENTS = {
+	Data_StateChanged = "Data_StateChanged", -- (state: ClientState)
+	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart)
+	UI_Toast = "UI_Toast", -- (message: string)
+}
+
+-- Client -> server requests. Every handler validates its arguments (section 13).
+local FUNCTIONS = {
+	Data_RequestState = "Data_RequestState", -- () -> ClientState?
+	Vehicle_FitPart = "Vehicle_FitPart", -- (lift: string, socket: string, uid: string) -> (ok, message?)
+	Vehicle_RemovePart = "Vehicle_RemovePart", -- (lift: string, socket: string) -> (ok, message?)
+	Vehicle_Sell = "Vehicle_Sell", -- (lift: string) -> (ok, message?)
+	Garage_Upgrade = "Garage_Upgrade", -- () -> (ok, message?)
+}
+
+local Remotes = {
+	Events = EVENTS,
+	Functions = FUNCTIONS,
+}
+
+local function getFolder(): Folder
+	if RunService:IsServer() then
+		local folder = ReplicatedStorage:FindFirstChild(FOLDER_NAME)
+		if not folder then
+			folder = Instance.new("Folder")
+			folder.Name = FOLDER_NAME
+			for name in EVENTS do
+				local remote = Instance.new("RemoteEvent")
+				remote.Name = name
+				remote.Parent = folder
+			end
+			for name in FUNCTIONS do
+				local remote = Instance.new("RemoteFunction")
+				remote.Name = name
+				remote.Parent = folder
+			end
+			folder.Parent = ReplicatedStorage
+		end
+		return folder :: Folder
+	end
+	return ReplicatedStorage:WaitForChild(FOLDER_NAME) :: Folder
+end
+
+function Remotes.GetEvent(name: string): RemoteEvent
+	assert(EVENTS[name], `Unknown RemoteEvent {name}`)
+	return getFolder():WaitForChild(name) :: RemoteEvent
+end
+
+function Remotes.GetFunction(name: string): RemoteFunction
+	assert(FUNCTIONS[name], `Unknown RemoteFunction {name}`)
+	return getFolder():WaitForChild(name) :: RemoteFunction
+end
+
+return Remotes

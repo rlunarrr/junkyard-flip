@@ -1,0 +1,102 @@
+JUNKYARD FLIP – SYSTEM MAP
+Where every system lives, in code and in Studio. Ordered like the plan's Development guideline.
+Update this file in the same commit as any code that adds, moves or renames something.
+Find something: Ctrl+F this file first, then Ctrl+Shift+F in VS Code, or the Explorer filter in Studio.
+
+Rojo mapping
+  src/shared  -> ReplicatedStorage/Shared       (clients can read this: no secrets, no server logic)
+  src/server  -> ServerScriptService/Server     (init.server.luau is the bootstrap Script)
+  src/client  -> StarterPlayer/StarterPlayerScripts/Client  (init.client.luau is the bootstrap)
+  src/docs    -> ServerStorage/Docs             (this file and DEVLOG.txt as StringValues)
+  ServerPackages/ (Wally) -> ServerStorage/ServerPackages
+
+PROJECT SETUP  (doc: section 2)
+  What:        Bootstraps, config modules, remotes, tooling
+  Server:      src/server/init.server.luau   (builds graybox world, Init+Start services in order)
+  Client:      src/client/init.client.luau   (Init+Start controllers in order)
+  Config:      src/shared/Config/Game.luau    (GAME_VERSION, SAVING_ENABLED, RUN_TESTS_IN_STUDIO)
+  Remotes:     src/shared/Remotes.luau        (every remote, created by the server at start)
+  Tooling:     rokit.toml, wally.toml, selene.toml, stylua.toml, .luaurc (strict)
+  Studio:      ReplicatedStorage/Remotes (runtime)
+
+GRAYBOX WORLD  (doc: Investment, Prototype stage A; section 9 method step 1)
+  What:        Grey-box scrapyard (300 x 300), 6 piles, 2 hatchback wrecks, 8 plots, spawn
+  Server:      src/server/Graybox/GrayboxWorld.luau  (skips itself if Workspace/Zones/Scrapyard exists)
+  Studio:      Workspace/Zones/Scrapyard/{Ground_Scrapyard, ScrapPiles, Wrecks}
+               Workspace/Zones/Garages/GaragePlot_01..08 (tag: GaragePlot)
+               Workspace/Zones/SpawnLocation_Main
+
+DATA  (doc: section 3, Saving)
+  What:        Player profiles with ProfileStore: session lock, auto-save, template, migrations
+  Server:      src/server/Services/DataService.luau
+  Config:      src/shared/Config/Game.luau  (SAVING_ENABLED = false -> ProfileStore Mock store)
+  Types:       src/shared/Types.luau (PlayerData)
+  Package:     ServerStorage/ServerPackages/ProfileStore  (wally: lm-loleris/profilestore)
+  API:         DataService.Get, OnLoaded, OnChanged, MarkChanged
+
+ECONOMY  (doc: section 3, Economy rules)
+  What:        The ONLY place cash changes; logs AnalyticsService economy events
+  Server:      src/server/Services/EconomyService.luau
+  Config:      src/shared/Config/Economy.luau  (all prices, levels, timers, loot behaviour)
+  Analytics:   Sources: VehicleSale_<vehicleId>; Sinks: GarageUpgrade_Lv<n>
+
+PRICE FORMULA  (doc: section 3, Sale price formula)
+  What:        Base x avg(rarity mult x condition) x SetBonus x Demand x CrewBoost
+  Shared:      src/shared/PriceFormula.luau  (server = authoritative, client = preview only)
+  Config:      Config/Economy (SET_BONUS_*, DEMAND_DEFAULT, CREW_BOOST_*), Config/Rarities
+
+INVENTORY  (doc: section 3 data shape, 4.1 step 5 storage)
+  What:        Part instances by uid; fitted parts stay in Inventory but don't use storage
+  Server:      src/server/Services/InventoryService.luau
+  Config:      Config/Economy.GarageLevels[n].StorageCap, Config/Items
+
+SCAVENGING  (doc: section 4.1)
+  What:        Hold-to-search piles (1.5 s) and wrecks (3 s); per-player cooldowns; loot rolls;
+               first 2 searches guaranteed to fill the starter's missing sockets; 60% useful drops
+  Server:      src/server/Services/ScavengeService.luau, src/server/Lib/LootRoll.luau
+  Client:      src/client/Controllers/UIController.luau (reveal card)
+  Config:      Config/Economy (PILE_*, WRECK_*, USEFUL_DROP_CHANCE, GUARANTEED_FIRST_SEARCHES),
+               Config/Rarities (weights), Config/Items
+  Remotes:     Scavenge_PartRevealed (server -> client). Searching itself is a server-side
+               ProximityPrompt.Triggered, so no client remote can trigger a roll.
+  Studio:      Any BasePart tagged ScavengeSource, attribute SourceType = "Pile" | "Wreck",
+               wrecks also VehicleId (e.g. "car_hatch")
+  UI:          PlayerGui/HUD/RevealCard
+
+VEHICLES / BUILDING / SELLING  (doc: sections 4.2, 4.4)
+  What:        One project per unlocked lift; fit/remove parts; sell when every socket is filled;
+               new players get a hatchback with 4 Used parts fitted
+  Server:      src/server/Services/VehicleService.luau
+  Client:      src/client/Controllers/UIController.luau (BuildPanel, PartPicker)
+  Config:      Config/Vehicles, Config/Items, Config/Economy (STARTER_*)
+  Remotes:     Vehicle_FitPart, Vehicle_RemovePart, Vehicle_Sell
+  UI:          PlayerGui/HUD/BuildPanel, PlayerGui/HUD/PartPicker
+
+GARAGE  (doc: sections 5.1, 5.2; graybox stand-in for 5.3 build mode)
+  What:        Claims a plot on join; fixed 2-lift pad; Lv 2 upgrade ($750) opens lift 2 and
+               doubles storage; project cars show socket cubes in rarity colours
+  Server:      src/server/Services/GarageService.luau
+  Config:      Config/Economy (GarageLevels, GRAYBOX_MAX_GARAGE_LEVEL)
+  Remotes:     Garage_Upgrade
+  Studio:      Workspace/Zones/Garages/GaragePlot_NN/Garage_<UserId>/{Lift_1, Lift_2, ProjectCar_Lift_N}
+  UI:          PlayerGui/HUD/CashPanel/UpgradeButton
+
+CLIENT STATE  (doc: section 2 rules, section 13)
+  What:        Sends each player a snapshot of their own state after every change; toasts
+  Server:      src/server/Services/ClientStateService.luau
+  Client:      src/client/Controllers/StateController.luau
+  Remotes:     Data_StateChanged, Data_RequestState, UI_Toast
+  UI:          PlayerGui/HUD/Toast
+
+SECURITY  (doc: section 13)
+  What:        Rate limit on every client request (10/s); argument type checks in every handler
+  Server:      src/server/Lib/RateLimiter.luau
+  Config:      Config/Economy.REMOTE_RATE_LIMIT_PER_SECOND
+
+TESTS  (doc: section 15.2)
+  What:        100,000 rarity rolls within 0.5 points of config; price formula known answers
+  Server:      src/server/Tests/LootAndPriceTests.luau  (runs on Play in Studio)
+
+NOT BUILT YET (version 1, after the prototype passes)
+  Repair (4.3), Driving and stats (4.5, stage B), Build mode (5.3), Tow trucks (5.4), Map (5.5),
+  Crew Boost (6.1), Heavy Hauls (6.2), Invites (6.3), Shop (12), Analytics funnels (15.1)
