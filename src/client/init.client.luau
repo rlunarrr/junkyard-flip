@@ -12,6 +12,7 @@ local Controllers = script.Controllers
 local ORDER = {
 	"StateController",
 	"UIController",
+	"DriveController",
 }
 
 local loaded = {}

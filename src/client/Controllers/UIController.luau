@@ -5,7 +5,7 @@
             price preview, Sell), part reveal cards and toasts. Plain and functional on purpose;
             the styled UI kit comes after the prototype passes (section 10).
   Doc:      Development guideline, section 4.2 (Building vehicles), 4.4 (Selling), 10.2 (HUD layout)
-  Uses:     StateController, Remotes, PriceFormula, Config/Items, Config/Rarities, Config/Vehicles
+  Uses:     StateController, Remotes, PriceFormula, VehicleStats, Config/Driving, Config/Items, Config/Rarities, Config/Vehicles
   Used by:  Client bootstrap
   UI:       PlayerGui/HUD/{CashPanel, GarageButton, BuildPanel, PartPicker, RevealCard, Toast}
 ]]
@@ -18,6 +18,8 @@ local Items = require(Shared.Config.Items)
 local Rarities = require(Shared.Config.Rarities)
 local Vehicles = require(Shared.Config.Vehicles)
 local PriceFormula = require(Shared.PriceFormula)
+local VehicleStats = require(Shared.VehicleStats)
+local Driving = require(Shared.Config.Driving)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local StateController = require(script.Parent.StateController)
@@ -177,7 +179,16 @@ local function openPicker(project: Types.ClientProject, socket: string)
 			return findPart(state, uid)
 		end, project.Price.CrewBoost)
 		local delta = price.Total - project.Price.Total
-		local row = button(`Option_{part.Uid}`, `{partText(part)}   ({if delta >= 0 then "+" else ""}${delta})`, PANEL_COLOR, pickerList)
+		-- Biggest driving stat change, e.g. "+12 Acceleration" (section 4.5)
+		local statText = ""
+		local statChanges = VehicleStats.Diff({ VehicleId = project.VehicleId, Sockets = project.Sockets }, function(uid)
+			return findPart(state, uid)
+		end, socket, part.Uid)
+		if statChanges[1] then
+			local change = statChanges[1]
+			statText = `  {if change.Delta > 0 then "+" else ""}{change.Delta} {Driving.STAT_LABELS[change.Name]}`
+		end
+		local row = button(`Option_{part.Uid}`, `{partText(part)}   ({if delta >= 0 then "+" else ""}${delta}){statText}`, PANEL_COLOR, pickerList)
 		row.TextColor3 = rarityColor(part)
 		row.TextSize = 14
 		row.Activated:Connect(function()

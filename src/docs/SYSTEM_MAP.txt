@@ -93,10 +93,45 @@ SECURITY  (doc: section 13)
   Server:      src/server/Lib/RateLimiter.luau
   Config:      Config/Economy.REMOTE_RATE_LIMIT_PER_SECOND
 
+DRIVING AND VEHICLE STATS  (doc: sections 4.4 step 4, 4.5; Investment, Prototype stage B)
+  What:        Stats (0-100) from fitted parts: item points x rarity performance x condition factor;
+               overall + class D-S; stats -> chassis values (top speed, accel, brakes, steer, grip,
+               springs). Drive button on finished projects spawns a code-built graybox car; the
+               driver's client runs motors/steering, the server sets stats as attributes, owns empty
+               cars (parking brake) and checks speed. Part swaps update a car's stats live.
+  Shared:      src/shared/VehicleStats.luau  (stats, class, chassis values, "+12 Acceleration" diff)
+               src/shared/DriveModel.luau    (automatic gearbox, drive force, RPM)
+               src/shared/DragSim.luau       (ideal straight-line run; anti-cheat floor + estimate)
+  Server:      src/server/Services/DriveService.luau, src/server/Drive/ChassisBuilder.luau
+  Client:      src/client/Controllers/DriveController.luau (vehicle cards, driving, speedo)
+               src/client/Controllers/UIController.luau (stat change in the part picker)
+  Config:      src/shared/Config/Driving.luau (every driving number), Config/Items (Stats, Gears)
+  Remotes:     Drive_Spawn, Drive_Return, Drive_Flip
+  Studio:      Workspace/Vehicles/Car_<UserId> (tag: DrivableVehicle; attributes TopSpeed, PeakAccel,
+               BrakeDecel, SteerAngle, Gears, Mass, Class...). Parts: Body, Cabin, DriveSeat, Nose,
+               Strut_/Knuckle_/Wheel_<FL|FR|RL|RR>; constraints Suspension_, Spring_, Steer_, Axle_
+               Workspace/Zones/DriveArea/{Road_Service, DriveSpawns} (pads tagged DriveSpawn, PlotName)
+  UI:          PlayerGui/DriveHUD/{VehicleCards, Speedo}
+
+DRAG STRIP  (doc: sections 4.5 timers, 5.5; Investment, Prototype stage B)
+  What:        2-lane quarter mile (1,437 studs). Stop in a yellow staging box for 1 s -> 3 ambers ->
+               green; clock runs from green to the finish line. Times faster than 85% of the ideal
+               DragSim time, or with a too-high top speed, are not counted. Session bests per player
+               per vehicle model; top 5 on the leaderboard post.
+  Server:      src/server/Services/DragStripService.luau, src/server/Drive/DragRun.luau (state machine)
+               src/server/Graybox/DragStripWorld.luau (builds road, pads, strip if missing)
+  Client:      src/client/Controllers/DriveController.luau (DragPanel)
+  Config:      Config/Driving (DRAG_*)
+  Remotes:     Drive_DragUpdate (server -> racer)
+  Studio:      Workspace/Zones/DragStrip/{StartFrame, Strip, StagingBox_N, StartLine, FinishLine,
+               LightTree/Light_<lane>_<Amber1-3|Green|Red>, Leaderboard}
+  UI:          PlayerGui/DriveHUD/DragPanel
+
 TESTS  (doc: section 15.2)
   What:        100,000 rarity rolls within 0.5 points of config; price formula known answers
   Server:      src/server/Tests/LootAndPriceTests.luau  (runs on Play in Studio)
+               src/server/Tests/DrivingTests.luau  (stats, gearbox, drag times, drag run state machine)
 
 NOT BUILT YET (version 1, after the prototype passes)
-  Repair (4.3), Driving and stats (4.5, stage B), Build mode (5.3), Tow trucks (5.4), Map (5.5),
+  Repair (4.3), Build mode (5.3), Tow trucks (5.4), Map (5.5),
   Crew Boost (6.1), Heavy Hauls (6.2), Invites (6.3), Shop (12), Analytics funnels (15.1)

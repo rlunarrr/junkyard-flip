@@ -21,7 +21,8 @@ Systems by keyword        Doc section   State    Details
   Scavenging ............ 4.1           NOW      SYSTEM_MAP: SCAVENGING
   Building / selling .... 4.2, 4.4      NOW      SYSTEM_MAP: VEHICLES / BUILDING / SELLING
   Garage levels ......... 5.2           NOW      SYSTEM_MAP: GARAGE
-  Driving and stats ..... 4.5           NEXT     (prototype stage B)
+  Driving and stats ..... 4.5           NOW      SYSTEM_MAP: DRIVING AND VEHICLE STATS (stage B)
+  Drag strip ............ 4.5, 5.5      NOW      SYSTEM_MAP: DRAG STRIP (stage B)
   Repair ................ 4.3           LATER
   Build mode ............ 5.3           LATER    (after prototype passes)
   Crew Boost ............ 6.1           LATER
@@ -68,8 +69,20 @@ Branch:      main (no remote yet)
 2026-12-06  Graybox storage = Config/Economy StorageCap (20 at Lv 1, 40 at Lv 2). Shelves replace this
             in build mode. Lv 3-5 storage caps are placeholders.
 
+2026-12-06  Stage B chassis: graybox car built in code (ChassisBuilder) with Roblox constraints, not the
+            Racing template yet. Reason: the template can't be pulled into Rojo from the cloud, and the
+            stat -> chassis mapping (attributes on the car) is the part worth keeping. Swap the body for
+            the template or a real model later; keep the attribute names.
+2026-12-06  Driving stats use a flatter performance multiplier per rarity (0.85-1.35, Config/Driving),
+            not the sale value multiplier (0.5-5). Condition factor 1.0 at 100%, 0.70 at 30%.
+2026-12-06  Drag times are timed from GREEN (reaction time counts). Anti-cheat floor = 85% of the ideal
+            DragSim time. Session-only bests (no saving in graybox).
+2026-12-06  Started stage B before the 5-player go gate, on the owner's "keep pushing".
+
 === [KNOWN-BUGS] ===
 (none yet)
 
 === [SESSIONS] ===
+2026-12-06  Prototype stage B: part-derived stats, drivable graybox hatchback, 2-lane drag strip, tests.
+            Not yet driven in Studio (written in the cloud); see the PR's Studio checklist.
 2026-12-06  Project skeleton set up from the plan (Rojo, Wally, configs, stage A services, docs).

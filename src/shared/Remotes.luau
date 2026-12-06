@@ -19,6 +19,7 @@ local EVENTS = {
 	Data_StateChanged = "Data_StateChanged", -- (state: ClientState)
 	Scavenge_PartRevealed = "Scavenge_PartRevealed", -- (part: ClientPart)
 	UI_Toast = "UI_Toast", -- (message: string)
+	Drive_DragUpdate = "Drive_DragUpdate", -- (update: DragUpdate) drag strip lights, time, result
 }
 
 -- Client -> server requests. Every handler validates its arguments (section 13).
@@ -28,6 +29,9 @@ local FUNCTIONS = {
 	Vehicle_RemovePart = "Vehicle_RemovePart", -- (lift: string, socket: string) -> (ok, message?)
 	Vehicle_Sell = "Vehicle_Sell", -- (lift: string) -> (ok, message?)
 	Garage_Upgrade = "Garage_Upgrade", -- () -> (ok, message?)
+	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
+	Drive_Return = "Drive_Return", -- () -> (ok, message?)
+	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
 }
 
 local Remotes = {
