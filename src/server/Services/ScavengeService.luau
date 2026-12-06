@@ -4,7 +4,7 @@
   Purpose:  Scrap piles and wrecks: hold-to-search prompts, per-player cooldowns, loot rolls.
             The server checks distance, cooldown and storage before every roll (section 13).
   Doc:      Development guideline, section 4.1 (Scavenging)
-  Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Config/Economy
+  Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Progression, Config/Economy
   Used by:  nothing (driven by ProximityPrompt.Triggered on the server)
   Remotes:  Scavenge_PartRevealed (server -> client)
   Studio:   Any BasePart tagged ScavengeSource with attribute SourceType = "Pile" | "Wreck"
@@ -22,6 +22,7 @@ local Rarities = require(Shared.Config.Rarities)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local LootRoll = require(script.Parent.Parent.Lib.LootRoll)
+local Progression = require(script.Parent.Parent.Lib.Progression)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
@@ -69,7 +70,12 @@ local function rollPart(player: Player, data: Types.PlayerData, wreckVehicleId: 
 		local sockets = Vehicles.ById[wreckVehicleId].Sockets
 		itemId = LootRoll.ItemForSocket(rng, wreckVehicleId, sockets[rng:NextInteger(1, #sockets)])
 	else
-		itemId = LootRoll.AnyItem(rng)
+		-- Only classes the player has unlocked, so pickup parts don't clutter a hatchback-only garage
+		local allowed: { [string]: boolean } = {}
+		for _, vehicleId in Progression.UnlockedVehicles(data) do
+			allowed[vehicleId] = true
+		end
+		itemId = LootRoll.AnyItem(rng, allowed)
 	end
 
 	return {

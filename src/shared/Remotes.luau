@@ -31,6 +31,10 @@ local FUNCTIONS = {
 	Vehicle_Sell = "Vehicle_Sell", -- (lift: string) -> (ok, message?)
 	Garage_Upgrade = "Garage_Upgrade", -- () -> (ok, message?)
 	Inventory_ScrapPart = "Inventory_ScrapPart", -- (uid: string) -> (ok, message?)
+	Upgrade_BuyTowTruck = "Upgrade_BuyTowTruck", -- (tier: number) -> (ok, message?)
+	Upgrade_BuyTool = "Upgrade_BuyTool", -- (toolId: string) -> (ok, message?)
+	Upgrade_PaintProject = "Upgrade_PaintProject", -- (lift: string, colourId: string) -> (ok, message?)
+	Repair_Part = "Repair_Part", -- (uid: string) -> (ok, message?)
 }
 
 local Remotes = {

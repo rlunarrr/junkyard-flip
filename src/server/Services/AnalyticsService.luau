@@ -67,6 +67,17 @@ function AnalyticsService.Onboarding(player: Player, stepName: string)
 	end)
 end
 
+-- Prints a progression purchase with the time since join, so playtests can be compared with the
+-- economy sim's pacing table (plan section 3). Print only; Roblox already gets the economy event.
+function AnalyticsService.Milestone(player: Player, name: string)
+	local session = sessions[player]
+	if not session then
+		return
+	end
+	local seconds = math.floor(os.clock() - session.JoinedAt)
+	print(string.format("[Playtest] %s: %s at %d min %02d s", player.Name, name, seconds // 60, seconds % 60))
+end
+
 function AnalyticsService.Init() end
 
 function AnalyticsService.Start()

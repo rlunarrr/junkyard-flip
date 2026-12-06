@@ -4,7 +4,7 @@
   Purpose:  Sends each player a snapshot of THEIR OWN state whenever it changes, plus toasts.
             The client only displays this; it never decides anything.
   Doc:      Development guideline, section 2 (Rules: server decides everything), section 13
-  Uses:     DataService, InventoryService, VehicleService, Config/Economy, Config/Game
+  Uses:     DataService, InventoryService, VehicleService, Progression, Config/Tools, Config/Game
   Used by:  ScavengeService, GarageService (toasts); StateController (client)
   Remotes:  Data_StateChanged, Data_RequestState, UI_Toast
 ]]
@@ -12,12 +12,13 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
-local Economy = require(Shared.Config.Economy)
 local Items = require(Shared.Config.Items)
 local GameConfig = require(Shared.Config.Game)
+local Tools = require(Shared.Config.Tools)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
+local Progression = require(script.Parent.Parent.Lib.Progression)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
@@ -42,6 +43,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 			HiddenFault = false, -- never reveal hidden faults to the client
 			FittedTo = fitted[uid],
 			ScrapValue = InventoryService.GetScrapValue(part),
+			RepairCost = (Progression.CheckRepair(data, part)),
 		})
 	end
 
@@ -54,6 +56,7 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 				VehicleId = project.VehicleId,
 				Sockets = table.clone(project.Sockets),
 				Price = price,
+				Paint = project.Paint,
 			})
 		end
 	end
@@ -80,13 +83,15 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		end
 	end
 
-	local nextLevel = Economy.GarageLevels[data.GarageLevel + 1]
-	local canUpgrade = nextLevel and nextLevel.Level <= Economy.GRAYBOX_MAX_GARAGE_LEVEL
+	local nextLevel = Progression.CheckGarageUpgrade(data)
 
 	return {
 		Cash = data.Cash,
 		GarageLevel = data.GarageLevel,
-		NextUpgradeCost = if canUpgrade then nextLevel.Cost else nil,
+		NextUpgradeCost = if nextLevel then nextLevel.Cost else nil,
+		TowTruckTier = data.TowTruckTier,
+		CanPaint = Progression.OwnsTool(data, Tools.PAINT_BOOTH_ID),
+		Offers = Progression.Offers(data),
 		StorageUsed = InventoryService.GetUsed(player),
 		StorageCap = InventoryService.GetCapacity(player),
 		Parts = parts,

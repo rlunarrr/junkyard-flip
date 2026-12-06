@@ -43,12 +43,14 @@ function LootRoll.ItemForSocket(rng: Random, vehicleId: string, socket: string):
 	return options[rng:NextInteger(1, #options)].Id
 end
 
--- Fully random part type from the vehicle classes enabled in this build.
-function LootRoll.AnyItem(rng: Random): string
+-- Fully random part type from the vehicle classes enabled in this build. Pass allowedVehicles
+-- (a set of vehicle ids) to only roll parts for classes the player has unlocked.
+function LootRoll.AnyItem(rng: Random, allowedVehicles: { [string]: boolean }?): string
 	local pool = {}
 	for _, item in Items.List do
 		local vehicle = Vehicles.ById[item.VehicleId]
-		if vehicle and vehicle.EnabledInGraybox then
+		local allowed = allowedVehicles == nil or allowedVehicles[item.VehicleId] == true
+		if vehicle and vehicle.EnabledInGraybox and allowed then
 			table.insert(pool, item.Id)
 		end
 	end
