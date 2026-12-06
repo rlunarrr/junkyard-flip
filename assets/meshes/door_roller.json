@@ -1,0 +1,204 @@
+{
+  "asset": "door_roller",
+  "pivot": "bottom centre on the floor; Root box 16x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 364,
+  "textures": {
+    "ColorMap": "assets/textures/door_roller_ColorMap.png",
+    "NormalMap": "assets/textures/door_roller_NormalMap.png",
+    "RoughnessMap": "assets/textures/door_roller_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/door_roller_MetalnessMap.png"
+  },
+  "meshes": {
+    "Posts": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.5,
+        0.0
+      ],
+      "size": [
+        16.0,
+        9.0,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "Hazard_Yellow": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.0,
+        -0.48
+      ],
+      "size": [
+        15.96,
+        2.0,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 72
+    },
+    "Hazard_Black": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.4,
+        -0.48
+      ],
+      "size": [
+        15.96,
+        2.0,
+        0.05
+      ],
+      "surfaceAppearance": true,
+      "triangles": 72
+    },
+    "RollHousing": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.5,
+        0.0
+      ],
+      "size": [
+        16.0,
+        1.0,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Slats": {
+      "role": "Paint",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        7.035,
+        0.0
+      ],
+      "size": [
+        14.8,
+        3.47,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "Slats_Dark": {
+      "role": "Paint",
+      "color": [
+        141,
+        146,
+        154
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        6.535,
+        0.0
+      ],
+      "size": [
+        14.8,
+        3.47,
+        0.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "BottomBar": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.65,
+        0.0
+      ],
+      "size": [
+        14.8,
+        0.3,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Handle": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.625,
+        -0.275
+      ],
+      "size": [
+        1.2,
+        0.15,
+        0.15
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        16,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/door_roller.fbx"
+}

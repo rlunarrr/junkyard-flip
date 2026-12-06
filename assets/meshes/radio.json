@@ -1,0 +1,116 @@
+{
+  "asset": "radio",
+  "pivot": "bottom centre on the floor; Root box 2x2x1 centred at (0, 1.0, 0), front -Z",
+  "triangles": 256,
+  "textures": {
+    "ColorMap": "assets/textures/radio_ColorMap.png",
+    "NormalMap": "assets/textures/radio_NormalMap.png",
+    "RoughnessMap": "assets/textures/radio_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/radio_MetalnessMap.png"
+  },
+  "meshes": {
+    "Body": {
+      "role": "Paint",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.66,
+        0.0
+      ],
+      "size": [
+        2.0,
+        1.32,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Speakers": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.66,
+        -0.47
+      ],
+      "size": [
+        1.84,
+        0.84,
+        0.06
+      ],
+      "surfaceAppearance": true,
+      "triangles": 120
+    },
+    "Dial": {
+      "role": "Light",
+      "color": [
+        255,
+        150,
+        30
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.95,
+        -0.47
+      ],
+      "size": [
+        0.3,
+        0.3,
+        0.06
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "Handle": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.174,
+        1.656,
+        0.086
+      ],
+      "size": [
+        1.635,
+        0.689,
+        0.277
+      ],
+      "surfaceAppearance": true,
+      "triangles": 80
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "center": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/radio.fbx"
+}

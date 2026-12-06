@@ -1,0 +1,160 @@
+{
+  "asset": "tool_chest",
+  "pivot": "bottom centre on the floor; Root box 4x4x2 centred at (0, 2.0, 0), front -Z",
+  "triangles": 608,
+  "textures": {
+    "ColorMap": "assets/textures/tool_chest_ColorMap.png",
+    "NormalMap": "assets/textures/tool_chest_NormalMap.png",
+    "RoughnessMap": "assets/textures/tool_chest_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/tool_chest_MetalnessMap.png"
+  },
+  "meshes": {
+    "Body": {
+      "role": "Paint",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.05,
+        0.05
+      ],
+      "size": [
+        3.8,
+        3.3,
+        1.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Lid": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.85,
+        0.05
+      ],
+      "size": [
+        4.0,
+        0.3,
+        1.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Drawer_Seams": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.51,
+        -0.94
+      ],
+      "size": [
+        3.7,
+        3.02,
+        0.12
+      ],
+      "surfaceAppearance": true,
+      "triangles": 72
+    },
+    "Drawer_Handles": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.04,
+        -0.94
+      ],
+      "size": [
+        3.1,
+        2.56,
+        0.069
+      ],
+      "surfaceAppearance": true,
+      "triangles": 100
+    },
+    "Casters": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "size": [
+        3.36,
+        0.4,
+        1.58
+      ],
+      "surfaceAppearance": true,
+      "triangles": 320
+    },
+    "PushBar": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.4,
+        0.92
+      ],
+      "size": [
+        3.6,
+        0.15,
+        0.15
+      ],
+      "surfaceAppearance": true,
+      "triangles": 28
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        4,
+        4,
+        2
+      ],
+      "center": [
+        0,
+        2.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/tool_chest.fbx"
+}

@@ -1,0 +1,138 @@
+{
+  "asset": "pillar",
+  "pivot": "bottom centre on the floor; Root box 1x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 180,
+  "textures": {
+    "ColorMap": "assets/textures/pillar_ColorMap.png",
+    "NormalMap": "assets/textures/pillar_NormalMap.png",
+    "RoughnessMap": "assets/textures/pillar_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/pillar_MetalnessMap.png"
+  },
+  "meshes": {
+    "Pillar": {
+      "role": "Paint",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        0.9,
+        9.4,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Base": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        1.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Cap": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.85,
+        0.0
+      ],
+      "size": [
+        1.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Hazard_Yellow": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.05,
+        -0.47
+      ],
+      "size": [
+        0.9,
+        1.5,
+        0.06
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "Hazard_Black": {
+      "role": "Plain",
+      "color": [
+        34,
+        34,
+        38
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.55,
+        -0.47
+      ],
+      "size": [
+        0.9,
+        1.5,
+        0.06
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        1,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/pillar.fbx"
+}

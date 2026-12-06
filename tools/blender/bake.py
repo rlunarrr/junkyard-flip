@@ -21,8 +21,12 @@ MAPS = ("ColorMap", "NormalMap", "RoughnessMap", "MetalnessMap")
 
 def surface_of(obj):
     role, mat, rgb = obj["role"], obj["roblox_material"], tuple(obj["rgb"])
-    if role in ("Trim", "Light", "Glass"):
+    if role in ("Trim", "Light", "Glass") or obj.name.startswith("SignFace"):
         return None
+    special = {"Concrete": "concrete", "Brick": "brick", "Asphalt": "asphalt", "Marble": "marble",
+               "WoodPlanks": "planks", "Grass": "leaf"}
+    if mat in special:
+        return special[mat]
     if mat == "CorrodedMetal":
         return "corroded"
     if role == "Rubber":
@@ -207,6 +211,67 @@ def build_surface(g, kind, obj):
         bumps = g.mr(g.math("MULTIPLY", wa.outputs["Fac"], wb.outputs["Fac"]), 0.55, 0.7)
         col = g.mixc(bumps, (0.86, 0.86, 0.86), (1, 1, 1))
         return col, g.mixf(bumps, 0.45, 0.28), 0.85, bumps, 0.5
+    if kind == "concrete":
+        speck = g.noise(40, 6)
+        blot = g.noise(1.5, 4)
+        col = g.mixc(g.mr(blot, 0.35, 0.65), (0.86, 0.86, 0.86), (1, 1, 1))
+        col = g.mixc(g.mr(speck, 0.62, 0.7), col, (0.7, 0.7, 0.7))
+        col = g.mixc(g.math("MULTIPLY", g.grime(0.4), 0.5), col, (0.6, 0.58, 0.55))
+        return col, g.mr(speck, 0.3, 0.7, 0.78, 0.92), 0.0, g.math("ADD", speck, g.math("MULTIPLY", fine, 0.5)), 0.25
+    if kind == "brick":
+        sep = g.n.new("ShaderNodeSeparateXYZ")
+        g.l.new(g.obj, sep.inputs[0])
+        uv = g.n.new("ShaderNodeCombineXYZ")
+        g.l.new(sep.outputs["X"], uv.inputs["X"])
+        g.l.new(sep.outputs["Z"], uv.inputs["Y"])   # Blender Z = Roblox up
+        g.l.new(sep.outputs["Y"], uv.inputs["Z"])
+        br = g.node("ShaderNodeTexBrick", Scale=1.0)
+        br.inputs["Mortar Size"].default_value = 0.035
+        br.inputs["Brick Width"].default_value = 1.0
+        br.inputs["Row Height"].default_value = 0.42
+        br.inputs["Color1"].default_value = (1, 1, 1, 1)
+        br.inputs["Color2"].default_value = (0.82, 0.82, 0.82, 1)
+        br.inputs["Mortar"].default_value = (1.6, 1.6, 1.6, 1)
+        g.l.new(uv.outputs[0], br.inputs["Vector"])
+        mortar = br.outputs["Fac"]
+        n = g.noise(18, 5)
+        col = g.mixc(g.mr(n, 0.3, 0.7), br.outputs["Color"], g.math("MULTIPLY", n, 1.0))
+        col = g.mixc(mortar, br.outputs["Color"], (1.0, 0.95, 0.9))
+        height = g.math("SUBTRACT", g.math("MULTIPLY", n, 0.25), mortar)
+        return col, g.mixf(mortar, 0.82, 0.95), 0.0, height, 0.9
+    if kind == "asphalt":
+        vor = g.node("ShaderNodeTexVoronoi", Scale=60.0)
+        g.l.new(g.obj, vor.inputs["Vector"])
+        agg = vor.outputs["Distance"]
+        col = g.mixc(g.mr(g.noise(3, 4), 0.3, 0.7), (0.85, 0.85, 0.85), (1.05, 1.05, 1.05))
+        col = g.mixc(g.mr(agg, 0.05, 0.0), col, (1.4, 1.4, 1.4))
+        return col, 0.9, 0.0, g.math("MULTIPLY", agg, -1.0), 0.4
+    if kind == "marble":
+        veins = g.node("ShaderNodeTexWave", Scale=1.2, Distortion=9.0, Detail=6.0)
+        g.l.new(g.obj, veins.inputs["Vector"])
+        col = g.mixc(g.mr(veins.outputs["Fac"], 0.0, 0.08), (0.72, 0.72, 0.74), (1, 1, 1))
+        return col, 0.12, 0.0, fine, 0.02
+    if kind == "planks":
+        sep = g.n.new("ShaderNodeSeparateXYZ")
+        g.l.new(g.obj, sep.inputs[0])
+        uv = g.n.new("ShaderNodeCombineXYZ")
+        g.l.new(sep.outputs["X"], uv.inputs["X"])
+        g.l.new(sep.outputs["Z"], uv.inputs["Y"])
+        br = g.node("ShaderNodeTexBrick", Scale=1.0)
+        br.inputs["Mortar Size"].default_value = 0.02
+        br.inputs["Brick Width"].default_value = 0.55
+        br.inputs["Row Height"].default_value = 3.0
+        g.l.new(uv.outputs[0], br.inputs["Vector"])
+        rings = g.node("ShaderNodeTexWave", Scale=2.5, Distortion=5.0, Detail=3.0)
+        rings.wave_type = "RINGS"
+        g.l.new(g.scaled(1, 1, 0.12), rings.inputs["Vector"])
+        col = g.mixc(rings.outputs["Fac"], (0.8, 0.8, 0.8), (1, 1, 1))
+        col = g.mixc(br.outputs["Fac"], col, (0.45, 0.42, 0.4))
+        return col, 0.6, 0.0, g.math("SUBTRACT", g.math("MULTIPLY", rings.outputs["Fac"], 0.2), br.outputs["Fac"]), 0.5
+    if kind == "leaf":
+        n = g.noise(6, 3)
+        col = g.mixc(g.mr(n, 0.3, 0.7), (0.82, 0.86, 0.8), (1, 1, 1))
+        return col, 0.55, 0.0, g.math("ADD", n, fine), 0.15
     if kind == "corroded":
         n = g.noise(4, 8)
         col = g.mixc(g.mr(n, 0.3, 0.7), (0.62, 0.55, 0.5), (1, 1, 1))

@@ -1,0 +1,138 @@
+{
+  "asset": "wall_window",
+  "pivot": "bottom centre on the floor; Root box 8x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 268,
+  "textures": {
+    "ColorMap": "assets/textures/wall_window_ColorMap.png",
+    "NormalMap": "assets/textures/wall_window_NormalMap.png",
+    "RoughnessMap": "assets/textures/wall_window_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/wall_window_MetalnessMap.png"
+  },
+  "meshes": {
+    "Wall": {
+      "role": "Paint",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.15,
+        0.0
+      ],
+      "size": [
+        8.0,
+        9.7,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Skirting": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Sill": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.4,
+        0.0
+      ],
+      "size": [
+        5.6,
+        0.2,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Glass": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "size": [
+        5.0,
+        4.0,
+        0.1
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "WindowFrame": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.5,
+        0.0
+      ],
+      "size": [
+        5.0,
+        4.0,
+        0.24
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/wall_window.fbx"
+}

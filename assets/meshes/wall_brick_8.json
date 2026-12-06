@@ -1,0 +1,94 @@
+{
+  "asset": "wall_brick_8",
+  "pivot": "bottom centre on the floor; Root box 8x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 132,
+  "textures": {
+    "ColorMap": "assets/textures/wall_brick_8_ColorMap.png",
+    "NormalMap": "assets/textures/wall_brick_8_NormalMap.png",
+    "RoughnessMap": "assets/textures/wall_brick_8_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/wall_brick_8_MetalnessMap.png"
+  },
+  "meshes": {
+    "Brick": {
+      "role": "Paint",
+      "color": [
+        160,
+        80,
+        60
+      ],
+      "material": "Brick",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        8.0,
+        9.4,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Skirting": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Cap": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.85,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/wall_brick_8.fbx"
+}

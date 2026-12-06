@@ -1,0 +1,116 @@
+{
+  "asset": "plant",
+  "pivot": "bottom centre on the floor; Root box 2x4x2 centred at (0, 2.0, 0), front -Z",
+  "triangles": 972,
+  "textures": {
+    "ColorMap": "assets/textures/plant_ColorMap.png",
+    "NormalMap": "assets/textures/plant_NormalMap.png",
+    "RoughnessMap": "assets/textures/plant_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/plant_MetalnessMap.png"
+  },
+  "meshes": {
+    "Pot": {
+      "role": "Paint",
+      "color": [
+        190,
+        110,
+        70
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "size": [
+        1.52,
+        1.2,
+        1.497
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "Soil": {
+      "role": "Plain",
+      "color": [
+        120,
+        92,
+        66
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.14,
+        0.0
+      ],
+      "size": [
+        1.26,
+        0.05,
+        1.228
+      ],
+      "surfaceAppearance": true,
+      "triangles": 52
+    },
+    "Leaves_Light": {
+      "role": "Plain",
+      "color": [
+        124,
+        156,
+        80
+      ],
+      "material": "Grass",
+      "transparency": 0.0,
+      "center": [
+        0.002,
+        2.567,
+        -0.002
+      ],
+      "size": [
+        2.016,
+        2.865,
+        2.008
+      ],
+      "surfaceAppearance": true,
+      "triangles": 352
+    },
+    "Leaves": {
+      "role": "Plain",
+      "color": [
+        104,
+        140,
+        70
+      ],
+      "material": "Grass",
+      "transparency": 0.0,
+      "center": [
+        -0.001,
+        2.368,
+        0.0
+      ],
+      "size": [
+        1.182,
+        2.48,
+        1.183
+      ],
+      "surfaceAppearance": true,
+      "triangles": 352
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        2,
+        4,
+        2
+      ],
+      "center": [
+        0,
+        2.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/plant.fbx"
+}

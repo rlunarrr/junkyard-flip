@@ -1,0 +1,94 @@
+{
+  "asset": "tube_light",
+  "pivot": "bottom centre on the floor; Root box 6x1x1 centred at (0, 0.5, 0), front -Z",
+  "triangles": 176,
+  "textures": {
+    "ColorMap": "assets/textures/tube_light_ColorMap.png",
+    "NormalMap": "assets/textures/tube_light_NormalMap.png",
+    "RoughnessMap": "assets/textures/tube_light_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/tube_light_MetalnessMap.png"
+  },
+  "meshes": {
+    "Bracket": {
+      "role": "Plain",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.5,
+        0.4
+      ],
+      "size": [
+        5.4,
+        0.4,
+        0.2
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Tube": {
+      "role": "Light",
+      "color": [
+        240,
+        240,
+        255
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.5,
+        -0.05
+      ],
+      "size": [
+        5.4,
+        0.45,
+        0.45
+      ],
+      "surfaceAppearance": false,
+      "triangles": 44
+    },
+    "EndCaps": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.5,
+        0.0
+      ],
+      "size": [
+        6.0,
+        1.0,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        6,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/tube_light.fbx"
+}

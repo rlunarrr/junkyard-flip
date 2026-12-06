@@ -1,0 +1,204 @@
+{
+  "asset": "shelf",
+  "pivot": "bottom centre on the floor; Root box 8x8x2 centred at (0, 4.0, 0), front -Z",
+  "triangles": 1116,
+  "textures": {
+    "ColorMap": "assets/textures/shelf_ColorMap.png",
+    "NormalMap": "assets/textures/shelf_NormalMap.png",
+    "RoughnessMap": "assets/textures/shelf_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/shelf_MetalnessMap.png"
+  },
+  "meshes": {
+    "Uprights": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "size": [
+        8.0,
+        8.0,
+        2.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 188
+    },
+    "Decks": {
+      "role": "Plain",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "DiamondPlate",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.235,
+        0.0
+      ],
+      "size": [
+        7.4,
+        5.67,
+        1.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 48
+    },
+    "Beams": {
+      "role": "Paint",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.325,
+        0.0
+      ],
+      "size": [
+        7.4,
+        5.85,
+        2.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 352
+    },
+    "Boxes_Red": {
+      "role": "Plain",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.438,
+        2.926,
+        0.0
+      ],
+      "size": [
+        6.123,
+        4.811,
+        1.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "Boxes_Yellow": {
+      "role": "Plain",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -1.544,
+        0.959,
+        0.0
+      ],
+      "size": [
+        1.071,
+        0.878,
+        1.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Boxes_White": {
+      "role": "Plain",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -1.508,
+        3.871,
+        0.0
+      ],
+      "size": [
+        3.984,
+        6.703,
+        1.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Boxes_Teal": {
+      "role": "Plain",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        1.081,
+        3.824,
+        0.0
+      ],
+      "size": [
+        3.954,
+        6.609,
+        1.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 132
+    },
+    "Boxes_Card": {
+      "role": "Plain",
+      "color": [
+        176,
+        124,
+        76
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -3.047,
+        6.645,
+        0.0
+      ],
+      "size": [
+        0.907,
+        1.151,
+        1.3
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        8,
+        2
+      ],
+      "center": [
+        0,
+        4.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/shelf.fbx"
+}

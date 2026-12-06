@@ -1,0 +1,248 @@
+{
+  "asset": "vending",
+  "pivot": "bottom centre on the floor; Root box 4x7x3 centred at (0, 3.5, 0), front -Z",
+  "triangles": 636,
+  "textures": {
+    "ColorMap": "assets/textures/vending_ColorMap.png",
+    "NormalMap": "assets/textures/vending_NormalMap.png",
+    "RoughnessMap": "assets/textures/vending_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/vending_MetalnessMap.png"
+  },
+  "meshes": {
+    "Cabinet": {
+      "role": "Paint",
+      "color": [
+        200,
+        40,
+        60
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.5,
+        0.04
+      ],
+      "size": [
+        4.0,
+        7.0,
+        2.92
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Window": {
+      "role": "Glass",
+      "color": [
+        150,
+        196,
+        220
+      ],
+      "material": "Glass",
+      "transparency": 0.45,
+      "center": [
+        -0.55,
+        3.6,
+        -1.46
+      ],
+      "size": [
+        2.3,
+        4.0,
+        0.08
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "Cans_White": {
+      "role": "Plain",
+      "color": [
+        240,
+        244,
+        244
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.175,
+        2.95,
+        -1.05
+      ],
+      "size": [
+        0.9,
+        2.3,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 56
+    },
+    "Cans_Brown": {
+      "role": "Plain",
+      "color": [
+        176,
+        124,
+        76
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.9,
+        3.4,
+        -1.05
+      ],
+      "size": [
+        1.45,
+        3.2,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 140
+    },
+    "Cans_Yellow": {
+      "role": "Plain",
+      "color": [
+        244,
+        204,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.625,
+        3.4,
+        -1.05
+      ],
+      "size": [
+        2.0,
+        3.2,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 112
+    },
+    "Cans_Teal": {
+      "role": "Plain",
+      "color": [
+        36,
+        170,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.175,
+        2.95,
+        -1.05
+      ],
+      "size": [
+        0.9,
+        0.5,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 56
+    },
+    "Cans_Red": {
+      "role": "Plain",
+      "color": [
+        214,
+        44,
+        44
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.075,
+        3.85,
+        -1.05
+      ],
+      "size": [
+        0.9,
+        2.3,
+        0.35
+      ],
+      "surfaceAppearance": true,
+      "triangles": 84
+    },
+    "CoinPanel": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.25,
+        4.025,
+        -1.46
+      ],
+      "size": [
+        0.9,
+        1.75,
+        0.08
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Slot": {
+      "role": "Plain",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -0.5,
+        0.75,
+        -1.46
+      ],
+      "size": [
+        1.8,
+        0.5,
+        0.08
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "SignFace": {
+      "role": "Light",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        6.3,
+        -1.46
+      ],
+      "size": [
+        3.6,
+        0.8,
+        0.08
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        4,
+        7,
+        3
+      ],
+      "center": [
+        0,
+        3.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/vending.fbx"
+}

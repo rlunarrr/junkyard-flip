@@ -1,0 +1,116 @@
+{
+  "asset": "display_platform",
+  "pivot": "bottom centre on the floor; Root box 16x1x20 centred at (0, 0.5, 0), front -Z",
+  "triangles": 276,
+  "textures": {
+    "ColorMap": "assets/textures/display_platform_ColorMap.png",
+    "NormalMap": "assets/textures/display_platform_NormalMap.png",
+    "RoughnessMap": "assets/textures/display_platform_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/display_platform_MetalnessMap.png"
+  },
+  "meshes": {
+    "Platform": {
+      "role": "Paint",
+      "color": [
+        230,
+        230,
+        235
+      ],
+      "material": "Marble",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.45,
+        0.0
+      ],
+      "size": [
+        15.7,
+        0.9,
+        19.7
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Top": {
+      "role": "Plain",
+      "color": [
+        245,
+        245,
+        248
+      ],
+      "material": "Marble",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.95,
+        0.0
+      ],
+      "size": [
+        15.4,
+        0.1,
+        19.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "ChromeEdge": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.475,
+        0.0
+      ],
+      "size": [
+        16.0,
+        0.95,
+        20.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "LedStrip": {
+      "role": "Light",
+      "color": [
+        120,
+        200,
+        255
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.125,
+        -9.835
+      ],
+      "size": [
+        15.6,
+        0.15,
+        0.03
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        16,
+        1,
+        20
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/display_platform.fbx"
+}

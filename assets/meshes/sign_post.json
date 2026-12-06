@@ -1,0 +1,160 @@
+{
+  "asset": "sign_post",
+  "pivot": "bottom centre on the floor; Root box 6x8x1 centred at (0, 4.0, 0), front -Z",
+  "triangles": 220,
+  "textures": {
+    "ColorMap": "assets/textures/sign_post_ColorMap.png",
+    "NormalMap": "assets/textures/sign_post_NormalMap.png",
+    "RoughnessMap": "assets/textures/sign_post_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/sign_post_MetalnessMap.png"
+  },
+  "meshes": {
+    "Posts": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.75,
+        0.3
+      ],
+      "size": [
+        5.2,
+        7.5,
+        0.38
+      ],
+      "surfaceAppearance": true,
+      "triangles": 72
+    },
+    "Board": {
+      "role": "Paint",
+      "color": [
+        40,
+        40,
+        60
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.9,
+        0.1
+      ],
+      "size": [
+        6.0,
+        3.0,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "SignFace": {
+      "role": "Plain",
+      "color": [
+        40,
+        40,
+        60
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.9,
+        -0.11
+      ],
+      "size": [
+        5.5,
+        2.5,
+        0.02
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    },
+    "BoardTrim": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        7.425,
+        0.1
+      ],
+      "size": [
+        6.0,
+        0.15,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "LampArms": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        7.625,
+        -0.075
+      ],
+      "size": [
+        3.08,
+        0.315,
+        0.396
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "SignLamps": {
+      "role": "Light",
+      "color": [
+        255,
+        244,
+        220
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        7.875,
+        -0.3
+      ],
+      "size": [
+        3.5,
+        0.25,
+        0.4
+      ],
+      "surfaceAppearance": false,
+      "triangles": 24
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        6,
+        8,
+        1
+      ],
+      "center": [
+        0,
+        4.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/sign_post.fbx"
+}

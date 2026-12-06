@@ -1,0 +1,116 @@
+{
+  "asset": "gate_16",
+  "pivot": "bottom centre on the floor; Root box 16x5x0.5 centred at (0, 2.5, 0), front -Z",
+  "triangles": 700,
+  "textures": {
+    "ColorMap": "assets/textures/gate_16_ColorMap.png",
+    "NormalMap": "assets/textures/gate_16_NormalMap.png",
+    "RoughnessMap": "assets/textures/gate_16_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/gate_16_MetalnessMap.png"
+  },
+  "meshes": {
+    "GatePosts": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "size": [
+        16.0,
+        5.0,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    },
+    "Frame": {
+      "role": "Paint",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.021,
+        2.5,
+        0.0
+      ],
+      "size": [
+        14.878,
+        4.4,
+        0.24
+      ],
+      "surfaceAppearance": true,
+      "triangles": 556
+    },
+    "SignBoard": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.85,
+        -0.16
+      ],
+      "size": [
+        2.5,
+        1.3,
+        0.08
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "SignFace": {
+      "role": "Plain",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.85,
+        -0.225
+      ],
+      "size": [
+        2.4,
+        1.2,
+        0.05
+      ],
+      "surfaceAppearance": false,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        16,
+        5,
+        0.5
+      ],
+      "center": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/gate_16.fbx"
+}

@@ -1,0 +1,94 @@
+{
+  "asset": "driveway",
+  "pivot": "bottom centre on the floor; Root box 16x0.2x16 centred at (0, 0.1, 0), front -Z",
+  "triangles": 128,
+  "textures": {
+    "ColorMap": "assets/textures/driveway_ColorMap.png",
+    "NormalMap": "assets/textures/driveway_NormalMap.png",
+    "RoughnessMap": "assets/textures/driveway_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/driveway_MetalnessMap.png"
+  },
+  "meshes": {
+    "Asphalt": {
+      "role": "Paint",
+      "color": [
+        60,
+        60,
+        66
+      ],
+      "material": "Asphalt",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.097,
+        0.0
+      ],
+      "size": [
+        16.0,
+        0.194,
+        16.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "EdgeLines": {
+      "role": "Plain",
+      "color": [
+        242,
+        242,
+        240
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.197,
+        0.0
+      ],
+      "size": [
+        15.1,
+        0.006,
+        16.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 24
+    },
+    "CentreDashes": {
+      "role": "Plain",
+      "color": [
+        242,
+        196,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.197,
+        -0.25
+      ],
+      "size": [
+        0.24,
+        0.006,
+        13.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 60
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        16,
+        0.2,
+        16
+      ],
+      "center": [
+        0,
+        0.1,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/driveway.fbx"
+}

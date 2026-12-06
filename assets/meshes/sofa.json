@@ -1,0 +1,160 @@
+{
+  "asset": "sofa",
+  "pivot": "bottom centre on the floor; Root box 8x3x3 centred at (0, 1.5, 0), front -Z",
+  "triangles": 772,
+  "textures": {
+    "ColorMap": "assets/textures/sofa_ColorMap.png",
+    "NormalMap": "assets/textures/sofa_NormalMap.png",
+    "RoughnessMap": "assets/textures/sofa_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/sofa_MetalnessMap.png"
+  },
+  "meshes": {
+    "Base": {
+      "role": "Paint",
+      "color": [
+        90,
+        58,
+        42
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.7,
+        0.0
+      ],
+      "size": [
+        7.8,
+        0.8,
+        2.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Cushions": {
+      "role": "Paint",
+      "color": [
+        110,
+        70,
+        50
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.35,
+        -0.4
+      ],
+      "size": [
+        6.3,
+        0.5,
+        2.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "Back": {
+      "role": "Paint",
+      "color": [
+        110,
+        70,
+        50
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.05,
+        1.1
+      ],
+      "size": [
+        7.8,
+        1.9,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 108
+    },
+    "Arms": {
+      "role": "Paint",
+      "color": [
+        110,
+        70,
+        50
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.6,
+        0.0
+      ],
+      "size": [
+        7.85,
+        1.0,
+        2.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 216
+    },
+    "Feet": {
+      "role": "Plain",
+      "color": [
+        128,
+        86,
+        54
+      ],
+      "material": "Wood",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        7.3,
+        0.3,
+        2.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Base_Front": {
+      "role": "Paint",
+      "color": [
+        90,
+        58,
+        42
+      ],
+      "material": "Fabric",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.375,
+        -1.45
+      ],
+      "size": [
+        8.0,
+        0.15,
+        0.1
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        3,
+        3
+      ],
+      "center": [
+        0,
+        1.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/sofa.fbx"
+}

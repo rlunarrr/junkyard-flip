@@ -1,0 +1,94 @@
+{
+  "asset": "fence_8",
+  "pivot": "bottom centre on the floor; Root box 8x5x0.5 centred at (0, 2.5, 0), front -Z",
+  "triangles": 368,
+  "textures": {
+    "ColorMap": "assets/textures/fence_8_ColorMap.png",
+    "NormalMap": "assets/textures/fence_8_NormalMap.png",
+    "RoughnessMap": "assets/textures/fence_8_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/fence_8_MetalnessMap.png"
+  },
+  "meshes": {
+    "Posts": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.5,
+        0.0
+      ],
+      "size": [
+        8.0,
+        5.0,
+        0.5
+      ],
+      "surfaceAppearance": true,
+      "triangles": 88
+    },
+    "Sheet": {
+      "role": "Paint",
+      "color": [
+        150,
+        155,
+        162
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.075,
+        2.45,
+        0.0
+      ],
+      "size": [
+        7.25,
+        4.5,
+        0.24
+      ],
+      "surfaceAppearance": true,
+      "triangles": 236
+    },
+    "TopRail": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        4.85,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.3,
+        0.4
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        5,
+        0.5
+      ],
+      "center": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/fence_8.fbx"
+}

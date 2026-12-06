@@ -3,6 +3,7 @@
 import bodies
 import garage
 import parts
+import pieces
 import scrapyard
 
 ASSETS = {}
@@ -36,6 +37,10 @@ _reg("d", "Wreck_bike", scrapyard.wreck_bike)
 _reg("e", "lift_2post", garage.lift_2post)
 _reg("e", "work_repair_bench", garage.work_repair_bench)
 _reg("e", "work_paint_booth", garage.work_paint_booth)
+# garage build pieces in batches of ~8 (f1..f4)
+for _i, _n in enumerate(pieces.BUILDERS):
+    _reg(f"f{_i // 9 + 1}", _n, pieces.BUILDERS[_n])
+    GROUPS.setdefault("f", []).append(_n)
 
 
 def resolve(args):

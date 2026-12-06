@@ -311,6 +311,31 @@
     },
     "uploadedAt": "2026-12-06T15:24:05+00:00"
   },
+  "door_roller": {
+    "assetId": "72338401664333",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_door_roller",
+    "fbx": "assets/meshes/door_roller.fbx",
+    "meshes": [
+      "BottomBar",
+      "Handle",
+      "Hazard_Black",
+      "Hazard_Yellow",
+      "Posts",
+      "RollHousing",
+      "Slats",
+      "Slats_Dark"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "137751694602418",
+      "MetalnessMap": "131795937970668",
+      "NormalMap": "99101237746054",
+      "RoughnessMap": "125959770834839"
+    },
+    "uploadedAt": "2026-12-06T15:55:09+00:00"
+  },
   "hatch_engine_i3": {
     "assetId": "105080257652935",
     "assetType": "Model",
@@ -947,6 +972,28 @@
     },
     "uploadedAt": "2026-12-06T15:28:24+00:00"
   },
+  "pillar": {
+    "assetId": "123608556764401",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_pillar",
+    "fbx": "assets/meshes/pillar.fbx",
+    "meshes": [
+      "Base",
+      "Cap",
+      "Hazard_Black",
+      "Hazard_Yellow",
+      "Pillar"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "136572560060800",
+      "MetalnessMap": "126939933971136",
+      "NormalMap": "75631887994033",
+      "RoughnessMap": "103510444192355"
+    },
+    "uploadedAt": "2026-12-06T15:55:32+00:00"
+  },
   "tow_flatbed": {
     "assetId": "78396304109558",
     "assetType": "Model",
@@ -1133,6 +1180,151 @@
       "RoughnessMap": "118839883154337"
     },
     "uploadedAt": "2026-12-06T15:34:18+00:00"
+  },
+  "wall_16": {
+    "assetId": "127382618809803",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_16",
+    "fbx": "assets/meshes/wall_16.fbx",
+    "meshes": [
+      "Cap",
+      "Joint",
+      "Skirting",
+      "Wall"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "134716313767998",
+      "MetalnessMap": "76146254854212",
+      "NormalMap": "111458127852507",
+      "RoughnessMap": "121778554546263"
+    },
+    "uploadedAt": "2026-12-06T15:53:42+00:00"
+  },
+  "wall_4": {
+    "assetId": "131774715691537",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_4",
+    "fbx": "assets/meshes/wall_4.fbx",
+    "meshes": [
+      "Cap",
+      "Skirting",
+      "Wall"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "106117672425237",
+      "MetalnessMap": "131590521046294",
+      "NormalMap": "85326185390286",
+      "RoughnessMap": "82357019031894"
+    },
+    "uploadedAt": "2026-12-06T15:52:56+00:00"
+  },
+  "wall_8": {
+    "assetId": "100619102326317",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_8",
+    "fbx": "assets/meshes/wall_8.fbx",
+    "meshes": [
+      "Cap",
+      "Skirting",
+      "Wall"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "96244301777964",
+      "MetalnessMap": "91342719913072",
+      "NormalMap": "82501962737614",
+      "RoughnessMap": "131730995741228"
+    },
+    "uploadedAt": "2026-12-06T15:53:21+00:00"
+  },
+  "wall_brick_8": {
+    "assetId": "116629398083110",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_brick_8",
+    "fbx": "assets/meshes/wall_brick_8.fbx",
+    "meshes": [
+      "Brick",
+      "Cap",
+      "Skirting"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "133941528763465",
+      "MetalnessMap": "78497390515240",
+      "NormalMap": "140372905813355",
+      "RoughnessMap": "103193604459437"
+    },
+    "uploadedAt": "2026-12-06T15:55:53+00:00"
+  },
+  "wall_door": {
+    "assetId": "81839210968298",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_door",
+    "fbx": "assets/meshes/wall_door.fbx",
+    "meshes": [
+      "DoorFrame",
+      "DoorHandle",
+      "DoorLeaf",
+      "DoorWindow",
+      "Skirting",
+      "Wall"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "136005435983691",
+      "MetalnessMap": "89099175380384",
+      "NormalMap": "74618480248758",
+      "RoughnessMap": "132869556943610"
+    },
+    "uploadedAt": "2026-12-06T15:54:21+00:00"
+  },
+  "wall_glass_8": {
+    "assetId": "75660628513512",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_glass_8",
+    "fbx": "assets/meshes/wall_glass_8.fbx",
+    "meshes": [
+      "Frame",
+      "Glass"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "103261588850989",
+      "MetalnessMap": "99622965014176",
+      "NormalMap": "112870002599269",
+      "RoughnessMap": "114536667564265"
+    },
+    "uploadedAt": "2026-12-06T15:56:25+00:00"
+  },
+  "wall_window": {
+    "assetId": "131087017309270",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_wall_window",
+    "fbx": "assets/meshes/wall_window.fbx",
+    "meshes": [
+      "Glass",
+      "Sill",
+      "Skirting",
+      "Wall",
+      "WindowFrame"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "128394061033437",
+      "MetalnessMap": "78733682721202",
+      "NormalMap": "115744145345876",
+      "RoughnessMap": "109887340550058"
+    },
+    "uploadedAt": "2026-12-06T15:54:43+00:00"
   },
   "work_paint_booth": {
     "assetId": "129589656296360",

@@ -1,0 +1,204 @@
+{
+  "asset": "workbench",
+  "pivot": "bottom centre on the floor; Root box 8x4x3 centred at (0, 2.0, 0), front -Z",
+  "triangles": 512,
+  "textures": {
+    "ColorMap": "assets/textures/workbench_ColorMap.png",
+    "NormalMap": "assets/textures/workbench_NormalMap.png",
+    "RoughnessMap": "assets/textures/workbench_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/workbench_MetalnessMap.png"
+  },
+  "meshes": {
+    "Top": {
+      "role": "Paint",
+      "color": [
+        176,
+        124,
+        76
+      ],
+      "material": "WoodPlanks",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        3.325,
+        0.0
+      ],
+      "size": [
+        8.0,
+        0.35,
+        3.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Legs": {
+      "role": "Plain",
+      "color": [
+        128,
+        86,
+        54
+      ],
+      "material": "Wood",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.575,
+        0.0
+      ],
+      "size": [
+        7.9,
+        3.15,
+        2.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 176
+    },
+    "Shelf": {
+      "role": "Plain",
+      "color": [
+        128,
+        86,
+        54
+      ],
+      "material": "WoodPlanks",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.7,
+        0.0
+      ],
+      "size": [
+        7.6,
+        0.2,
+        2.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Tyre": {
+      "role": "Rubber",
+      "color": [
+        36,
+        36,
+        40
+      ],
+      "material": "SmoothPlastic",
+      "transparency": 0.0,
+      "center": [
+        -2.7,
+        1.1,
+        0.0
+      ],
+      "size": [
+        1.6,
+        0.6,
+        1.6
+      ],
+      "surfaceAppearance": true,
+      "triangles": 128
+    },
+    "Toolbox": {
+      "role": "Plain",
+      "color": [
+        206,
+        50,
+        46
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.25,
+        3.7,
+        -0.1
+      ],
+      "size": [
+        1.5,
+        0.4,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Toolbox_Handle": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        1.25,
+        3.95,
+        -0.1
+      ],
+      "size": [
+        0.9,
+        0.08,
+        0.069
+      ],
+      "surfaceAppearance": true,
+      "triangles": 20
+    },
+    "Wrench": {
+      "role": "Plain",
+      "color": [
+        222,
+        226,
+        232
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -1.4,
+        3.53,
+        -0.6
+      ],
+      "size": [
+        1.2,
+        0.06,
+        0.527
+      ],
+      "surfaceAppearance": true,
+      "triangles": 12
+    },
+    "Vice": {
+      "role": "Plain",
+      "color": [
+        104,
+        128,
+        160
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -3.3,
+        3.75,
+        -1.0
+      ],
+      "size": [
+        0.8,
+        0.5,
+        0.8
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        8,
+        4,
+        3
+      ],
+      "center": [
+        0,
+        2.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/workbench.fbx"
+}

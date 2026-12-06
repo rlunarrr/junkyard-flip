@@ -1,0 +1,94 @@
+{
+  "asset": "spotlight",
+  "pivot": "bottom centre on the floor; Root box 2x3x2 centred at (0, 1.5, 0), front -Z",
+  "triangles": 456,
+  "textures": {
+    "ColorMap": "assets/textures/spotlight_ColorMap.png",
+    "NormalMap": "assets/textures/spotlight_NormalMap.png",
+    "RoughnessMap": "assets/textures/spotlight_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/spotlight_MetalnessMap.png"
+  },
+  "meshes": {
+    "Base": {
+      "role": "Plain",
+      "color": [
+        78,
+        82,
+        90
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        1.19,
+        0.0
+      ],
+      "size": [
+        2.0,
+        2.38,
+        2.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 284
+    },
+    "Can": {
+      "role": "Paint",
+      "color": [
+        28,
+        28,
+        32
+      ],
+      "material": "Metal",
+      "transparency": 0.0,
+      "center": [
+        -0.0,
+        2.372,
+        0.032
+      ],
+      "size": [
+        0.96,
+        1.249,
+        1.236
+      ],
+      "surfaceAppearance": true,
+      "triangles": 112
+    },
+    "Lens": {
+      "role": "Light",
+      "color": [
+        255,
+        244,
+        220
+      ],
+      "material": "Neon",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        2.058,
+        -0.41
+      ],
+      "size": [
+        0.8,
+        0.684,
+        0.5
+      ],
+      "surfaceAppearance": false,
+      "triangles": 60
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        2,
+        3,
+        2
+      ],
+      "center": [
+        0,
+        1.5,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/spotlight.fbx"
+}

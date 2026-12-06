@@ -1,0 +1,94 @@
+{
+  "asset": "wall_4",
+  "pivot": "bottom centre on the floor; Root box 4x10x1 centred at (0, 5.0, 0), front -Z",
+  "triangles": 132,
+  "textures": {
+    "ColorMap": "assets/textures/wall_4_ColorMap.png",
+    "NormalMap": "assets/textures/wall_4_NormalMap.png",
+    "RoughnessMap": "assets/textures/wall_4_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/wall_4_MetalnessMap.png"
+  },
+  "meshes": {
+    "Wall": {
+      "role": "Paint",
+      "color": [
+        163,
+        162,
+        158
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        5.0,
+        0.0
+      ],
+      "size": [
+        4.0,
+        9.4,
+        0.9
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Skirting": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "size": [
+        4.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    },
+    "Cap": {
+      "role": "Plain",
+      "color": [
+        118,
+        117,
+        114
+      ],
+      "material": "Concrete",
+      "transparency": 0.0,
+      "center": [
+        0.0,
+        9.85,
+        0.0
+      ],
+      "size": [
+        4.0,
+        0.3,
+        1.0
+      ],
+      "surfaceAppearance": true,
+      "triangles": 44
+    }
+  },
+  "extra": {
+    "root": {
+      "size": [
+        4,
+        10,
+        1
+      ],
+      "center": [
+        0,
+        5.0,
+        0
+      ]
+    }
+  },
+  "fbx": "assets/meshes/wall_4.fbx"
+}
