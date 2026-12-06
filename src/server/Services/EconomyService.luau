@@ -4,7 +4,7 @@
   Purpose:  The ONLY place cash is added or removed. Every change logs an economy event.
   Doc:      Development guideline, section 3 (Economy rules), section 15.1 (economy events)
   Uses:     DataService, AnalyticsService
-  Used by:  VehicleService (sales), GarageService (upgrades), InventoryService (scrap)
+  Used by:  VehicleService (sales), GarageService (upgrades), InventoryService (scrap), BuildService (pieces, refunds)
   Remotes:  Economy_CashEarned (server -> client, for the floating cash effect)
 ]]
 
@@ -49,6 +49,20 @@ function EconomyService.TrySpend(player: Player, amount: number, sink: string): 
 	amount = math.floor(amount)
 	data.Cash -= amount
 	AnalyticsService.LogEconomy(player, false, amount, data.Cash, sink)
+	DataService.MarkChanged(player)
+	return true
+end
+
+-- Gives back cash the player spent (build mode delete refunds, undo). Not income: it doesn't
+-- raise LifetimeEarned or show the floating cash effect.
+function EconomyService.Refund(player: Player, amount: number, source: string): boolean
+	local data = DataService.Get(player)
+	if not data or not isValidAmount(amount) or amount <= 0 then
+		return false
+	end
+	amount = math.floor(amount)
+	data.Cash += amount
+	AnalyticsService.LogEconomy(player, true, amount, data.Cash, source)
 	DataService.MarkChanged(player)
 	return true
 end

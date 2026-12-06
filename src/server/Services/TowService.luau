@@ -410,7 +410,14 @@ local function tryDeliver(player: Player, towable: Towable)
 		return
 	end
 	local data = DataService.Get(player)
-	local lift = data and TowRules.FreeLift(data.Projects)
+	-- Only lifts placed in the garage count (build mode: a picked-up lift's project stays saved)
+	local activeProjects = {}
+	if data then
+		for _, slot in VehicleService.ActiveLifts(data) do
+			activeProjects[slot] = data.Projects[slot]
+		end
+	end
+	local lift = data and TowRules.FreeLift(activeProjects)
 	if not lift then
 		local now = os.clock()
 		if now - towable.LastNoRoomToast > NO_ROOM_TOAST_SECONDS then
