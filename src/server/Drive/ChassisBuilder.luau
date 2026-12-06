@@ -13,7 +13,7 @@
   Studio:   Workspace/Vehicles/Car_<UserId> (tag: DrivableVehicle). Tow trucks also get a "Hitch"
             attachment on Body and a HitchBall. Attributes on the model:
             OwnerUserId, VehicleId, Kind ("Project" | "Truck"), TowMass, Lift, TopSpeed, PeakAccel, BrakeDecel, SteerAngle,
-            ReverseTopSpeed, Gears, DrivenWheels, WheelRadius, Class, Overall
+            ReverseTopSpeed, Gears, DrivenWheels, WheelRadius, TyreFriction, OffroadFriction, Class, Overall
   Notes:    When the real hatchback model exists, keep these part and constraint names and the
             attributes, and DriveController keeps working.
 ]]
@@ -240,6 +240,7 @@ function ChassisBuilder.Apply(model: Model, params: VehicleStats.ChassisParams, 
 	model:SetAttribute("ReverseTopSpeed", params.ReverseTopSpeed)
 	model:SetAttribute("Gears", params.Gears)
 	model:SetAttribute("TyreFriction", params.TyreFriction)
+	model:SetAttribute("OffroadFriction", params.OffroadFriction)
 	model:SetAttribute("Class", stats.Class)
 	model:SetAttribute("Overall", stats.Overall)
 	model:SetAttribute("Mass", ChassisBuilder.GetMass(model))

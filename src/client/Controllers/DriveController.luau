@@ -8,6 +8,7 @@
               from the VehicleSeat (keyboard, gamepad and mobile thumbstick all work) and runs the
               wheel motors and steering from the stats the server wrote on the car
             - Driving HUD: speed, gear, RPM bar, Flip (R), Hitch (H, tow trucks) and Put away
+            - Tyre grip follows the ground under each wheel (Off-road grip stat on dirt, grass, sand)
             - Tow truck button (section 5.4); a hitched load's TowMass is added to the car's mass
             - Drag strip HUD: lights, result and best time
             The server decides stats and times; this only drives the physics it was handed and shows.
@@ -240,7 +241,46 @@ type Active = {
 	Seat: VehicleSeat,
 	Axles: { [string]: HingeConstraint },
 	Steers: { HingeConstraint },
+	Wheels: { [string]: BasePart },
+	WheelFriction: { [string]: number }, -- last friction set per wheel
+	NextSurfaceCheck: number,
+	Surface: string, -- "Road" | "Loose", for the HUD
 }
+
+-- Section 4.5 off-road grip: friction of each wheel follows the ground under it. The driver's
+-- client owns the physics, so setting it here is what the simulation uses.
+local surfaceParams = RaycastParams.new()
+surfaceParams.FilterType = Enum.RaycastFilterType.Exclude
+surfaceParams.IgnoreWater = true
+
+local function updateSurfaces(car: Active, params: VehicleStats.ChassisParams, radius: number)
+	local now = os.clock()
+	if now < car.NextSurfaceCheck then
+		return
+	end
+	car.NextSurfaceCheck = now + Driving.SURFACE_CHECK_INTERVAL
+	surfaceParams.FilterDescendantsInstances = { car.Model, player.Character :: Instance }
+	local loose = 0
+	for corner, wheel in car.Wheels do
+		local down = -car.Body.CFrame.UpVector * (radius + 1.5)
+		local hit = workspace:Raycast(wheel.Position, down, surfaceParams)
+		if not hit then
+			continue -- in the air: keep the last value
+		end
+		local material = hit.Material.Name
+		local surface = Driving.SURFACES[material]
+		if surface and surface.Kind == "Loose" then
+			loose += 1
+		end
+		local friction = DriveModel.SurfaceFriction(params, material)
+		if car.WheelFriction[corner] ~= friction then
+			car.WheelFriction[corner] = friction
+			local current = wheel.CurrentPhysicalProperties
+			wheel.CustomPhysicalProperties = PhysicalProperties.new(current.Density, friction, 0, 100, 1)
+		end
+	end
+	car.Surface = if loose >= 2 then "Loose" else "Road"
+end
 
 local active: Active? = nil
 
@@ -257,6 +297,7 @@ local function paramsOf(model: Model): VehicleStats.ChassisParams
 		BrakeDecel = attr(model, "BrakeDecel", 40),
 		SteerAngle = attr(model, "SteerAngle", 25),
 		TyreFriction = attr(model, "TyreFriction", 1),
+		OffroadFriction = attr(model, "OffroadFriction", 0.6),
 		SpringStiffnessMult = 1,
 		ReverseTopSpeed = attr(model, "ReverseTopSpeed", 20),
 		Gears = attr(model, "Gears", 4),
@@ -331,11 +372,14 @@ local function driveStep()
 		hinge.TargetAngle = Driving.STEER_SIGN * steer * angle
 	end
 
+	updateSurfaces(car, params, radius)
+
 	if hitchButton.Visible then
 		hitchButton.Text = if model:GetAttribute("Towing") == true then "Unhitch (H)" else "Hitch (H)"
 	end
 	speedLabel.Text = `{mph(speed)} mph`
-	gearLabel.Text = if throttle < 0 and speed < 2 then "R" else `Gear {gear.Gear}`
+	gearLabel.Text = (if throttle < 0 and speed < 2 then "R" else `Gear {gear.Gear}`)
+		.. (if car.Surface == "Loose" then "  ·  off-road" else "")
 	rpmFill.Size = UDim2.new((gear.Rpm - Driving.IDLE_RPM) / (Driving.REDLINE_RPM - Driving.IDLE_RPM), 0, 1, 0)
 end
 
@@ -359,7 +403,12 @@ local function startDriving(seat: VehicleSeat)
 	end
 	local axles: { [string]: HingeConstraint } = {}
 	local steers: { HingeConstraint } = {}
+	local wheels: { [string]: BasePart } = {}
 	for _, corner in CORNERS do
+		local wheel = model:FindFirstChild(`Wheel_{corner}`)
+		if wheel and wheel:IsA("BasePart") then
+			wheels[corner] = wheel
+		end
 		local axle = model:FindFirstChild(`Axle_{corner}`)
 		if axle and axle:IsA("HingeConstraint") then
 			axles[corner] = axle
@@ -369,7 +418,17 @@ local function startDriving(seat: VehicleSeat)
 			table.insert(steers, steerHinge)
 		end
 	end
-	active = { Model = model, Body = body, Seat = seat, Axles = axles, Steers = steers }
+	active = {
+		Model = model,
+		Body = body,
+		Seat = seat,
+		Axles = axles,
+		Steers = steers,
+		Wheels = wheels,
+		WheelFriction = {},
+		NextSurfaceCheck = 0,
+		Surface = "Road",
+	}
 	hitchButton.Visible = model:GetAttribute("Kind") == "Truck"
 	speedo.Visible = true
 	cards.Visible = false

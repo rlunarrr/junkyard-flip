@@ -40,6 +40,7 @@ export type ChassisParams = {
 	BrakeDecel: number, -- studs/s²
 	SteerAngle: number, -- degrees
 	TyreFriction: number,
+	OffroadFriction: number, -- loose-ground friction before the surface factor
 	SpringStiffnessMult: number,
 	ReverseTopSpeed: number,
 	Gears: number,
@@ -160,6 +161,7 @@ function VehicleStats.ToChassis(vehicleId: string, stats: Stats): ChassisParams
 		BrakeDecel = lerp(class.BrakeDecel, stats.Braking / 100),
 		SteerAngle = lerp(class.SteerAngle, stats.Handling / 100),
 		TyreFriction = lerp(class.TyreFriction, stats.Handling / 100),
+		OffroadFriction = lerp(class.OffroadFriction, stats.OffroadGrip / 100),
 		SpringStiffnessMult = lerp(class.SpringStiffness, stats.Handling / 100),
 		ReverseTopSpeed = class.ReverseTopSpeed,
 		Gears = stats.Gears,

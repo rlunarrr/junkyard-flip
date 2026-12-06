@@ -345,6 +345,7 @@ local function onDataChanged(player: Player)
 		or params.TopSpeed ~= car.Params.TopSpeed
 		or params.PeakAccel ~= car.Params.PeakAccel
 		or params.TyreFriction ~= car.Params.TyreFriction
+		or params.OffroadFriction ~= car.Params.OffroadFriction
 		or params.BrakeDecel ~= car.Params.BrakeDecel
 	then
 		car.Stats, car.Params = stats, params

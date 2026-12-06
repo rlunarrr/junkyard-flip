@@ -9,6 +9,7 @@
             - two cars of the same model with different parts give clearly different drag times
               (section 4.5 "Done when")
             - the drag-run state machine: staging, lights, jump start, finish time, timeout
+            - ground surfaces: dirt/grass/sand use the Off-road grip stat, tarmac uses Handling
             - tow trucks: every tier drivable with a hitch; towing rules (tier, distance, tow
               points, load share, wreck mix, which lift a towed wreck lands on)
             Runs in Studio on Play when Config/Game.RUN_TESTS_IN_STUDIO is true. Output: Output window.
@@ -157,6 +158,29 @@ local function testDriveModel()
 	check(
 		DragSim.Run(six, Driving.DRAG_LENGTH_STUDS).Time < DragSim.Run(four, Driving.DRAG_LENGTH_STUDS).Time,
 		"6 gears should beat 4 gears"
+	)
+
+	-- Surfaces: tarmac uses Handling grip, dirt uses Off-road grip, sand is worse than dirt
+	local offroadStats = statsOf(BASIC, 2, 1.0)
+	local roadParams = VehicleStats.ToChassis("car_hatch", offroadStats)
+	check(DriveModel.SurfaceFriction(roadParams, "Asphalt") == roadParams.TyreFriction, "tarmac uses tyre friction")
+	check(
+		DriveModel.SurfaceFriction(roadParams, "SmoothPlastic") == roadParams.TyreFriction,
+		"unknown surfaces count as road"
+	)
+	check(
+		DriveModel.SurfaceFriction(roadParams, "Sand") < DriveModel.SurfaceFriction(roadParams, "Ground"),
+		"sand grips less than dirt"
+	)
+	local lifted = statsOf(UPGRADED, 2, 1.0)
+	local liftedParams = VehicleStats.ToChassis("car_hatch", lifted)
+	check(
+		DriveModel.SurfaceFriction(liftedParams, "Ground") > DriveModel.SurfaceFriction(roadParams, "Ground"),
+		"better Off-road grip must grip more on dirt"
+	)
+	check(
+		DriveModel.SurfaceFriction(roadParams, "Ground") < DriveModel.SurfaceFriction(roadParams, "Asphalt"),
+		"a basic car grips less on dirt than on tarmac"
 	)
 
 	-- The weakest possible car must still finish the strip

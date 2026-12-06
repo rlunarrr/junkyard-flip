@@ -20,6 +20,7 @@ export type ChassisClass = {
 	BrakeDecel: Range, -- studs/s², from the Braking stat
 	SteerAngle: Range, -- degrees at standstill, from the Handling stat
 	TyreFriction: Range, -- wheel friction on tarmac, from the Handling stat
+	OffroadFriction: Range, -- wheel friction on loose ground (dirt, grass, sand), from OffroadGrip
 	SpringStiffness: Range, -- multiplier on the stiffness that holds the car at SUSPENSION_SAG
 
 	ReverseTopSpeed: number,
@@ -106,6 +107,32 @@ local Driving = {
 	AERO_DRAG = 0.0008, -- studs/s² per (studs/s)²
 	COAST_BRAKE_DECEL = 6, -- engine braking with no throttle
 
+	-- Ground surfaces (section 4.5: off-road grip). The client raycasts under each wheel and sets
+	-- its friction: "Road" surfaces use TyreFriction (Handling); "Loose" ones use OffroadFriction
+	-- (Off-road grip stat) × Factor. Names are Enum.Material names (terrain or parts).
+	-- Anything not listed counts as Road with Factor 1.
+	SURFACES = {
+		Asphalt = { Kind = "Road", Factor = 1 },
+		Pavement = { Kind = "Road", Factor = 1 },
+		Concrete = { Kind = "Road", Factor = 1 },
+		Cobblestone = { Kind = "Road", Factor = 0.95 },
+		Brick = { Kind = "Road", Factor = 0.95 },
+		Slate = { Kind = "Road", Factor = 0.95 },
+		Basalt = { Kind = "Road", Factor = 0.95 },
+		Ground = { Kind = "Loose", Factor = 1 }, -- dirt trails
+		Rock = { Kind = "Loose", Factor = 1 },
+		Pebble = { Kind = "Loose", Factor = 0.95 },
+		Grass = { Kind = "Loose", Factor = 0.9 },
+		LeafyGrass = { Kind = "Loose", Factor = 0.85 },
+		Sand = { Kind = "Loose", Factor = 0.7 },
+		Sandstone = { Kind = "Loose", Factor = 0.9 },
+		Mud = { Kind = "Loose", Factor = 0.6 },
+		Snow = { Kind = "Loose", Factor = 0.55 },
+		Glacier = { Kind = "Loose", Factor = 0.4 },
+		Ice = { Kind = "Loose", Factor = 0.3 },
+	} :: { [string]: { Kind: string, Factor: number } },
+	SURFACE_CHECK_INTERVAL = 0.1, -- seconds between wheel ground checks (client)
+
 	-- Steering gets tighter at speed so fast cars don't spin out.
 	STEER_SPEED_FALLOFF = 0.55, -- at top speed the steer angle is (1 - this) of the standstill angle
 	STEER_RATE = 3, -- how fast the wheels turn, radians/s
@@ -128,6 +155,7 @@ local Driving = {
 			BrakeDecel = { Min = 35, Max = 110 },
 			SteerAngle = { Min = 22, Max = 36 },
 			TyreFriction = { Min = 0.8, Max = 1.6 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.8, Max = 1.4 },
 			ReverseTopSpeed = 25,
 			DefaultGears = 4,
@@ -148,6 +176,7 @@ local Driving = {
 			BrakeDecel = { Min = 30, Max = 95 },
 			SteerAngle = { Min = 20, Max = 32 },
 			TyreFriction = { Min = 0.8, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.7, Max = 1.2 },
 			ReverseTopSpeed = 22,
 			DefaultGears = 5,
@@ -169,6 +198,7 @@ local Driving = {
 			BrakeDecel = { Min = 30, Max = 90 },
 			SteerAngle = { Min = 20, Max = 32 },
 			TyreFriction = { Min = 0.9, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.8, Max = 1.2 },
 			ReverseTopSpeed = 22,
 			DefaultGears = 4,
@@ -191,6 +221,7 @@ local Driving = {
 			BrakeDecel = { Min = 30, Max = 90 },
 			SteerAngle = { Min = 18, Max = 30 },
 			TyreFriction = { Min = 0.9, Max = 1.5 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 0.9, Max = 1.3 },
 			ReverseTopSpeed = 20,
 			DefaultGears = 5,
@@ -213,6 +244,7 @@ local Driving = {
 			BrakeDecel = { Min = 30, Max = 95 },
 			SteerAngle = { Min = 18, Max = 30 },
 			TyreFriction = { Min = 1.0, Max = 1.6 },
+			OffroadFriction = { Min = 0.35, Max = 1.15 },
 			SpringStiffness = { Min = 1.0, Max = 1.4 },
 			ReverseTopSpeed = 20,
 			DefaultGears = 6,
