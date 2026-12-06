@@ -7,7 +7,7 @@
             tested in isolation (Tests/ProgressionTests). Services do the spending.
   Doc:      Development guideline, section 3 (Economy rules), 4.3 (Repair), 5.2 (Garage levels),
             5.4 (Tow trucks), 8.3 (Pickup from Lv 3)
-  Uses:     Config/Economy, Config/Tools, Config/Vehicles, Config/Items, Config/Rarities, Types
+  Uses:     Referral (invite voucher price), Config/Economy, Config/Tools, Config/Vehicles, Config/Items, Config/Rarities, Types
   Used by:  GarageService, UpgradeService, RepairService, VehicleService, ScavengeService,
             ClientStateService, Tests/ProgressionTests
 ]]
@@ -20,6 +20,7 @@ local Vehicles = require(Shared.Config.Vehicles)
 local Items = require(Shared.Config.Items)
 local Rarities = require(Shared.Config.Rarities)
 local Types = require(Shared.Types)
+local Referral = require(script.Parent.Referral)
 
 local Progression = {}
 
@@ -55,6 +56,11 @@ function Progression.CheckTowTruck(data: Types.PlayerData, tier: number): (Econo
 		return nil, `Buy the {previous and previous.Name or "previous truck"} first`
 	end
 	return truck, nil
+end
+
+-- Price this player pays, after the invite voucher (section 6.3: 50% off the Flatbed).
+function Progression.TowTruckCost(data: Types.PlayerData, truck: Economy.TowTruck): number
+	return Referral.TowTruckCost(data, truck.Id, truck.Cost)
 end
 
 -- Tools (work pieces) --------------------------------------------------------------------------
@@ -219,7 +225,7 @@ function Progression.Offers(data: Types.PlayerData): { Types.ShopOffer }
 			Kind = "TowTruck",
 			Id = truck.Id,
 			Name = truck.Name,
-			Cost = truck.Cost,
+			Cost = Progression.TowTruckCost(data, truck),
 			Unlocks = truck.Unlocks,
 			Status = status,
 			LockedReason = reason,

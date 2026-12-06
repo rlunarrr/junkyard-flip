@@ -55,6 +55,8 @@ local function makeData(garageLevel: number, towTier: number, tools: { string }?
 		Tickets = { GoldenPile = 0, BarnFindKey = 0 },
 		ReferralRewardsThisWeek = 0,
 		ReferralWeekStart = 0,
+		Referral = { ReferredBy = 0, PlaySeconds = 0, Done = false },
+		Vouchers = {},
 		RebirthCount = 0,
 		Settings = { Music = 0.6, Sfx = 0.8 },
 		Onboarding = { GuaranteedSearchesLeft = 0 },

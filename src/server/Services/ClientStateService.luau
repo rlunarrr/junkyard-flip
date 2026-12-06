@@ -4,7 +4,7 @@
   Purpose:  Sends each player a snapshot of THEIR OWN state whenever it changes, plus toasts.
             The client only displays this; it never decides anything.
   Doc:      Development guideline, section 2 (Rules: server decides everything), section 13
-  Uses:     DataService, InventoryService, VehicleService, Progression, Config/Tools, Config/Game
+  Uses:     DataService, InventoryService, VehicleService, CrewService, CrewBoost, Progression, Config/Tools, Config/Game
   Used by:  ScavengeService, GarageService (toasts); StateController (client)
   Remotes:  Data_StateChanged, Data_RequestState, UI_Toast
 ]]
@@ -19,10 +19,13 @@ local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local Progression = require(script.Parent.Parent.Lib.Progression)
+local CrewBoost = require(script.Parent.Parent.Lib.CrewBoost)
+local Crew = require(Shared.Config.Crew)
 
 local DataService = require(script.Parent.DataService)
 local InventoryService = require(script.Parent.InventoryService)
 local VehicleService = require(script.Parent.VehicleService)
+local CrewService = require(script.Parent.CrewService)
 
 local ClientStateService = {}
 
@@ -98,6 +101,14 @@ function ClientStateService.Build(player: Player): Types.ClientState?
 		Projects = projects,
 		Onboarding = onboarding,
 		GameVersion = GameConfig.GAME_VERSION,
+		Crew = {
+			Boost = CrewService.GetBoost(player),
+			NextFriendAdds = CrewBoost.NextFriendAdds(#CrewService.GetFriends(player)),
+			Friends = CrewService.GetFriends(player),
+		},
+		GoldenPileTickets = data.Tickets.GoldenPile,
+		GoldenPileArmed = player:GetAttribute("GoldenPileArmed") == true,
+		FlatbedVoucher = (data.Vouchers[Crew.INVITEE_VOUCHER_ID] or 0) > 0,
 	}
 end
 

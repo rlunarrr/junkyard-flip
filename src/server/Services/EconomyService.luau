@@ -3,7 +3,7 @@
   EconomyService
   Purpose:  The ONLY place cash is added or removed. Every change logs an economy event.
   Doc:      Development guideline, section 3 (Economy rules), section 15.1 (economy events)
-  Uses:     DataService, AnalyticsService
+  Uses:     DataService, AnalyticsService, CrewService (Crew Boost)
   Used by:  VehicleService (sales), GarageService (upgrades), InventoryService (scrap)
   Remotes:  Economy_CashEarned (server -> client, for the floating cash effect)
 ]]
@@ -13,6 +13,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
 local DataService = require(script.Parent.DataService)
 local AnalyticsService = require(script.Parent.AnalyticsService)
+local CrewService = require(script.Parent.CrewService)
 
 local EconomyService = {}
 
@@ -53,9 +54,9 @@ function EconomyService.TrySpend(player: Player, amount: number, sink: string): 
 	return true
 end
 
--- Crew Boost (section 6.1) ships in version 1; graybox has no boost.
-function EconomyService.GetCrewBoost(_player: Player): number
-	return 1
+-- Crew Boost (section 6.1): the only place the boost is read for prices. CrewService keeps it.
+function EconomyService.GetCrewBoost(player: Player): number
+	return CrewService.GetBoost(player)
 end
 
 return EconomyService

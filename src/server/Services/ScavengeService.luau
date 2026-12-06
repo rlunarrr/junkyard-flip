@@ -6,7 +6,7 @@
   Doc:      Development guideline, section 4.1 (Scavenging)
   Uses:     DataService, InventoryService, VehicleService, ClientStateService, LootRoll, Progression, Config/Economy
   Used by:  nothing (driven by ProximityPrompt.Triggered on the server)
-  Remotes:  Scavenge_PartRevealed (server -> client)
+  Remotes:  Scavenge_PartRevealed (server -> client), Scavenge_ArmGoldenPile (Golden Pile ticket, 6.3)
   Studio:   Any BasePart tagged ScavengeSource with attribute SourceType = "Pile" | "Wreck"
             (wrecks also need VehicleId). Graybox ones live in Workspace/Zones/Scrapyard.
 ]]
@@ -21,6 +21,8 @@ local Vehicles = require(Shared.Config.Vehicles)
 local Rarities = require(Shared.Config.Rarities)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
+local Crew = require(Shared.Config.Crew)
+local RateLimiter = require(script.Parent.Parent.Lib.RateLimiter)
 local LootRoll = require(script.Parent.Parent.Lib.LootRoll)
 local Progression = require(script.Parent.Parent.Lib.Progression)
 
@@ -37,6 +39,39 @@ local rng = Random.new()
 local readyAt: { [Instance]: { [Player]: number } } = {}
 
 local ScavengeService = {}
+
+-- Golden Pile ticket (section 6.3, viral engine table): the player arms it, the next pile search
+-- uses it. Armed state is a server-set player attribute so ClientStateService can show it.
+local GOLDEN_ATTRIBUTE = "GoldenPileArmed"
+
+local function useGoldenTicket(player: Player, data: Types.PlayerData): boolean
+	if player:GetAttribute(GOLDEN_ATTRIBUTE) ~= true then
+		return false
+	end
+	player:SetAttribute(GOLDEN_ATTRIBUTE, nil)
+	if data.Tickets.GoldenPile <= 0 then
+		return false
+	end
+	data.Tickets.GoldenPile -= 1
+	DataService.MarkChanged(player)
+	return true
+end
+
+function ScavengeService.ArmGoldenPile(player: Player, on: boolean): (boolean, string?)
+	local data = DataService.Get(player)
+	if not data then
+		return false, "Still loading"
+	end
+	if on and data.Tickets.GoldenPile <= 0 then
+		ClientStateService.Toast(player, "You have no Golden Pile tickets")
+		return false, "You have no Golden Pile tickets"
+	end
+	player:SetAttribute(GOLDEN_ATTRIBUTE, if on then true else nil)
+	DataService.MarkChanged(player)
+	local message = if on then "Golden Pile ticket ready: search any scrap pile" else "Ticket put away"
+	ClientStateService.Toast(player, message)
+	return true, message
+end
 
 local function rollPart(player: Player, data: Types.PlayerData, wreckVehicleId: string?): Types.PartInstance
 	local missing = VehicleService.GetMissingSockets(player)
@@ -124,12 +159,17 @@ local function onSearch(player: Player, source: BasePart)
 	local wreckVehicleId = if isWreck then source:GetAttribute("VehicleId") :: string? else nil
 	local count = if isWreck then rng:NextInteger(Economy.WRECK_PARTS_MIN, Economy.WRECK_PARTS_MAX) else 1
 	count = math.min(count, free)
+	local golden = not isWreck and useGoldenTicket(player, data)
 
 	local revealed = Remotes.GetEvent(Remotes.Events.Scavenge_PartRevealed)
 	local announced = Remotes.GetEvent(Remotes.Events.Scavenge_LegendaryAnnounced)
 	local legendaryId = Rarities.List[#Rarities.List].Id
 	for index = 1, count do
 		local part = rollPart(player, data, wreckVehicleId)
+		if golden then
+			part.Rarity = math.max(part.Rarity, Crew.GOLDEN_PILE_MIN_RARITY)
+			ClientStateService.Toast(player, "Golden Pile: Good or better guaranteed!")
+		end
 		local uid = InventoryService.AddPart(player, part)
 		if uid then
 			-- Stagger multi-part wreck reveals so each card is readable
@@ -191,6 +231,15 @@ function ScavengeService.Start()
 	CollectionService:GetInstanceRemovedSignal(TAG):Connect(function(instance)
 		readyAt[instance] = nil
 	end)
+	Remotes.GetFunction(Remotes.Functions.Scavenge_ArmGoldenPile).OnServerInvoke = function(player, on)
+		if not RateLimiter.Allow(player, "Scavenge_ArmGoldenPile") then
+			return false, "Slow down"
+		end
+		if typeof(on) ~= "boolean" then
+			return false, "Bad request"
+		end
+		return ScavengeService.ArmGoldenPile(player, on)
+	end
 	Players.PlayerRemoving:Connect(function(player)
 		for _, perSource in readyAt do
 			perSource[player] = nil

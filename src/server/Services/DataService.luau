@@ -6,7 +6,8 @@
             DataService.Get(player) and call DataService.MarkChanged(player) after editing it.
   Doc:      Development guideline, section 3 (Saving, Player data shape)
   Uses:     ProfileStore (Wally: ServerStorage/ServerPackages), Config/Game, Config/Economy
-  Used by:  Every other service; ClientStateService listens to OnChanged
+  Used by:  Every other service; ClientStateService listens to OnChanged; ReferralService uses
+            SendMessage/OnMessage for offline inviter rewards (section 6.3 step 6)
   Notes:    While Config/Game.SAVING_ENABLED is false it uses ProfileStore's Mock store
             (in memory, nothing saved), which is what prototype stage A asks for.
 ]]
@@ -50,6 +51,8 @@ local TEMPLATE: Types.PlayerData = {
 	Tickets = { GoldenPile = 0, BarnFindKey = 0 },
 	ReferralRewardsThisWeek = 0,
 	ReferralWeekStart = 0,
+	Referral = { ReferredBy = 0, PlaySeconds = 0, Done = false },
+	Vouchers = {},
 	RebirthCount = 0,
 	Settings = { Music = 0.6, Sfx = 0.8 },
 	Onboarding = { GuaranteedSearchesLeft = Economy.GUARANTEED_FIRST_SEARCHES },
@@ -62,6 +65,7 @@ local DataService = {}
 
 local store: any
 local profiles: { [Player]: any } = {}
+local messageHandlers: { [string]: (Player, any) -> boolean } = {}
 local loadedCallbacks: { (Player, Types.PlayerData) -> () } = {}
 local changedCallbacks: { (Player) -> () } = {}
 local pendingChange: { [Player]: boolean } = {}
@@ -104,6 +108,15 @@ local function onPlayerAdded(player: Player)
 	end
 
 	profiles[player] = profile
+	-- Messages other servers queued for this player while they were offline (ProfileStore
+	-- MessageAsync). A handler returns true once it has applied the message.
+	profile:MessageHandler(function(message: any, processed: () -> ())
+		local handler = if typeof(message) == "table" then messageHandlers[message.Type] else nil
+		if handler and handler(player, message) then
+			processed()
+			DataService.MarkChanged(player)
+		end
+	end)
 	for _, callback in loadedCallbacks do
 		task.spawn(callback, player, profile.Data)
 	end
@@ -143,6 +156,29 @@ function DataService.OnLoaded(callback: (Player, Types.PlayerData) -> ())
 	for player, profile in profiles do
 		task.spawn(callback, player, profile.Data)
 	end
+end
+
+-- True during a player's very first session (their profile was just created).
+function DataService.IsNewProfile(player: Player): boolean
+	local profile = profiles[player]
+	return profile ~= nil and profile.SessionLoadCount <= 1
+end
+
+-- Queues a message on another player's profile, online or not (yields; ProfileStore MessageAsync).
+-- It is delivered to the OnMessage handler for message.Type when that profile is next active.
+function DataService.SendMessage(userId: number, message: { [string]: any }): boolean
+	local ok, result = pcall(function()
+		return store:MessageAsync(`Player_{userId}`, message)
+	end)
+	if not ok then
+		warn(`[DataService] MessageAsync to {userId} failed: {result}`)
+	end
+	return ok and result == true
+end
+
+-- Register before players load (in a service's Init). handler returns true when applied.
+function DataService.OnMessage(messageType: string, handler: (Player, any) -> boolean)
+	messageHandlers[messageType] = handler
 end
 
 function DataService.OnChanged(callback: (Player) -> ())
