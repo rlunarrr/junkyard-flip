@@ -10,8 +10,9 @@
   Doc:      Development guideline, section 4.4 step 4, 4.5 (Implementation), 9 (block out first)
   Uses:     Config/Driving, VehicleStats (ChassisParams)
   Used by:  DriveService
-  Studio:   Workspace/Vehicles/Car_<UserId> (tag: DrivableVehicle). Attributes on the model:
-            OwnerUserId, VehicleId, Lift, TopSpeed, PeakAccel, BrakeDecel, SteerAngle,
+  Studio:   Workspace/Vehicles/Car_<UserId> (tag: DrivableVehicle). Tow trucks also get a "Hitch"
+            attachment on Body and a HitchBall. Attributes on the model:
+            OwnerUserId, VehicleId, Kind ("Project" | "Truck"), TowMass, Lift, TopSpeed, PeakAccel, BrakeDecel, SteerAngle,
             ReverseTopSpeed, Gears, DrivenWheels, WheelRadius, Class, Overall
   Notes:    When the real hatchback model exists, keep these part and constraint names and the
             attributes, and DriveController keeps working.
@@ -83,13 +84,13 @@ function ChassisBuilder.Build(vehicleId: string, ownerUserId: number, pivot: CFr
 	local axleY = r
 	local bodyCF = pivot * CFrame.new(0, axleY + 0.3, 0)
 	local body = part("Body", class.BodySize, bodyCF, model)
-	body.Color = BODY_COLOR
+	body.Color = class.BodyColor or BODY_COLOR
 	body.CustomPhysicalProperties = PhysicalProperties.new(class.BodyDensity, 0.3, 0)
 	model.PrimaryPart = body
 
 	local cabin =
 		part("Cabin", class.CabinSize, bodyCF * CFrame.new(0, class.BodySize.Y / 2 + class.CabinSize.Y / 2, 1), model)
-	cabin.Color = BODY_COLOR
+	cabin.Color = class.BodyColor or BODY_COLOR
 	cabin.Transparency = 0.4
 	cabin.Massless = true
 	weld(body, cabin)
@@ -113,6 +114,18 @@ function ChassisBuilder.Build(vehicleId: string, ownerUserId: number, pivot: CFr
 	nose.Color = Color3.fromRGB(230, 190, 40)
 	nose.Massless = true
 	weld(body, nose)
+
+	-- Tow point (tow trucks): attachment "Hitch" on Body, plus a visible ball (TowService uses it)
+	if class.Hitch then
+		local hitchCF = pivot * CFrame.new(class.Hitch + Vector3.new(0, axleY, 0))
+		attachment("Hitch", body, hitchCF)
+		local ball = part("HitchBall", Vector3.new(0.8, 0.8, 0.8), hitchCF, model)
+		ball.Shape = Enum.PartType.Ball
+		ball.Color = Color3.fromRGB(40, 40, 40)
+		ball.CanCollide = false
+		ball.Massless = true
+		weld(body, ball)
+	end
 
 	local halfTrack = class.TrackWidth / 2
 	local halfBase = class.WheelBase / 2

@@ -36,6 +36,19 @@ export type ChassisClass = {
 	BodyDensity: number, -- heavy, low body keeps the centre of mass low (no flipping)
 	WheelDensity: number,
 	SuspensionTravel: number, -- studs up and down from rest
+	Hitch: Vector3?, -- tow point, relative to the point between the axles at axle height (tow trucks)
+	BodyColor: Color3?, -- graybox colour; project cars use their paint job instead
+}
+
+-- Tow trucks are owned, not built, so their stats are fixed here instead of coming from parts.
+export type TruckStats = {
+	TopSpeed: number,
+	Acceleration: number,
+	Handling: number,
+	Braking: number,
+	OffroadGrip: number,
+	Cooling: number,
+	Gears: number,
 }
 
 local Driving = {
@@ -149,7 +162,106 @@ local Driving = {
 			WheelDensity = 1,
 			SuspensionTravel = 0.9,
 		},
+		-- Tow trucks (section 5.4). Dimensions and hitch points from Models/VehicleLayouts.
+		tow_rusty = { -- shares the pickup layout
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 16, Max = 55 },
+			BrakeDecel = { Min = 30, Max = 90 },
+			SteerAngle = { Min = 20, Max = 32 },
+			TyreFriction = { Min = 0.9, Max = 1.5 },
+			SpringStiffness = { Min = 0.8, Max = 1.2 },
+			ReverseTopSpeed = 22,
+			DefaultGears = 4,
+			DrivenWheels = "Rear",
+			BodySize = Vector3.new(7, 1.8, 17),
+			CabinSize = Vector3.new(6.2, 2.8, 5.5),
+			WheelRadius = 1.75,
+			WheelWidth = 1.2,
+			WheelBase = 11.6,
+			TrackWidth = 6.6,
+			BodyDensity = 2.2,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.3, 9.6),
+			BodyColor = Color3.fromRGB(150, 95, 60), -- rust
+		},
+		tow_flatbed = {
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 16, Max = 55 },
+			BrakeDecel = { Min = 30, Max = 90 },
+			SteerAngle = { Min = 18, Max = 30 },
+			TyreFriction = { Min = 0.9, Max = 1.5 },
+			SpringStiffness = { Min = 0.9, Max = 1.3 },
+			ReverseTopSpeed = 20,
+			DefaultGears = 5,
+			DrivenWheels = "Rear",
+			BodySize = Vector3.new(7.4, 2, 23),
+			CabinSize = Vector3.new(7, 3.4, 5.5),
+			WheelRadius = 1.9,
+			WheelWidth = 1.4,
+			WheelBase = 14,
+			TrackWidth = 7,
+			BodyDensity = 2.4,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.2, 12.4),
+			BodyColor = Color3.fromRGB(230, 150, 30), -- tow-truck orange
+		},
+		tow_wrecker = {
+			TopSpeed = { Min = 50, Max = 120 },
+			PeakAccel = { Min = 18, Max = 60 },
+			BrakeDecel = { Min = 30, Max = 95 },
+			SteerAngle = { Min = 18, Max = 30 },
+			TyreFriction = { Min = 1.0, Max = 1.6 },
+			SpringStiffness = { Min = 1.0, Max = 1.4 },
+			ReverseTopSpeed = 20,
+			DefaultGears = 6,
+			DrivenWheels = "All",
+			BodySize = Vector3.new(7.4, 2, 20),
+			CabinSize = Vector3.new(7, 3.4, 5.5),
+			WheelRadius = 1.9,
+			WheelWidth = 1.4,
+			WheelBase = 12,
+			TrackWidth = 7,
+			BodyDensity = 2.6,
+			WheelDensity = 1,
+			SuspensionTravel = 0.9,
+			Hitch = Vector3.new(0, -0.6, 11.4),
+			BodyColor = Color3.fromRGB(200, 40, 40), -- wrecker red
+		},
 	} :: { [string]: ChassisClass },
+
+	-- Fixed tow truck stats (0-100), keyed by Config/Economy.TowTrucks Id. GUESSES: slow and
+	-- sure-footed, each tier a step better. They map through the classes above like project cars.
+	Trucks = {
+		tow_rusty = {
+			TopSpeed = 35,
+			Acceleration = 40,
+			Handling = 40,
+			Braking = 45,
+			OffroadGrip = 55,
+			Cooling = 45,
+			Gears = 4,
+		},
+		tow_flatbed = {
+			TopSpeed = 50,
+			Acceleration = 50,
+			Handling = 45,
+			Braking = 60,
+			OffroadGrip = 55,
+			Cooling = 60,
+			Gears = 5,
+		},
+		tow_wrecker = {
+			TopSpeed = 55,
+			Acceleration = 70,
+			Handling = 50,
+			Braking = 70,
+			OffroadGrip = 70,
+			Cooling = 75,
+			Gears = 6,
+		},
+	} :: { [string]: TruckStats },
 
 	-- Driving session rules (DriveService)
 	DESPAWN_EMPTY_SECONDS = 120, -- a car nobody sits in is returned after this long

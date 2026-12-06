@@ -37,6 +37,8 @@ local FUNCTIONS = {
 	Upgrade_PaintProject = "Upgrade_PaintProject", -- (lift: string, colourId: string) -> (ok, message?)
 	Repair_Part = "Repair_Part", -- (uid: string) -> (ok, message?)
 	Drive_Spawn = "Drive_Spawn", -- (lift: string) -> (ok, message?) test drive a finished project
+	Drive_SpawnTruck = "Drive_SpawnTruck", -- () -> (ok, message?) drive your best tow truck
+	Tow_Hitch = "Tow_Hitch", -- () -> (ok, message?) hitch the nearest towable, or unhitch
 	Drive_Return = "Drive_Return", -- () -> (ok, message?)
 	Drive_Flip = "Drive_Flip", -- () -> (ok, message?) put the car back on its wheels
 }

@@ -3,7 +3,7 @@
   Server (bootstrap)
   Purpose:  Builds the graybox world if needed, then initialises and starts every service in order.
   Doc:      Development guideline, section 2 (Project setup and code architecture)
-  Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Services/*, Tests/LootAndPriceTests,
+  Uses:     Graybox/GrayboxWorld, Graybox/DragStripWorld, Graybox/TowWorld, Services/*, Tests/LootAndPriceTests,
             Tests/ProgressionTests, Tests/DrivingTests
   Studio:   ServerScriptService/Server
 ]]
@@ -19,6 +19,7 @@ Remotes.GetEvent(Remotes.Events.Data_StateChanged)
 
 require(script.Graybox.GrayboxWorld).Build()
 require(script.Graybox.DragStripWorld).Build() -- after GrayboxWorld: it places a car pad per garage plot
+require(script.Graybox.TowWorld).Build() -- towable wreck spawn markers in the scrapyard
 
 local Services = script.Services
 -- Order matters: a service may only use services listed above it in Start().
@@ -35,6 +36,7 @@ local ORDER = {
 	"ScavengeService",
 	"DriveService",
 	"DragStripService",
+	"TowService",
 }
 
 local loaded = {}

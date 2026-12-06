@@ -9,9 +9,12 @@
             - two cars of the same model with different parts give clearly different drag times
               (section 4.5 "Done when")
             - the drag-run state machine: staging, lights, jump start, finish time, timeout
+            - tow trucks: every tier drivable with a hitch; towing rules (tier, distance, tow
+              points, load share, wreck mix, which lift a towed wreck lands on)
             Runs in Studio on Play when Config/Game.RUN_TESTS_IN_STUDIO is true. Output: Output window.
   Doc:      Development guideline, section 4.5, 15.2 (Testing)
-  Uses:     VehicleStats, DriveModel, DragSim, Config/Driving, Drive/DragRun
+  Uses:     VehicleStats, DriveModel, DragSim, Config/Driving, Config/Towing, Config/Economy,
+            Drive/DragRun, Drive/TowRules
   Used by:  Server bootstrap
 ]]
 
@@ -24,6 +27,9 @@ local DriveModel = require(Shared.DriveModel)
 local DragSim = require(Shared.DragSim)
 local Types = require(Shared.Types)
 local DragRun = require(script.Parent.Parent.Drive.DragRun)
+local TowRules = require(script.Parent.Parent.Drive.TowRules)
+local Towing = require(Shared.Config.Towing)
+local Economy = require(Shared.Config.Economy)
 
 local SOCKETS = { "Engine", "Gearbox", "Wheels", "Suspension", "Exhaust", "Radiator" }
 local BASIC = {
@@ -245,8 +251,67 @@ local function testDragRun()
 	check(slow.State == "Aborted", `expected Aborted after the timeout, got {slow.State}`)
 end
 
+local function testTowTrucks()
+	-- Every enabled tow truck has a chassis class, fixed stats and a hitch; better tiers are better
+	local lastOverall = -1
+	for _, truck in Economy.TowTrucks do
+		local class = Driving.Classes[truck.Id]
+		local fixed = Driving.Trucks[truck.Id]
+		check(class ~= nil and fixed ~= nil, `{truck.Id} needs Config/Driving.Classes and .Trucks entries`)
+		if class and fixed then
+			check(class.Hitch ~= nil, `{truck.Id} needs a Hitch point`)
+			local stats = VehicleStats.FromFixed(fixed)
+			check(stats.Overall > lastOverall, `{truck.Id} should rate higher than the tier below`)
+			lastOverall = stats.Overall
+			check(
+				DragSim.Run(VehicleStats.ToChassis(truck.Id, stats), Driving.DRAG_LENGTH_STUDS).Finished,
+				`{truck.Id} must finish the drag strip`
+			)
+		end
+	end
+end
+
+local function testTowRules()
+	local load: TowRules.Load = { RequiredTier = 2, MaxHitches = 2, Hitched = {} }
+	check(not TowRules.CanHitch(load, 1, 1, 5), "a Rusty pickup must not hitch a tier-2 load")
+	check(not TowRules.CanHitch(load, 1, 2, Towing.HITCH_DISTANCE + 1), "too far away must not hitch")
+	check(TowRules.CanHitch(load, 1, 2, 5), "tier 2 truck close by should hitch")
+	table.insert(load.Hitched, 1)
+	check(not TowRules.CanHitch(load, 1, 3, 5), "the same player can't hitch twice")
+	check(TowRules.CanHitch(load, 2, 3, 5), "a second truck can take the second tow point")
+	table.insert(load.Hitched, 2)
+	check(not TowRules.CanHitch(load, 3, 3, 5), "no third tow point on a 2-truck load")
+
+	check(TowRules.TowMassPerTruck(700, 2) == 700 * Towing.TOW_LOAD_FACTOR / 2, "two trucks share the load")
+	check(TowRules.TowMassPerTruck(700, 0) == 0, "no trucks, no load")
+
+	check(TowRules.TierForVehicle("car_hatch") == 1, "any truck tows a hatchback wreck")
+	check(TowRules.TierForVehicle("car_pickup") == 2, "pickup wrecks need the Flatbed")
+
+	local rng = Random.new(7)
+	local counts: { [string]: number } = {}
+	for _ = 1, 4000 do
+		local id = TowRules.PickWreckVehicle(rng)
+		counts[id] = (counts[id] or 0) + 1
+	end
+	local hatchShare = (counts.car_hatch or 0) / 4000
+	check(hatchShare > 0.7 and hatchShare < 0.8, `hatchback wrecks should be ~75%, got {hatchShare}`)
+
+	local projects: { [string]: Types.Project } = {
+		["1"] = { VehicleId = "car_hatch", Sockets = { Engine = "a" } },
+		["3"] = { VehicleId = "car_hatch", Sockets = {} },
+		["2"] = { VehicleId = "car_hatch", Sockets = {} },
+	}
+	check(TowRules.FreeLift(projects) == "2", "a towed wreck goes to the lowest empty lift")
+	projects["2"].Sockets.Engine = "b"
+	projects["3"].Sockets.Engine = "c"
+	check(TowRules.FreeLift(projects) == nil, "no empty lift = nowhere to unload")
+end
+
 return function(): boolean
 	failures = 0
+	testTowTrucks()
+	testTowRules()
 	testStats()
 	testDriveModel()
 	testDragTimes()

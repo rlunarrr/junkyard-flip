@@ -6,7 +6,7 @@
   Doc:      Development guideline, section 4.2 (Building vehicles), 4.4 (Selling), 4.1 step 6 (first project)
   Uses:     DataService, InventoryService, EconomyService, LootRoll, Progression, RateLimiter, PriceFormula,
             Config/Vehicles, Config/Items, Config/Economy, Config/Rarities
-  Used by:  GarageService (new lifts), ScavengeService (missing sockets), ClientStateService
+  Used by:  TowService (towed-home wrecks), GarageService (new lifts), ScavengeService (missing sockets), ClientStateService
   Remotes:  Vehicle_FitPart, Vehicle_RemovePart, Vehicle_Sell
 ]]
 
@@ -79,6 +79,34 @@ function VehicleService.EnsureProjects(player: Player)
 		end
 	end
 	DataService.MarkChanged(player)
+end
+
+-- A wreck towed home whole (TowService, section 5.4): it replaces the empty project on `lift`
+-- and arrives with `partCount` random parts already fitted (normal rarity and condition rolls).
+function VehicleService.StartProjectFromWreck(player: Player, lift: string, vehicleId: string, partCount: number): boolean
+	local data = DataService.Get(player)
+	local existing = data and data.Projects[lift]
+	local vehicle = Vehicles.ById[vehicleId]
+	if not data or not existing or next(existing.Sockets) ~= nil or not vehicle then
+		return false
+	end
+	local project: Types.Project = { VehicleId = vehicleId, Sockets = {} }
+	data.Projects[lift] = project
+	local sockets = table.clone(vehicle.Sockets)
+	for _ = 1, math.min(partCount, #sockets) do
+		local socket = table.remove(sockets, rng:NextInteger(1, #sockets)) :: string
+		local uid = InventoryService.AddPart(player, {
+			ItemId = LootRoll.ItemForSocket(rng, vehicleId, socket),
+			Rarity = LootRoll.Rarity(rng),
+			Condition = LootRoll.Condition(rng),
+			HiddenFault = false,
+		}, true) -- fitted parts don't use storage
+		if uid then
+			project.Sockets[socket] = uid
+		end
+	end
+	DataService.MarkChanged(player)
+	return true
 end
 
 -- Sockets the player still needs and has no spare part for, lowest lift first.

@@ -127,6 +127,29 @@ function VehicleStats.Calculate(project: Types.Project, getPart: (string) -> Typ
 	}
 end
 
+-- Stats for something with fixed numbers instead of parts (tow trucks, Config/Driving.Trucks).
+function VehicleStats.FromFixed(fixed: Driving.TruckStats): Stats
+	local overallSum, weightSum = 0, 0
+	for _, name in Driving.STAT_NAMES do
+		local weight = Driving.OVERALL_WEIGHTS[name] or 0
+		overallSum += (fixed :: any)[name] * weight
+		weightSum += weight
+	end
+	local overall = math.floor(overallSum / weightSum + 0.5)
+	return {
+		TopSpeed = fixed.TopSpeed,
+		Acceleration = fixed.Acceleration,
+		Handling = fixed.Handling,
+		Braking = fixed.Braking,
+		OffroadGrip = fixed.OffroadGrip,
+		Cooling = fixed.Cooling,
+		Overall = overall,
+		Class = VehicleStats.ClassFor(overall),
+		Gears = fixed.Gears,
+		Complete = true,
+	}
+end
+
 function VehicleStats.ToChassis(vehicleId: string, stats: Stats): ChassisParams
 	local class = Driving.Classes[vehicleId]
 	assert(class, `No chassis class for {vehicleId} in Config/Driving.Classes`)
