@@ -311,6 +311,52 @@
     },
     "uploadedAt": "2026-12-06T15:24:05+00:00"
   },
+  "compressor": {
+    "assetId": "99501230202942",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_compressor",
+    "fbx": "assets/meshes/compressor.fbx",
+    "meshes": [
+      "Feet",
+      "Gauge",
+      "HoseCoil",
+      "Motor",
+      "PushHandle",
+      "Tank",
+      "Wheels"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "122849928044005",
+      "MetalnessMap": "103096411047461",
+      "NormalMap": "72057180854297",
+      "RoughnessMap": "71902080854322"
+    },
+    "uploadedAt": "2026-12-06T15:58:46+00:00"
+  },
+  "container": {
+    "assetId": "128676282406121",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_container",
+    "fbx": "assets/meshes/container.fbx",
+    "meshes": [
+      "CornerCastings",
+      "Doors",
+      "LockBars",
+      "Ribs",
+      "Shell"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "98490758210020",
+      "MetalnessMap": "110845447603740",
+      "NormalMap": "113899947096129",
+      "RoughnessMap": "87181004010700"
+    },
+    "uploadedAt": "2026-12-06T16:00:28+00:00"
+  },
   "door_roller": {
     "assetId": "72338401664333",
     "assetType": "Model",
@@ -335,6 +381,43 @@
       "RoughnessMap": "125959770834839"
     },
     "uploadedAt": "2026-12-06T15:55:09+00:00"
+  },
+  "floor_concrete": {
+    "assetId": "79235195740528",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_floor_concrete",
+    "fbx": "assets/meshes/floor_concrete.fbx",
+    "meshes": [
+      "Slab"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "130888937346423",
+      "MetalnessMap": "90386709708093",
+      "NormalMap": "94544803976417",
+      "RoughnessMap": "132823038672654"
+    },
+    "uploadedAt": "2026-12-06T15:57:30+00:00"
+  },
+  "floor_epoxy": {
+    "assetId": "138532277337568",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_floor_epoxy",
+    "fbx": "assets/meshes/floor_epoxy.fbx",
+    "meshes": [
+      "Lines",
+      "Slab"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "73172639639468",
+      "MetalnessMap": "96532356427234",
+      "NormalMap": "110032828864958",
+      "RoughnessMap": "72964951753903"
+    },
+    "uploadedAt": "2026-12-06T15:57:55+00:00"
   },
   "hatch_engine_i3": {
     "assetId": "105080257652935",
@@ -628,6 +711,26 @@
       "RoughnessMap": "112192076753315"
     },
     "uploadedAt": "2026-12-06T15:20:18+00:00"
+  },
+  "lamp_floor": {
+    "assetId": "102869017858490",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_lamp_floor",
+    "fbx": "assets/meshes/lamp_floor.fbx",
+    "meshes": [
+      "LampHead",
+      "Lens",
+      "Stand"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "70814822951374",
+      "MetalnessMap": "124538866270571",
+      "NormalMap": "133441833942478",
+      "RoughnessMap": "125433072608188"
+    },
+    "uploadedAt": "2026-12-06T16:00:48+00:00"
   },
   "lift_2post": {
     "assetId": "86639389999384",
@@ -994,6 +1097,56 @@
     },
     "uploadedAt": "2026-12-06T15:55:32+00:00"
   },
+  "rack": {
+    "assetId": "125492207882130",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_rack",
+    "fbx": "assets/meshes/rack.fbx",
+    "meshes": [
+      "Beams",
+      "Boxes_Card",
+      "Boxes_Red",
+      "Boxes_Teal",
+      "Boxes_White",
+      "Boxes_Yellow",
+      "Decks",
+      "Uprights"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "102564223352542",
+      "MetalnessMap": "111752139079005",
+      "NormalMap": "117961558530647",
+      "RoughnessMap": "90386559209239"
+    },
+    "uploadedAt": "2026-12-06T16:00:00+00:00"
+  },
+  "shelf": {
+    "assetId": "99256821252882",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_shelf",
+    "fbx": "assets/meshes/shelf.fbx",
+    "meshes": [
+      "Beams",
+      "Boxes_Card",
+      "Boxes_Red",
+      "Boxes_Teal",
+      "Boxes_White",
+      "Boxes_Yellow",
+      "Decks",
+      "Uprights"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "107845080820614",
+      "MetalnessMap": "80267238902902",
+      "NormalMap": "117661182440685",
+      "RoughnessMap": "108692694483982"
+    },
+    "uploadedAt": "2026-12-06T15:59:33+00:00"
+  },
   "tow_flatbed": {
     "assetId": "78396304109558",
     "assetType": "Model",
@@ -1180,6 +1333,31 @@
       "RoughnessMap": "118839883154337"
     },
     "uploadedAt": "2026-12-06T15:34:18+00:00"
+  },
+  "tyre_machine": {
+    "assetId": "81265089357935",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_tyre_machine",
+    "fbx": "assets/meshes/tyre_machine.fbx",
+    "meshes": [
+      "Arm",
+      "Base",
+      "Base_Foot",
+      "Column",
+      "Pedals",
+      "Rim",
+      "Turntable",
+      "Tyre"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "73090559173136",
+      "MetalnessMap": "91874326975674",
+      "NormalMap": "123210712754302",
+      "RoughnessMap": "120766080192843"
+    },
+    "uploadedAt": "2026-12-06T15:59:09+00:00"
   },
   "wall_16": {
     "assetId": "127382618809803",
@@ -1383,5 +1561,30 @@
       "RoughnessMap": "82685106582321"
     },
     "uploadedAt": "2026-12-06T15:39:00+00:00"
+  },
+  "workbench": {
+    "assetId": "110335293819473",
+    "assetType": "Model",
+    "displayName": "JunkyardFlip_workbench",
+    "fbx": "assets/meshes/workbench.fbx",
+    "meshes": [
+      "Legs",
+      "Shelf",
+      "Toolbox",
+      "Toolbox_Handle",
+      "Top",
+      "Tyre",
+      "Vice",
+      "Wrench"
+    ],
+    "moderationState": "Approved",
+    "revisionId": "1",
+    "textures": {
+      "ColorMap": "99646934281887",
+      "MetalnessMap": "89417710603519",
+      "NormalMap": "104196364755369",
+      "RoughnessMap": "88844544423487"
+    },
+    "uploadedAt": "2026-12-06T15:58:24+00:00"
   }
 }

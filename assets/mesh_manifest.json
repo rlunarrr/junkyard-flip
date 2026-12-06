@@ -3447,7 +3447,7 @@
     }
   },
   "compressor": {
-    "assetId": "",
+    "assetId": "99501230202942",
     "meshes": {
       "Feet": {
         "center": [
@@ -3598,10 +3598,15 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 3x4x3 centred at (0, 2.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "122849928044005",
+      "MetalnessMap": "103096411047461",
+      "NormalMap": "72057180854297",
+      "RoughnessMap": "71902080854322"
+    }
   },
   "container": {
-    "assetId": "",
+    "assetId": "128676282406121",
     "meshes": {
       "CornerCastings": {
         "center": [
@@ -3710,7 +3715,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 20x9x8 centred at (0, 4.5, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "98490758210020",
+      "MetalnessMap": "110845447603740",
+      "NormalMap": "113899947096129",
+      "RoughnessMap": "87181004010700"
+    }
   },
   "display_platform": {
     "assetId": "",
@@ -4124,7 +4134,7 @@
     "textures": {}
   },
   "floor_concrete": {
-    "assetId": "",
+    "assetId": "79235195740528",
     "meshes": {
       "Slab": {
         "center": [
@@ -4149,10 +4159,15 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 8x0.2x8 centred at (0, 0.1, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "130888937346423",
+      "MetalnessMap": "90386709708093",
+      "NormalMap": "94544803976417",
+      "RoughnessMap": "132823038672654"
+    }
   },
   "floor_epoxy": {
-    "assetId": "",
+    "assetId": "138532277337568",
     "meshes": {
       "Lines": {
         "center": [
@@ -4198,7 +4213,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 8x0.2x8 centred at (0, 0.1, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "73172639639468",
+      "MetalnessMap": "96532356427234",
+      "NormalMap": "110032828864958",
+      "RoughnessMap": "72964951753903"
+    }
   },
   "gate_16": {
     "assetId": "",
@@ -6305,7 +6325,7 @@
     }
   },
   "lamp_floor": {
-    "assetId": "",
+    "assetId": "102869017858490",
     "meshes": {
       "LampHead": {
         "center": [
@@ -6372,7 +6392,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 2x8x2 centred at (0, 4.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "70814822951374",
+      "MetalnessMap": "124538866270571",
+      "NormalMap": "133441833942478",
+      "RoughnessMap": "125433072608188"
+    }
   },
   "lift_2post": {
     "assetId": "86639389999384",
@@ -9138,7 +9163,7 @@
     "textures": {}
   },
   "rack": {
-    "assetId": "",
+    "assetId": "125492207882130",
     "meshes": {
       "Beams": {
         "center": [
@@ -9310,7 +9335,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 12x10x3 centred at (0, 5.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "102564223352542",
+      "MetalnessMap": "111752139079005",
+      "NormalMap": "117961558530647",
+      "RoughnessMap": "90386559209239"
+    }
   },
   "radio": {
     "assetId": "",
@@ -9453,7 +9483,7 @@
     "textures": {}
   },
   "shelf": {
-    "assetId": "",
+    "assetId": "99256821252882",
     "meshes": {
       "Beams": {
         "center": [
@@ -9625,7 +9655,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 8x8x2 centred at (0, 4.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "107845080820614",
+      "MetalnessMap": "80267238902902",
+      "NormalMap": "117661182440685",
+      "RoughnessMap": "108692694483982"
+    }
   },
   "sign_post": {
     "assetId": "",
@@ -13059,7 +13094,7 @@
     "textures": {}
   },
   "tyre_machine": {
-    "assetId": "",
+    "assetId": "81265089357935",
     "meshes": {
       "Arm": {
         "center": [
@@ -13231,7 +13266,12 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 4x5x4 centred at (0, 2.5, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "73090559173136",
+      "MetalnessMap": "91874326975674",
+      "NormalMap": "123210712754302",
+      "RoughnessMap": "120766080192843"
+    }
   },
   "vending": {
     "assetId": "",
@@ -14609,7 +14649,7 @@
     }
   },
   "workbench": {
-    "assetId": "",
+    "assetId": "110335293819473",
     "meshes": {
       "Legs": {
         "center": [
@@ -14781,6 +14821,11 @@
       }
     },
     "pivot": "bottom centre on the floor; Root box 8x4x3 centred at (0, 2.0, 0), front -Z",
-    "textures": {}
+    "textures": {
+      "ColorMap": "99646934281887",
+      "MetalnessMap": "89417710603519",
+      "NormalMap": "104196364755369",
+      "RoughnessMap": "88844544423487"
+    }
   }
 }
