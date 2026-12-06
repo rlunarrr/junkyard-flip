@@ -1,7 +1,13 @@
 {
   "asset": "hatch_engine_i3",
   "pivot": "bottom centre (mounting point), front of the part faces -Z",
-  "triangles": 788,
+  "triangles": 1364,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_engine_i3_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_engine_i3_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_engine_i3_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_engine_i3_MetalnessMap.png"
+  },
   "meshes": {
     "OilPan": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         0.35,
         1.8
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "Block": {
       "role": "Metal",
@@ -43,7 +50,8 @@
         0.756,
         2.3
       ],
-      "triangles": 108
+      "surfaceAppearance": true,
+      "triangles": 188
     },
     "Head": {
       "role": "Metal",
@@ -64,7 +72,8 @@
         0.298,
         2.1
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "TrimBand": {
       "role": "Trim",
@@ -85,6 +94,7 @@
         0.072,
         2.06
       ],
+      "surfaceAppearance": false,
       "triangles": 12
     },
     "ValveCover": {
@@ -106,7 +116,8 @@
         0.252,
         1.95
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "PlugBoots": {
       "role": "Plain",
@@ -127,6 +138,7 @@
         0.3,
         1.707
       ],
+      "surfaceAppearance": true,
       "triangles": 60
     },
     "Intake": {
@@ -148,7 +160,8 @@
         0.7,
         1.955
       ],
-      "triangles": 88
+      "surfaceAppearance": true,
+      "triangles": 176
     },
     "ExhaustHeaders": {
       "role": "Metal",
@@ -165,11 +178,12 @@
         0.0
       ],
       "size": [
-        0.771,
+        0.773,
         0.993,
-        1.761
+        1.755
       ],
-      "triangles": 88
+      "surfaceAppearance": true,
+      "triangles": 176
     },
     "CrankPulley": {
       "role": "Plain",
@@ -190,7 +204,8 @@
         0.75,
         0.15
       ],
-      "triangles": 76
+      "surfaceAppearance": true,
+      "triangles": 116
     },
     "Alternator": {
       "role": "Metal",
@@ -211,7 +226,8 @@
         0.65,
         0.55
       ],
-      "triangles": 76
+      "surfaceAppearance": true,
+      "triangles": 116
     },
     "DriveBelt": {
       "role": "Plain",
@@ -232,6 +248,7 @@
         0.6,
         0.08
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "AirFilter": {
@@ -253,7 +270,8 @@
         0.3,
         1.0
       ],
-      "triangles": 92
+      "surfaceAppearance": true,
+      "triangles": 140
     },
     "AirFilter_Lid": {
       "role": "Brand",
@@ -274,6 +292,7 @@
         0.08,
         1.05
       ],
+      "surfaceAppearance": true,
       "triangles": 44
     }
   },

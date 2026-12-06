@@ -1,11 +1,10 @@
 {
   "car_hatch": {
-    "assetId": "108254758332824",
+    "assetId": "125084871790814",
     "assetType": "Model",
     "displayName": "JunkyardFlip_car_hatch",
     "fbx": "assets/meshes/car_hatch.fbx",
     "meshes": [
-      "ArchTrims",
       "Body",
       "Bumper_Front",
       "Bumper_Rear",
@@ -37,7 +36,13 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:15+00:00"
+    "textures": {
+      "ColorMap": "121768973866529",
+      "MetalnessMap": "115643302662959",
+      "NormalMap": "120472342129154",
+      "RoughnessMap": "139838324793571"
+    },
+    "uploadedAt": "2026-12-06T15:10:55+00:00"
   },
   "car_pickup": {
     "assetId": "73101500853884",
@@ -82,7 +87,7 @@
     "uploadedAt": "2026-12-06T14:53:22+00:00"
   },
   "hatch_engine_i3": {
-    "assetId": "96632658825181",
+    "assetId": "136544988541917",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_engine_i3",
     "fbx": "assets/meshes/hatch_engine_i3.fbx",
@@ -103,7 +108,13 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:35+00:00"
+    "textures": {
+      "ColorMap": "129296220333417",
+      "MetalnessMap": "81447436650679",
+      "NormalMap": "94886146438106",
+      "RoughnessMap": "104840744753298"
+    },
+    "uploadedAt": "2026-12-06T15:11:18+00:00"
   },
   "hatch_engine_i4_turbo": {
     "assetId": "84575641700641",
@@ -267,7 +278,7 @@
     "uploadedAt": "2026-12-06T14:51:20+00:00"
   },
   "hatch_wheels_alloy": {
-    "assetId": "80980277608175",
+    "assetId": "117481240632830",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_wheels_alloy",
     "fbx": "assets/meshes/hatch_wheels_alloy.fbx",
@@ -283,10 +294,16 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:51:10+00:00"
+    "textures": {
+      "ColorMap": "93194834487899",
+      "MetalnessMap": "138334803818048",
+      "NormalMap": "82522574316126",
+      "RoughnessMap": "131237502941477"
+    },
+    "uploadedAt": "2026-12-06T15:09:11+00:00"
   },
   "hatch_wheels_steel": {
-    "assetId": "104449419141561",
+    "assetId": "73981111453869",
     "assetType": "Model",
     "displayName": "JunkyardFlip_hatch_wheels_steel",
     "fbx": "assets/meshes/hatch_wheels_steel.fbx",
@@ -300,7 +317,13 @@
     ],
     "moderationState": "Approved",
     "revisionId": "1",
-    "uploadedAt": "2026-12-06T14:50:29+00:00"
+    "textures": {
+      "ColorMap": "88489868403322",
+      "MetalnessMap": "124197977829693",
+      "NormalMap": "124398928566190",
+      "RoughnessMap": "114995121821761"
+    },
+    "uploadedAt": "2026-12-06T15:08:06+00:00"
   },
   "pickup_engine_v6": {
     "assetId": "104678839571069",

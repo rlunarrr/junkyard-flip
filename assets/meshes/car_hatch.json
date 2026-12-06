@@ -1,7 +1,13 @@
 {
   "asset": "car_hatch",
   "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
-  "triangles": 3784,
+  "triangles": 9880,
+  "textures": {
+    "ColorMap": "assets/textures/car_hatch_ColorMap.png",
+    "NormalMap": "assets/textures/car_hatch_NormalMap.png",
+    "RoughnessMap": "assets/textures/car_hatch_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/car_hatch_MetalnessMap.png"
+  },
   "meshes": {
     "Underbody": {
       "role": "Metal",
@@ -22,7 +28,8 @@
         2.8,
         13.2
       ],
-      "triangles": 352
+      "surfaceAppearance": true,
+      "triangles": 96
     },
     "Body": {
       "role": "Paint",
@@ -35,15 +42,16 @@
       "transparency": 0.0,
       "center": [
         0.0,
-        2.125,
+        2.2,
         0.0
       ],
       "size": [
-        7.0,
-        5.25,
+        7.32,
+        5.4,
         14.4
       ],
-      "triangles": 1108
+      "surfaceAppearance": true,
+      "triangles": 5142
     },
     "TailLights": {
       "role": "Light",
@@ -64,6 +72,7 @@
         0.6,
         0.06
       ],
+      "surfaceAppearance": false,
       "triangles": 24
     },
     "Door_L": {
@@ -85,7 +94,8 @@
         2.68,
         4.12
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 188
     },
     "Door_L_Handle": {
       "role": "Metal",
@@ -106,7 +116,8 @@
         0.15,
         0.5
       ],
-      "triangles": 12
+      "surfaceAppearance": true,
+      "triangles": 44
     },
     "Door_L_Mirror": {
       "role": "Plain",
@@ -127,28 +138,8 @@
         0.5,
         0.35
       ],
-      "triangles": 44
-    },
-    "ArchTrims": {
-      "role": "Rubber",
-      "color": [
-        36,
-        36,
-        40
-      ],
-      "material": "SmoothPlastic",
-      "transparency": 0.0,
-      "center": [
-        0.0,
-        0.71,
-        0.0
-      ],
-      "size": [
-        7.2,
-        2.42,
-        13.64
-      ],
-      "triangles": 336
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "SideSkirts": {
       "role": "Plain",
@@ -169,6 +160,7 @@
         0.3,
         6.0
       ],
+      "surfaceAppearance": true,
       "triangles": 88
     },
     "Door_R": {
@@ -190,7 +182,8 @@
         2.68,
         4.12
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 188
     },
     "Door_R_Handle": {
       "role": "Metal",
@@ -211,7 +204,8 @@
         0.15,
         0.5
       ],
-      "triangles": 12
+      "surfaceAppearance": true,
+      "triangles": 44
     },
     "Door_R_Mirror": {
       "role": "Plain",
@@ -232,7 +226,8 @@
         0.5,
         0.35
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     },
     "Grille": {
       "role": "Plain",
@@ -253,6 +248,7 @@
         0.9,
         0.06
       ],
+      "surfaceAppearance": true,
       "triangles": 12
     },
     "Grille_Slats": {
@@ -274,6 +270,7 @@
         0.68,
         0.05
       ],
+      "surfaceAppearance": true,
       "triangles": 36
     },
     "HeadLight_Bezels": {
@@ -291,11 +288,12 @@
         -7.23
       ],
       "size": [
-        6.5,
+        6.482,
         1.2,
         0.1
       ],
-      "triangles": 88
+      "surfaceAppearance": true,
+      "triangles": 280
     },
     "HeadLights": {
       "role": "Light",
@@ -312,11 +310,12 @@
         -7.28
       ],
       "size": [
-        6.204,
+        6.25,
         0.95,
         0.12
       ],
-      "triangles": 152
+      "surfaceAppearance": false,
+      "triangles": 248
     },
     "Indicators": {
       "role": "Light",
@@ -337,6 +336,7 @@
         0.2,
         0.08
       ],
+      "surfaceAppearance": false,
       "triangles": 24
     },
     "Bumper_Front": {
@@ -351,14 +351,15 @@
       "center": [
         0.0,
         -0.15,
-        -7.45
+        -7.1
       ],
       "size": [
-        6.9,
-        0.85,
-        0.7
+        7.1,
+        0.86,
+        1.4
       ],
-      "triangles": 108
+      "surfaceAppearance": true,
+      "triangles": 636
     },
     "Bumper_Rear": {
       "role": "Metal",
@@ -372,14 +373,15 @@
       "center": [
         0.0,
         -0.15,
-        7.45
+        7.1
       ],
       "size": [
-        6.9,
-        0.85,
-        0.7
+        7.1,
+        0.86,
+        1.4
       ],
-      "triangles": 108
+      "surfaceAppearance": true,
+      "triangles": 636
     },
     "NumberPlates": {
       "role": "Plain",
@@ -400,6 +402,7 @@
         0.45,
         15.7
       ],
+      "surfaceAppearance": true,
       "triangles": 24
     },
     "Hood": {
@@ -413,15 +416,16 @@
       "transparency": 0.0,
       "center": [
         0.0,
-        2.47,
+        2.485,
         -5.025
       ],
       "size": [
         6.4,
-        0.34,
+        0.37,
         4.25
       ],
-      "triangles": 56
+      "surfaceAppearance": true,
+      "triangles": 398
     },
     "Glass_Windshield": {
       "role": "Glass",
@@ -439,9 +443,10 @@
       ],
       "size": [
         5.6,
-        2.14,
-        1.949
+        2.132,
+        1.941
       ],
+      "surfaceAppearance": false,
       "triangles": 44
     },
     "Glass_Side": {
@@ -463,6 +468,7 @@
         2.1,
         5.8
       ],
+      "surfaceAppearance": false,
       "triangles": 24
     },
     "Glass_SideFront": {
@@ -476,15 +482,16 @@
       "transparency": 0.45,
       "center": [
         0.0,
-        3.35,
-        -1.85
+        3.343,
+        -1.844
       ],
       "size": [
         5.84,
-        2.1,
-        1.9
+        2.087,
+        1.888
       ],
-      "triangles": 16
+      "surfaceAppearance": false,
+      "triangles": 64
     },
     "Glass_Rear": {
       "role": "Glass",
@@ -502,9 +509,10 @@
       ],
       "size": [
         5.6,
-        2.139,
-        1.852
+        2.131,
+        1.844
       ],
+      "surfaceAppearance": false,
       "triangles": 44
     },
     "Glass_SideRear": {
@@ -518,15 +526,16 @@
       "transparency": 0.45,
       "center": [
         0.0,
-        3.35,
-        5.8
+        3.343,
+        5.794
       ],
       "size": [
         5.84,
-        2.1,
-        1.8
+        2.086,
+        1.788
       ],
-      "triangles": 16
+      "surfaceAppearance": false,
+      "triangles": 64
     },
     "Dashboard": {
       "role": "Plain",
@@ -547,7 +556,8 @@
         0.9,
         0.9
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 188
     },
     "Seats": {
       "role": "Plain",
@@ -568,7 +578,8 @@
         2.85,
         3.08
       ],
-      "triangles": 736
+      "surfaceAppearance": true,
+      "triangles": 864
     },
     "SteeringWheel": {
       "role": "Plain",
@@ -589,7 +600,8 @@
         1.081,
         1.41
       ],
-      "triangles": 116
+      "surfaceAppearance": true,
+      "triangles": 124
     },
     "SteeringWheel_Hub": {
       "role": "Plain",
@@ -607,10 +619,11 @@
       ],
       "size": [
         0.35,
-        0.379,
-        0.297
+        0.345,
+        0.263
       ],
-      "triangles": 28
+      "surfaceAppearance": true,
+      "triangles": 140
     }
   },
   "extra": {

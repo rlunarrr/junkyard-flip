@@ -27,9 +27,9 @@ PIVOTS = {
 def inline_engine(A, p):
     w, h, d, cyl = p["W"], p["H"], p["D"], p["Cylinders"]
     brand = brand_color(p.get("Brand"))
-    A.span("OilPan", IDENTITY, -(w / 2 - 0.45), w / 2 - 0.45, 0, 0.35, -(d / 2 - 0.25), d / 2 - 0.25, "SteelDark", "Metal", "Metal")
-    A.roundBox("Block", (d, h * 0.42, w * 0.62), CF(0, 0.35 + h * 0.21, 0) @ AXIS_Z, "Steel", "Metal", "Metal", 0.2)
-    A.span("Head", IDENTITY, -w * 0.29, w * 0.29, 0.35 + h * 0.42, h * 0.78, -(d / 2 - 0.1), d / 2 - 0.1, "SteelDark", "Metal", "Metal")
+    A.roundBox("OilPan", (w - 0.9, 0.35, d - 0.5), CF(0, 0.175, 0), "SteelDark", "Metal", "Metal", 0.12)
+    A.roundBox("Block", (d, h * 0.42, w * 0.62), CF(0, 0.35 + h * 0.21, 0) @ AXIS_Z, "Steel", "Metal", "Metal", 0.24)
+    A.roundBox("Head", (w * 0.58, h * 0.78 - 0.35 - h * 0.42, d - 0.2), CF(0, (0.35 + h * 0.42 + h * 0.78) / 2, 0), "SteelDark", "Metal", "Metal", 0.1)
     A.span("TrimBand", IDENTITY, -w * 0.3, w * 0.3, h * 0.78, h * 0.82, -(d / 2 - 0.12), d / 2 - 0.12, "Steel", None, "Trim", bevel=0)
     A.roundBox("ValveCover", (d - 0.35, h * 0.14, w * 0.5), CF(0, h * 0.89, 0) @ AXIS_Z, brand, None, "Brand", 0.12)
     for i in range(1, cyl + 1):
@@ -108,6 +108,19 @@ def gearbox(A, p):
 
 
 # ------------------------------------------------------------------------------ wheels
+def tyre_profile(rim_r, tr, face, rs=0.34, n=4):
+    """Rounded tyre cross-section (r, x): bulged sidewalls, round shoulders, flat tread."""
+    half = []
+    half.append((rim_r + 0.02, -face + 0.1))
+    half.append((rim_r + (tr - rim_r) * 0.3, -face - 0.03))
+    half.append((rim_r + (tr - rim_r) * 0.6, -face - 0.02))
+    for k in range(n + 1):
+        t = (math.pi / 2) * k / n
+        half.append((tr - rs + rs * math.sin(t), -face + rs - rs * math.cos(t)))
+    other = [(r, -x) for r, x in reversed(half)]
+    return half + other
+
+
 def wheel(A, p, layout):
     r, w = layout["WheelRadius"], layout["WheelWidth"]
     brand = brand_color(p.get("Brand"))
@@ -116,10 +129,8 @@ def wheel(A, p, layout):
     tr = r - 0.1 if style == "Offroad" else r
     # tyre: rounded lathe profile, open in the middle for the rim
     rim_r = 2 * r * 0.62 / 2
-    A.lathe("Tyre", [
-        (rim_r + 0.02, -face + 0.06), (tr - 0.25, -face), (tr - 0.06, -face + 0.12), (tr, -face + 0.3),
-        (tr, face - 0.3), (tr - 0.06, face - 0.12), (tr - 0.25, face), (rim_r + 0.02, face - 0.06),
-    ], IDENTITY, "Rubber", None, "Rubber", segs=12 if style == "Offroad" else 16, closed=True)
+    A.lathe("Tyre", tyre_profile(rim_r, tr, face), IDENTITY, "Rubber", None, "Rubber",
+            segs=20 if style == "Offroad" else 24, closed=True)
     if style == "Offroad":
         for i in range(12):
             a = i / 12 * 2 * math.pi

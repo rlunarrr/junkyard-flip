@@ -1,31 +1,11 @@
 {
   "car_hatch": {
-    "assetId": "108254758332824",
+    "assetId": "125084871790814",
     "meshes": {
-      "ArchTrims": {
-        "center": [
-          0.0,
-          0.71,
-          0.0
-        ],
-        "color": [
-          36,
-          36,
-          40
-        ],
-        "material": "SmoothPlastic",
-        "role": "Rubber",
-        "size": [
-          7.2,
-          2.42,
-          13.64
-        ],
-        "transparency": 0.0
-      },
       "Body": {
         "center": [
           0.0,
-          2.125,
+          2.2,
           0.0
         ],
         "color": [
@@ -36,17 +16,18 @@
         "material": "SmoothPlastic",
         "role": "Paint",
         "size": [
-          7.0,
-          5.25,
+          7.32,
+          5.4,
           14.4
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Bumper_Front": {
         "center": [
           0.0,
           -0.15,
-          -7.45
+          -7.1
         ],
         "color": [
           78,
@@ -56,17 +37,18 @@
         "material": "SmoothPlastic",
         "role": "Metal",
         "size": [
-          6.9,
-          0.85,
-          0.7
+          7.1,
+          0.86,
+          1.4
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Bumper_Rear": {
         "center": [
           0.0,
           -0.15,
-          7.45
+          7.1
         ],
         "color": [
           78,
@@ -76,10 +58,11 @@
         "material": "SmoothPlastic",
         "role": "Metal",
         "size": [
-          6.9,
-          0.85,
-          0.7
+          7.1,
+          0.86,
+          1.4
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Dashboard": {
@@ -100,6 +83,7 @@
           0.9,
           0.9
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L": {
@@ -120,6 +104,7 @@
           2.68,
           4.12
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L_Handle": {
@@ -140,6 +125,7 @@
           0.15,
           0.5
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_L_Mirror": {
@@ -160,6 +146,7 @@
           0.5,
           0.35
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R": {
@@ -180,6 +167,7 @@
           2.68,
           4.12
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R_Handle": {
@@ -200,6 +188,7 @@
           0.15,
           0.5
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Door_R_Mirror": {
@@ -220,6 +209,7 @@
           0.5,
           0.35
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Glass_Rear": {
@@ -237,9 +227,10 @@
         "role": "Glass",
         "size": [
           5.6,
-          2.139,
-          1.852
+          2.131,
+          1.844
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_Side": {
@@ -260,13 +251,14 @@
           2.1,
           5.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_SideFront": {
         "center": [
           0.0,
-          3.35,
-          -1.85
+          3.343,
+          -1.844
         ],
         "color": [
           150,
@@ -277,16 +269,17 @@
         "role": "Glass",
         "size": [
           5.84,
-          2.1,
-          1.9
+          2.087,
+          1.888
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_SideRear": {
         "center": [
           0.0,
-          3.35,
-          5.8
+          3.343,
+          5.794
         ],
         "color": [
           150,
@@ -297,9 +290,10 @@
         "role": "Glass",
         "size": [
           5.84,
-          2.1,
-          1.8
+          2.086,
+          1.788
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_Windshield": {
@@ -317,9 +311,10 @@
         "role": "Glass",
         "size": [
           5.6,
-          2.14,
-          1.949
+          2.132,
+          1.941
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Grille": {
@@ -340,6 +335,7 @@
           0.9,
           0.06
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Grille_Slats": {
@@ -360,6 +356,7 @@
           0.68,
           0.05
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "HeadLight_Bezels": {
@@ -376,10 +373,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          6.5,
+          6.482,
           1.2,
           0.1
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "HeadLights": {
@@ -396,16 +394,17 @@
         "material": "Neon",
         "role": "Light",
         "size": [
-          6.204,
+          6.25,
           0.95,
           0.12
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hood": {
         "center": [
           0.0,
-          2.47,
+          2.485,
           -5.025
         ],
         "color": [
@@ -417,9 +416,10 @@
         "role": "Paint",
         "size": [
           6.4,
-          0.34,
+          0.37,
           4.25
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Indicators": {
@@ -440,6 +440,7 @@
           0.2,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "NumberPlates": {
@@ -460,6 +461,7 @@
           0.45,
           15.7
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Seats": {
@@ -480,6 +482,7 @@
           2.85,
           3.08
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SideSkirts": {
@@ -500,6 +503,7 @@
           0.3,
           6.0
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SteeringWheel": {
@@ -520,6 +524,7 @@
           1.081,
           1.41
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SteeringWheel_Hub": {
@@ -537,9 +542,10 @@
         "role": "Plain",
         "size": [
           0.35,
-          0.379,
-          0.297
+          0.345,
+          0.263
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TailLights": {
@@ -560,6 +566,7 @@
           0.6,
           0.06
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Underbody": {
@@ -580,10 +587,17 @@
           2.8,
           13.2
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
-    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius"
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
+    "textures": {
+      "ColorMap": "121768973866529",
+      "MetalnessMap": "115643302662959",
+      "NormalMap": "120472342129154",
+      "RoughnessMap": "139838324793571"
+    }
   },
   "car_pickup": {
     "assetId": "73101500853884",
@@ -606,6 +620,7 @@
           2.52,
           16.14
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "BedFloor": {
@@ -626,6 +641,7 @@
           0.2,
           6.55
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Body": {
@@ -646,6 +662,7 @@
           6.0,
           18.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Bumper_Front": {
@@ -666,6 +683,7 @@
           0.85,
           0.7
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Bumper_Rear": {
@@ -686,6 +704,7 @@
           0.85,
           0.7
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Dashboard": {
@@ -706,6 +725,7 @@
           0.9,
           0.9
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_L": {
@@ -726,6 +746,7 @@
           3.13,
           4.52
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_L_Handle": {
@@ -746,6 +767,7 @@
           0.15,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_L_Mirror": {
@@ -766,6 +788,7 @@
           0.5,
           0.35
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_R": {
@@ -786,6 +809,7 @@
           3.13,
           4.52
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_R_Handle": {
@@ -806,6 +830,7 @@
           0.15,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Door_R_Mirror": {
@@ -826,6 +851,7 @@
           0.5,
           0.35
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Glass_Back": {
@@ -846,6 +872,7 @@
           1.7,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_Side": {
@@ -866,6 +893,7 @@
           2.4,
           3.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_SideFront": {
@@ -886,6 +914,7 @@
           2.4,
           1.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Glass_Windshield": {
@@ -906,6 +935,7 @@
           2.436,
           1.86
         ],
+        "surfaceAppearance": false,
         "transparency": 0.45
       },
       "Grille": {
@@ -926,6 +956,7 @@
           0.9,
           0.06
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Grille_Slats": {
@@ -946,6 +977,7 @@
           0.68,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "HeadLight_Bezels": {
@@ -966,6 +998,7 @@
           1.2,
           0.1
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "HeadLights": {
@@ -986,6 +1019,7 @@
           0.95,
           0.12
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hood": {
@@ -1006,6 +1040,7 @@
           0.34,
           5.85
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Indicators": {
@@ -1026,6 +1061,7 @@
           0.2,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "NumberPlates": {
@@ -1046,6 +1082,7 @@
           0.45,
           19.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Seats": {
@@ -1066,6 +1103,7 @@
           2.85,
           1.925
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SideSkirts": {
@@ -1086,6 +1124,7 @@
           0.3,
           7.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SteeringWheel": {
@@ -1106,6 +1145,7 @@
           1.081,
           1.41
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SteeringWheel_Hub": {
@@ -1126,6 +1166,7 @@
           0.379,
           0.297
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TailLights": {
@@ -1146,6 +1187,7 @@
           0.95,
           0.33
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tailgate": {
@@ -1166,6 +1208,7 @@
           1.85,
           0.35
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tailgate_Handle": {
@@ -1186,6 +1229,7 @@
           0.15,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Underbody": {
@@ -1206,13 +1250,15 @@
           3.25,
           17.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius"
+    "pivot": "chassis origin: centred between the axles at axle height, forward -Z, ground at y=-WheelRadius",
+    "textures": {}
   },
   "hatch_engine_i3": {
-    "assetId": "96632658825181",
+    "assetId": "136544988541917",
     "meshes": {
       "AirFilter": {
         "center": [
@@ -1232,6 +1278,7 @@
           0.3,
           1.0
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "AirFilter_Lid": {
@@ -1252,6 +1299,7 @@
           0.08,
           1.05
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Alternator": {
@@ -1272,6 +1320,7 @@
           0.65,
           0.55
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Block": {
@@ -1292,6 +1341,7 @@
           0.756,
           2.3
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -1312,6 +1362,7 @@
           0.75,
           0.15
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "DriveBelt": {
@@ -1332,6 +1383,7 @@
           0.6,
           0.08
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -1348,10 +1400,11 @@
         "material": "Metal",
         "role": "Metal",
         "size": [
-          0.771,
+          0.773,
           0.993,
-          1.761
+          1.755
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Head": {
@@ -1372,6 +1425,7 @@
           0.298,
           2.1
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Intake": {
@@ -1392,6 +1446,7 @@
           0.7,
           1.955
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "OilPan": {
@@ -1412,6 +1467,7 @@
           0.35,
           1.8
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -1432,6 +1488,7 @@
           0.3,
           1.707
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "TrimBand": {
@@ -1452,6 +1509,7 @@
           0.072,
           2.06
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ValveCover": {
@@ -1472,10 +1530,17 @@
           0.252,
           1.95
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {
+      "ColorMap": "129296220333417",
+      "MetalnessMap": "81447436650679",
+      "NormalMap": "94886146438106",
+      "RoughnessMap": "104840744753298"
+    }
   },
   "hatch_engine_i4_turbo": {
     "assetId": "84575641700641",
@@ -1498,6 +1563,7 @@
           0.3,
           1.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "AirFilter_Lid": {
@@ -1518,6 +1584,7 @@
           0.08,
           1.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Alternator": {
@@ -1538,6 +1605,7 @@
           0.65,
           0.55
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Block": {
@@ -1558,6 +1626,7 @@
           0.777,
           2.6
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -1578,6 +1647,7 @@
           0.75,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "DriveBelt": {
@@ -1598,6 +1668,7 @@
           0.614,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -1618,6 +1689,7 @@
           1.007,
           2.169
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Head": {
@@ -1638,6 +1710,7 @@
           0.316,
           2.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Intake": {
@@ -1658,6 +1731,7 @@
           0.708,
           2.21
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "OilPan": {
@@ -1678,6 +1752,7 @@
           0.35,
           2.1
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -1698,6 +1773,7 @@
           0.3,
           2.123
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimBand": {
@@ -1718,6 +1794,7 @@
           0.074,
           2.36
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Turbo": {
@@ -1738,6 +1815,7 @@
           0.95,
           1.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Turbo_Hot": {
@@ -1758,6 +1836,7 @@
           0.75,
           0.713
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Turbo_Pipe": {
@@ -1778,6 +1857,7 @@
           0.817,
           1.211
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ValveCover": {
@@ -1798,10 +1878,12 @@
           0.259,
           2.25
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "hatch_exhaust_single": {
     "assetId": "139671657000422",
@@ -1824,6 +1906,7 @@
           0.55,
           1.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hanger": {
@@ -1844,6 +1927,7 @@
           0.3,
           0.12
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "MufflerBand": {
@@ -1864,6 +1948,7 @@
           0.95,
           0.1
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Muffler_Label": {
@@ -1884,6 +1969,7 @@
           0.3,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Pipes": {
@@ -1904,6 +1990,7 @@
           0.66,
           9.695
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tips": {
@@ -1924,10 +2011,12 @@
           0.36,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car"
+    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+    "textures": {}
   },
   "hatch_exhaust_twin": {
     "assetId": "124412062906949",
@@ -1950,6 +2039,7 @@
           0.725,
           9.68
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "RearBox_Label": {
@@ -1970,6 +2060,7 @@
           0.3,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TipTrim": {
@@ -1990,6 +2081,7 @@
           0.52,
           0.06
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tips": {
@@ -2010,10 +2102,12 @@
           0.48,
           0.55
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car"
+    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+    "textures": {}
   },
   "hatch_gearbox_4spd": {
     "assetId": "74418110209346",
@@ -2036,6 +2130,7 @@
           0.35,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case": {
@@ -2056,6 +2151,7 @@
           1.45,
           1.95
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -2076,6 +2172,7 @@
           0.9,
           0.53
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -2096,6 +2193,7 @@
           0.864,
           0.219
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShifterBoot": {
@@ -2116,6 +2214,7 @@
           1.083,
           0.433
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -2136,6 +2235,7 @@
           0.35,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -2156,10 +2256,12 @@
           1.5,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "hatch_gearbox_6spd": {
     "assetId": "106926835342110",
@@ -2182,6 +2284,7 @@
           0.35,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case": {
@@ -2202,6 +2305,7 @@
           1.45,
           2.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -2222,6 +2326,7 @@
           0.9,
           0.63
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShiftKnob": {
@@ -2242,6 +2347,7 @@
           0.323,
           0.323
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -2262,6 +2368,7 @@
           0.571,
           0.218
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShifterBoot": {
@@ -2282,6 +2389,7 @@
           0.2,
           0.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -2302,6 +2410,7 @@
           0.35,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -2322,10 +2431,12 @@
           1.5,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "hatch_radiator_dented": {
     "assetId": "128538330588616",
@@ -2348,6 +2459,7 @@
           0.12,
           0.333
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Core": {
@@ -2368,6 +2480,7 @@
           1.24,
           0.38
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Dent": {
@@ -2388,6 +2501,7 @@
           0.823,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hoses": {
@@ -2408,6 +2522,7 @@
           1.728,
           1.151
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -2428,6 +2543,7 @@
           1.8,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tanks": {
@@ -2448,10 +2564,12 @@
           1.8,
           0.48
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), core faces -Z"
+    "pivot": "bottom centre (mounting point), core faces -Z",
+    "textures": {}
   },
   "hatch_radiator_race": {
     "assetId": "130200429992587",
@@ -2474,6 +2592,7 @@
           1.909,
           1.393
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Core": {
@@ -2494,6 +2613,7 @@
           1.29,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -2514,6 +2634,7 @@
           1.85,
           0.42
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tanks": {
@@ -2534,10 +2655,12 @@
           1.85,
           0.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), core faces -Z"
+    "pivot": "bottom centre (mounting point), core faces -Z",
+    "textures": {}
   },
   "hatch_susp_coilovers": {
     "assetId": "83136606474457",
@@ -2560,6 +2683,7 @@
           0.225,
           0.571
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Damper_Body": {
@@ -2580,6 +2704,7 @@
           0.962,
           0.361
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -2600,6 +2725,7 @@
           0.875,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Mounts": {
@@ -2620,6 +2746,7 @@
           1.99,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Spring": {
@@ -2640,6 +2767,7 @@
           1.085,
           0.85
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -2660,10 +2788,12 @@
           0.1,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "lower mount at hub height (inboard), strut grows up +Y"
+    "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+    "textures": {}
   },
   "hatch_susp_struts": {
     "assetId": "132239537331244",
@@ -2686,6 +2816,7 @@
           1.155,
           0.361
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -2706,6 +2837,7 @@
           1.05,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Mounts": {
@@ -2726,6 +2858,7 @@
           2.34,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Spring": {
@@ -2746,6 +2879,7 @@
           1.302,
           0.85
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -2766,13 +2900,15 @@
           0.1,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "lower mount at hub height (inboard), strut grows up +Y"
+    "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+    "textures": {}
   },
   "hatch_wheels_alloy": {
-    "assetId": "80980277608175",
+    "assetId": "117481240632830",
     "meshes": {
       "BrakeCaliper": {
         "center": [
@@ -2792,6 +2928,7 @@
           0.5,
           0.35
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "BrakeDisc": {
@@ -2812,6 +2949,7 @@
           1.438,
           1.438
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "CentreCap": {
@@ -2832,6 +2970,7 @@
           0.449,
           0.449
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim_Barrel": {
@@ -2852,6 +2991,7 @@
           1.798,
           1.798
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim_Lip": {
@@ -2872,6 +3012,7 @@
           1.898,
           1.898
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -2892,6 +3033,7 @@
           2.48,
           2.48
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Spokes": {
@@ -2912,6 +3054,7 @@
           1.631,
           1.715
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Tyre": {
@@ -2928,17 +3071,24 @@
         "material": "SmoothPlastic",
         "role": "Rubber",
         "size": [
-          1.3,
+          1.36,
           2.9,
           2.9
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
-    "pivot": "hub centre, axle along X, outer face +X"
+    "pivot": "hub centre, axle along X, outer face +X",
+    "textures": {
+      "ColorMap": "93194834487899",
+      "MetalnessMap": "138334803818048",
+      "NormalMap": "82522574316126",
+      "RoughnessMap": "131237502941477"
+    }
   },
   "hatch_wheels_steel": {
-    "assetId": "104449419141561",
+    "assetId": "73981111453869",
     "meshes": {
       "Hubcap": {
         "center": [
@@ -2958,6 +3108,7 @@
           1.474,
           1.474
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hubcap_Badge": {
@@ -2978,6 +3129,7 @@
           0.396,
           0.396
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Hubcap_Vents": {
@@ -2998,6 +3150,7 @@
           1.035,
           1.035
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "Rim": {
@@ -3018,6 +3171,7 @@
           1.858,
           1.858
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -3038,6 +3192,7 @@
           2.48,
           2.48
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tyre": {
@@ -3054,14 +3209,21 @@
         "material": "SmoothPlastic",
         "role": "Rubber",
         "size": [
-          1.3,
+          1.36,
           2.9,
           2.9
         ],
+        "surfaceAppearance": true,
         "transparency": 0.0
       }
     },
-    "pivot": "hub centre, axle along X, outer face +X"
+    "pivot": "hub centre, axle along X, outer face +X",
+    "textures": {
+      "ColorMap": "88489868403322",
+      "MetalnessMap": "124197977829693",
+      "NormalMap": "124398928566190",
+      "RoughnessMap": "114995121821761"
+    }
   },
   "pickup_engine_v6": {
     "assetId": "104678839571069",
@@ -3084,6 +3246,7 @@
           0.35,
           1.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "AirCleaner_Nut": {
@@ -3104,6 +3267,7 @@
           0.2,
           0.217
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Alternator": {
@@ -3124,6 +3288,7 @@
           0.7,
           0.55
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Block": {
@@ -3144,6 +3309,7 @@
           1.288,
           2.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -3164,6 +3330,7 @@
           0.85,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -3184,6 +3351,7 @@
           1.174,
           2.104
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "IntakeManifold": {
@@ -3204,6 +3372,7 @@
           0.788,
           2.75
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "OilPan": {
@@ -3224,6 +3393,7 @@
           0.4,
           2.2
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -3244,6 +3414,7 @@
           0.32,
           2.023
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimBands": {
@@ -3264,6 +3435,7 @@
           0.61,
           2.7
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ValveCovers": {
@@ -3284,10 +3456,12 @@
           0.629,
           2.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "pickup_engine_v8": {
     "assetId": "128632912575411",
@@ -3310,6 +3484,7 @@
           0.35,
           1.7
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "AirCleaner_Nut": {
@@ -3330,6 +3505,7 @@
           0.2,
           0.217
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Alternator": {
@@ -3350,6 +3526,7 @@
           0.7,
           0.55
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Block": {
@@ -3370,6 +3547,7 @@
           1.382,
           3.2
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "CrankPulley": {
@@ -3390,6 +3568,7 @@
           0.85,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ExhaustHeaders": {
@@ -3410,6 +3589,7 @@
           1.21,
           2.63
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "IntakeManifold": {
@@ -3430,6 +3610,7 @@
           0.815,
           3.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "OilPan": {
@@ -3450,6 +3631,7 @@
           0.4,
           2.6
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "PlugBoots": {
@@ -3470,6 +3652,7 @@
           0.32,
           2.556
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimBands": {
@@ -3490,6 +3673,7 @@
           0.646,
           3.1
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ValveCovers": {
@@ -3510,10 +3694,12 @@
           0.662,
           2.9
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "pickup_exhaust_single": {
     "assetId": "89970402020793",
@@ -3536,6 +3722,7 @@
           0.55,
           1.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hanger": {
@@ -3556,6 +3743,7 @@
           0.3,
           0.12
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "MufflerBand": {
@@ -3576,6 +3764,7 @@
           0.95,
           0.1
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Muffler_Label": {
@@ -3596,6 +3785,7 @@
           0.3,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Pipes": {
@@ -3616,6 +3806,7 @@
           0.66,
           11.735
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tips": {
@@ -3636,10 +3827,12 @@
           0.36,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car"
+    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+    "textures": {}
   },
   "pickup_exhaust_stack": {
     "assetId": "127591495613643",
@@ -3662,6 +3855,7 @@
           0.35,
           0.9
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Pipes": {
@@ -3682,6 +3876,7 @@
           0.65,
           8.574
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TipTrim": {
@@ -3702,6 +3897,7 @@
           0.5,
           0.476
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tips": {
@@ -3722,10 +3918,12 @@
           0.42,
           0.899
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car"
+    "pivot": "tailpipe tip; the pipe runs forward along -Z under the car",
+    "textures": {}
   },
   "pickup_gearbox_5spd": {
     "assetId": "77673549627350",
@@ -3748,6 +3946,7 @@
           0.403,
           0.92
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case": {
@@ -3768,6 +3967,7 @@
           1.667,
           2.142
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -3788,6 +3988,7 @@
           1.035,
           0.547
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShiftLever": {
@@ -3808,6 +4009,7 @@
           0.864,
           0.219
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ShifterBoot": {
@@ -3828,6 +4030,7 @@
           1.083,
           0.433
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -3848,6 +4051,7 @@
           0.403,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -3868,10 +4072,12 @@
           1.725,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "pickup_gearbox_auto": {
     "assetId": "117021937232422",
@@ -3894,6 +4100,7 @@
           0.42,
           0.96
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case": {
@@ -3914,6 +4121,7 @@
           1.74,
           2.34
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Case_Ribs": {
@@ -3934,6 +4142,7 @@
           1.08,
           0.62
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "CoolerLines": {
@@ -3954,6 +4163,7 @@
           0.695,
           1.91
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "FluidPan": {
@@ -3974,6 +4184,7 @@
           0.18,
           0.66
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Solenoid": {
@@ -3994,6 +4205,7 @@
           0.3,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TailShaft": {
@@ -4014,6 +4226,7 @@
           0.42,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimRing": {
@@ -4034,10 +4247,12 @@
           1.8,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), front of the part faces -Z"
+    "pivot": "bottom centre (mounting point), front of the part faces -Z",
+    "textures": {}
   },
   "pickup_radiator_hd": {
     "assetId": "132487489887547",
@@ -4060,6 +4275,7 @@
           0.18,
           0.05
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Cap": {
@@ -4080,6 +4296,7 @@
           0.12,
           0.333
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Core": {
@@ -4100,6 +4317,7 @@
           1.64,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "FanBlades": {
@@ -4120,6 +4338,7 @@
           1.49,
           0.163
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "FanShroud": {
@@ -4140,6 +4359,7 @@
           1.804,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hoses": {
@@ -4160,6 +4380,7 @@
           2.129,
           1.162
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -4180,6 +4401,7 @@
           2.2,
           0.62
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tanks": {
@@ -4200,10 +4422,12 @@
           2.2,
           0.6
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), core faces -Z"
+    "pivot": "bottom centre (mounting point), core faces -Z",
+    "textures": {}
   },
   "pickup_radiator_stock": {
     "assetId": "104942283979967",
@@ -4226,6 +4450,7 @@
           0.12,
           0.333
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Core": {
@@ -4246,6 +4471,7 @@
           1.54,
           0.38
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "FanBlades": {
@@ -4266,6 +4492,7 @@
           1.23,
           0.163
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "FanShroud": {
@@ -4286,6 +4513,7 @@
           1.47,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Hoses": {
@@ -4306,6 +4534,7 @@
           2.028,
           1.16
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SideBrackets": {
@@ -4326,6 +4555,7 @@
           2.1,
           0.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tanks": {
@@ -4346,10 +4576,12 @@
           2.1,
           0.48
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "bottom centre (mounting point), core faces -Z"
+    "pivot": "bottom centre (mounting point), core faces -Z",
+    "textures": {}
   },
   "pickup_susp_leaf": {
     "assetId": "137873414148557",
@@ -4372,6 +4604,7 @@
           0.12,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Leaves": {
@@ -4392,6 +4625,7 @@
           0.38,
           3.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Leaves_Top": {
@@ -4412,6 +4646,7 @@
           1.716,
           3.85
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Spacer": {
@@ -4432,6 +4667,7 @@
           0.3,
           0.6
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "UBolts": {
@@ -4452,10 +4688,12 @@
           0.9,
           0.68
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "lower mount at hub height (inboard), strut grows up +Y"
+    "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+    "textures": {}
   },
   "pickup_susp_liftkit": {
     "assetId": "126342548326773",
@@ -4478,6 +4716,7 @@
           1.43,
           0.361
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Damper_Rod": {
@@ -4498,6 +4737,7 @@
           1.3,
           0.15
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "LiftBlock": {
@@ -4518,6 +4758,7 @@
           0.45,
           0.8
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Mounts": {
@@ -4538,6 +4779,7 @@
           2.84,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Reservoir": {
@@ -4558,6 +4800,7 @@
           0.8,
           0.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "ReservoirHose": {
@@ -4578,6 +4821,7 @@
           0.323,
           0.223
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Spring": {
@@ -4598,6 +4842,7 @@
           1.612,
           1.0
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SpringSeat": {
@@ -4618,10 +4863,12 @@
           0.1,
           0.926
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "lower mount at hub height (inboard), strut grows up +Y"
+    "pivot": "lower mount at hub height (inboard), strut grows up +Y",
+    "textures": {}
   },
   "pickup_towhitch": {
     "assetId": "135186628176251",
@@ -4644,6 +4891,7 @@
           0.06,
           0.4
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Drawbar": {
@@ -4664,6 +4912,7 @@
           0.888,
           0.738
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Receiver": {
@@ -4684,6 +4933,7 @@
           0.6,
           1.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "TrimPin": {
@@ -4704,10 +4954,12 @@
           0.08,
           0.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "receiver centre at the TowHitch socket, ball towards +Z"
+    "pivot": "receiver centre at the TowHitch socket, ball towards +Z",
+    "textures": {}
   },
   "pickup_wheels_offroad": {
     "assetId": "99921682694592",
@@ -4730,6 +4982,7 @@
           0.76,
           0.76
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "LugNuts": {
@@ -4750,6 +5003,7 @@
           0.586,
           0.609
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Rim": {
@@ -4770,6 +5024,7 @@
           2.23,
           2.23
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Rim_Holes": {
@@ -4790,6 +5045,7 @@
           1.588,
           1.651
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -4810,6 +5066,7 @@
           2.88,
           2.88
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tyre": {
@@ -4830,6 +5087,7 @@
           3.3,
           3.3
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tyre_Tread": {
@@ -4850,10 +5108,12 @@
           3.58,
           3.58
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "hub centre, axle along X, outer face +X"
+    "pivot": "hub centre, axle along X, outer face +X",
+    "textures": {}
   },
   "pickup_wheels_steel": {
     "assetId": "114156524038631",
@@ -4876,6 +5136,7 @@
           0.76,
           0.76
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "LugNuts": {
@@ -4896,6 +5157,7 @@
           0.586,
           0.609
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Rim": {
@@ -4916,6 +5178,7 @@
           2.23,
           2.23
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Rim_Holes": {
@@ -4936,6 +5199,7 @@
           1.588,
           1.651
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "SidewallStripe": {
@@ -4956,6 +5220,7 @@
           3.08,
           3.08
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       },
       "Tyre": {
@@ -4976,9 +5241,11 @@
           3.5,
           3.5
         ],
+        "surfaceAppearance": false,
         "transparency": 0.0
       }
     },
-    "pivot": "hub centre, axle along X, outer face +X"
+    "pivot": "hub centre, axle along X, outer face +X",
+    "textures": {}
   }
 }

@@ -1,7 +1,13 @@
 {
   "asset": "hatch_wheels_alloy",
   "pivot": "hub centre, axle along X, outer face +X",
-  "triangles": 784,
+  "triangles": 1472,
+  "textures": {
+    "ColorMap": "assets/textures/hatch_wheels_alloy_ColorMap.png",
+    "NormalMap": "assets/textures/hatch_wheels_alloy_NormalMap.png",
+    "RoughnessMap": "assets/textures/hatch_wheels_alloy_RoughnessMap.png",
+    "MetalnessMap": "assets/textures/hatch_wheels_alloy_MetalnessMap.png"
+  },
   "meshes": {
     "Tyre": {
       "role": "Rubber",
@@ -18,11 +24,12 @@
         0.0
       ],
       "size": [
-        1.3,
+        1.36,
         2.9,
         2.9
       ],
-      "triangles": 256
+      "surfaceAppearance": true,
+      "triangles": 768
     },
     "SidewallStripe": {
       "role": "Trim",
@@ -43,6 +50,7 @@
         2.48,
         2.48
       ],
+      "surfaceAppearance": false,
       "triangles": 128
     },
     "Rim_Barrel": {
@@ -64,6 +72,7 @@
         1.798,
         1.798
       ],
+      "surfaceAppearance": true,
       "triangles": 64
     },
     "Rim_Lip": {
@@ -85,6 +94,7 @@
         1.898,
         1.898
       ],
+      "surfaceAppearance": true,
       "triangles": 128
     },
     "Spokes": {
@@ -106,6 +116,7 @@
         1.631,
         1.715
       ],
+      "surfaceAppearance": true,
       "triangles": 60
     },
     "CentreCap": {
@@ -127,7 +138,8 @@
         0.449,
         0.449
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 92
     },
     "BrakeDisc": {
       "role": "Plain",
@@ -148,7 +160,8 @@
         1.438,
         1.438
       ],
-      "triangles": 60
+      "surfaceAppearance": true,
+      "triangles": 124
     },
     "BrakeCaliper": {
       "role": "Brand",
@@ -169,7 +182,8 @@
         0.5,
         0.35
       ],
-      "triangles": 44
+      "surfaceAppearance": true,
+      "triangles": 108
     }
   },
   "extra": {
